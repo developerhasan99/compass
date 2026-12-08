@@ -2,7 +2,7 @@
 
 client_id = "bb9bf18dac2fb028dbe6704b18c25514"
 name = "compass"
-application_url = "https://example.com"
+application_url = "https://compass-production.up.railway.app"
 embedded = true
 
 [build]
@@ -12,9 +12,32 @@ include_config_on_deploy = true
 [webhooks]
 api_version = "2027-01"
 
+  [[webhooks.subscriptions]]
+  topics = ["app/uninstalled"]
+  uri = "/webhooks/app/uninstalled"
+
+  [[webhooks.subscriptions]]
+  topics = ["app/scopes_update"]
+  uri = "/webhooks/app/scopes_update"
+
+  # Needs Protected customer data (Level 1) approved in the Partner Dashboard, or Shopify never delivers it.
+  [[webhooks.subscriptions]]
+  topics = ["orders/create"]
+  uri = "/webhooks/orders/create"
+
+# Storefront /apps/compass/event → {url}/event = app/routes/proxy.event.jsx
+[app_proxy]
+url = "https://compass-production.up.railway.app/proxy"
+subpath = "compass"
+prefix = "apps"
+
 [access_scopes]
 # Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
 scopes = "read_markets,read_orders,read_products,write_customers"
 
 [auth]
-redirect_urls = [ "https://example.com/api/auth" ]
+redirect_urls = [
+  "https://compass-production.up.railway.app/auth/callback",
+  "https://compass-production.up.railway.app/auth/shopify/callback",
+  "https://compass-production.up.railway.app/api/auth/callback",
+]
