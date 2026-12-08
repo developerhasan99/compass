@@ -1,0 +1,35 @@
+{%- comment -%}
+  App embed: picks the quiz for the visitor's market from shop.metafields.compass.quizzes (written on publish)
+  and loads the engine. Any <a href="#quiz"> opens it full-screen.
+  compass-engine.js = quiz logic, compass.js = overlay renderer (window.Compass.open() also works).
+{%- endcomment -%}
+{%- assign data = shop.metafields.compass.quizzes.value -%}
+{%- if data -%}
+  {%- assign market_gid = 'gid://shopify/Market/' | append: localization.market.id -%}
+  {%- assign quiz_id = data.byMarket[market_gid] | default: data.default -%}
+  {%- if quiz_id -%}
+    <script type="application/json" id="compass-quiz">{{ data.quizzes[quiz_id] | json }}</script>
+    <script type="application/json" id="compass-catalog">{{ data.catalog | json }}</script>
+    <script>
+      window.CompassContext = {
+        quizId: {{ quiz_id | json }},
+        marketId: {{ market_gid | json }},
+        locale: {{ request.locale.iso_code | json }},
+        currency: {{ cart.currency.iso_code | json }},
+        root: {{ routes.root_url | json }},
+        endpoint: "/apps/compass/event"
+      };
+    </script>
+    {{ 'compass.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'compass-engine.js' | asset_url }}" defer></script>
+    <script src="{{ 'compass.js' | asset_url }}" defer></script>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Compass",
+  "target": "body",
+  "settings": []
+}
+{% endschema %}

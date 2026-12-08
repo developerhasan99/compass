@@ -1,0 +1,55 @@
+# Compass
+
+In-house Shopify app replacing RevenueHunt (Product Quiz Builder) on TryScent: product quiz → recommendations → cart, plus analytics.
+Sister app of `~/Desktop/ribbon` — same stack, same patterns, same hosting (Railway + Postgres, Dockerfile).
+
+## Brief (from the owner)
+- Clone only what TryScent uses (see `docs/SPEC.md` §1, incl. the live-storefront walkthrough). **Analytics is a must.**
+- Nothing of RevenueHunt's business side (plans, ROI calculator, demos, checklists, newsletter, integrations we don't use).
+- Simple and rock solid beats features. One app for every store in the owner's org.
+
+## Decisions (2026-12-08, Claude's recommendations — owner hasn't confirmed yet)
+1. Results **use the archetype**: winning variable's items get +1 via `variableUpvotes` on the slots block (Compass extension).
+2. Push emails + archetype tags to Shopify Customers (roadmap M3).
+3. One quiz per market (as today) + one default.
+4. Analytics start fresh at cutover; export RevenueHunt CSV once as archive.
+
+## Layout
+- `extensions/compass-theme/assets/compass-engine.js` — **the only quiz logic** (jump logic, path progress, scores/tags, recommendations).
+  Runs on the storefront and in tests (`app/tests/engine.test.js`, vm). ES5-ish, zero deps, never throws on bad data.
+- `extensions/compass-theme/assets/compass.js` + `compass.css` — overlay renderer (no logic; tested in `app/tests/storefront.test.js`).
+  `dev/preview.html` = browser harness with the Sweden quiz and mocked cart/products.
+- `extensions/compass-theme/blocks/compass-embed.liquid` — app embed; picks quiz by `localization.market`, reads `shop.metafields.compass.quizzes`.
+- `app/services/quizzes.server.js` — import from RevenueHunt, market assignment, **publish** (writes the metafield, resolves collections → product ids).
+- `app/routes/proxy.event.jsx` — App Proxy `/apps/compass/event`: storefront upserts the run state (Response row).
+- `app/routes/webhooks.orders.create.jsx` + `app/services/attribution.js` — orders with cart attribute `_compass` → QuizOrder.
+- `prisma/schema.prisma` — Quiz (definition JSON), Response, QuizOrder.
+
+## Invariants
+- Quiz definition = RevenueHunt JSON shape (so imports are 1:1). Extend it, don't rename fields.
+- Storefront renders from the metafield only; the proxy call is fire-and-forget — the quiz must work if the app server is down.
+- Every admin change goes live only via `publish()` (the index action always republishes).
+- One app, many stores: a quiz imported from another store keeps its definition as-is; `Quiz.remap` ({fromGid: toGid}, set with the
+  collection/product picker on the Quizzes page) swaps in this store's ids at publish (`app/services/remap.js`).
+- Proxy is public: validate/bound every field; Response id is browser-generated; upsert = idempotent.
+- Webhook handler idempotent, no Admin API calls. Attribution only via `_compass` cart attribute.
+- Progress = position on the visitor's own path (RevenueHunt's divides by all questions — don't copy that bug).
+- Everything per shop; never hardcode store, market, currency or language.
+
+## Conventions
+Same as Ribbon: plain JS (ESM), Polaris React + App Bridge (NavMenu, TitleBar, SaveBar, toasts), no new runtime deps.
+
+## Run on a dev store
+```bash
+brew services start postgresql@18 && createdb compass   # once; .env points DATABASE_URL at it
+npm run config:link                                     # once: creates/links the app in the Dev Dashboard
+npm run dev -- --store <dev-store>.myshopify.com
+```
+Dev store: import with Source store = globisoft.myshopify.com. Its collection/product ids don't exist on a dev store,
+so results stay empty until you map each answer to this store's collections on the Quizzes page; or use globisoft (deploy like Ribbon, test via an unpublished theme copy).
+
+## Tests
+```bash
+npm test        # engine against real Sweden/Finland fixtures, attribution
+npm run build
+```

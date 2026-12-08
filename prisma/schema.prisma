@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Session {
+  id                  String    @id
+  shop                String
+  state               String
+  isOnline            Boolean   @default(false)
+  scope               String?
+  expires             DateTime?
+  accessToken         String
+  userId              BigInt?
+  firstName           String?
+  lastName            String?
+  email               String?
+  accountOwner        Boolean   @default(false)
+  locale              String?
+  collaborator        Boolean?  @default(false)
+  emailVerified       Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+/// A quiz. `definition` is the RevenueHunt-shaped JSON the storefront engine runs.
+/// Published to the shop metafield compass.quizzes keyed by market (null market = default quiz).
+model Quiz {
+  id         String   @id @default(cuid())
+  shop       String
+  name       String
+  marketId   String? // gid://shopify/Market/…; one quiz per market
+  isDefault  Boolean  @default(false) // shown when the visitor's market has no quiz
+  definition Json
+  remap      Json     @default("{}") // {fromGid: toGid}: ids from the source store → this store's, applied at publish
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([shop])
+}
+
+/// One quiz run. Id is generated in the browser; every event overwrites the row (idempotent).
+model Response {
+  id          String    @id
+  shop        String
+  quizId      String
+  marketId    String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  completedAt DateTime?
+  email       String?
+  path        String[] // question refs shown, in order — drives the drop-off funnel
+  answers     Json // { choiceBlockRef: [choiceRef] }
+  scores      Json      @default("{}")
+  tags        String[]
+  recommended String[] // product gids shown on results
+
+  @@index([shop, quizId, createdAt])
+}
+
+/// Orders placed from a quiz (cart attribute `_compass` = response id). Money in shop currency.
+model QuizOrder {
+  id         String   @id // order GID
+  shop       String
+  responseId String
+  quizId     String?
+  createdAt  DateTime
+  totalShop  Decimal  @db.Decimal(12, 2)
+
+  @@index([shop, createdAt])
+}

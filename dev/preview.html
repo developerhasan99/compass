@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- Dev harness: real compass assets + TryScent's Sweden quiz, fake Shopify cart/product endpoints.
+     Serve the repo root (python3 -m http.server 4310) and open /dev/preview.html. Not deployed. -->
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compass preview</title>
+  <link rel="stylesheet" href="../extensions/compass-theme/assets/compass.css">
+  <style>body { font-family: system-ui, sans-serif; margin: 40px; } #log { font: 12px monospace; white-space: pre-wrap; }</style>
+</head>
+<body>
+  <a href="#quiz">Hitta din favoritparfym</a>
+  <div id="log"></div>
+  <script>
+    var MEN = "gid://shopify/Collection/300524699718", WOMEN = "gid://shopify/Collection/307431276614";
+    var ids = function (a) { return a.map(function (n) { return "gid://shopify/Product/" + n; }); };
+    var catalog = { collections: {}, products: {} };
+    catalog.collections[MEN] = ids([260, 232, 222, 287, 334, 101]);
+    catalog.collections[WOMEN] = ids([349, 193, 11, 12, 13]);
+    [260, 232, 222, 287, 334, 101, 349, 193, 11, 12, 13].forEach(function (n) { catalog.products["gid://shopify/Product/" + n] = "no-" + n; });
+    var x = new XMLHttpRequest(); x.open("GET", "../app/tests/fixtures/sweden.json", false); x.send();
+    document.write('<script type="application/json" id="compass-quiz">' + x.responseText.replace(/</g, "\\u003c") + "<\/script>");
+    document.write('<script type="application/json" id="compass-catalog">' + JSON.stringify(catalog) + "<\/script>");
+    window.CompassContext = { quizId: "dev", marketId: "gid://shopify/Market/29010526278", locale: "sv-SE", currency: "SEK", root: "/sv-se", endpoint: "/apps/compass/event" };
+
+    var log = function (s) { document.getElementById("log").textContent += s + "\n"; };
+    var colors = ["#c9a27e", "#9b7ab8", "#f0a35e", "#8a6a4f", "#e58fa0"];
+    window.fetch = function (url, opts) {
+      var body = opts && opts.body ? JSON.parse(opts.body) : null;
+      log((opts && opts.method || "GET") + " " + url + (body ? " " + JSON.stringify(body).slice(0, 160) : ""));
+      var m = /products\/no-(\d+)\.js$/.exec(url), json = {};
+      if (m) {
+        var c = colors[m[1] % colors.length];
+        var img = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="' + c + '"/></svg>');
+        json = { title: "Doft No. " + m[1] + " – inspirerad av en klassiker", featured_image: img, variants: [
+          { id: +m[1] * 10, title: "30ml", price: 16999, compare_at_price: 34900, available: true },
+          { id: +m[1] * 10 + 1, title: "50ml", price: 24999, compare_at_price: 49900, available: m[1] % 2 === 0 } ] };
+      }
+      return new Promise(function (r) { setTimeout(function () { r({ ok: true, json: function () { return Promise.resolve(json); } }); }, 150); });
+    };
+  </script>
+  <script src="../extensions/compass-theme/assets/compass-engine.js"></script>
+  <script src="../extensions/compass-theme/assets/compass.js"></script>
+</body>
+</html>

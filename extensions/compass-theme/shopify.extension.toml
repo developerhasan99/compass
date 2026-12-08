@@ -1,0 +1,4 @@
+# One app embed (Theme editor → App embeds → Compass). Any link to #quiz opens the visitor's market quiz.
+name = "Compass"
+type = "theme"
+uid = "d35baf2c-0b0b-4801-8b7c-54565371d5fe"
