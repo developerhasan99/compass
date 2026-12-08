@@ -32,7 +32,7 @@ shopify app deploy   # app URL, redirects, webhooks, app proxy, compass-theme
 ```
 
 ## 3. Partner Dashboard (once)
-- **API access → Protected customer data**: request Level 1 (+ email field, for M3). Without it `orders/create` is not delivered → no attribution.
+- Protected customer data: nothing to do — Dev Dashboard → compass → Settings → Access requests shows it "Included by default" for this app type.
 - **Distribution → Custom → Plus organization**, install on each store from the link.
 
 ## 4. Per store

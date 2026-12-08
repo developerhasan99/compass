@@ -19,7 +19,6 @@ api_version = "2027-01"
   topics = ["app/scopes_update"]
   uri = "/webhooks/app/scopes_update"
 
-  # Needs Protected customer data (Level 1) approved in the Partner Dashboard, or Shopify never delivers it.
   [[webhooks.subscriptions]]
   topics = ["orders/create"]
   uri = "/webhooks/orders/create"
