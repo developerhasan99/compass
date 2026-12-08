@@ -2,12 +2,11 @@
 
 client_id = "bb9bf18dac2fb028dbe6704b18c25514"
 name = "compass"
-application_url = "https://compass-production.up.railway.app"
+application_url = "https://compass-production-1a642333.up.railway.app"
 embedded = true
 
 [build]
 automatically_update_urls_on_dev = true
-include_config_on_deploy = true
 
 [webhooks]
 api_version = "2027-01"
@@ -27,17 +26,17 @@ api_version = "2027-01"
 
 # Storefront /apps/compass/event → {url}/event = app/routes/proxy.event.jsx
 [app_proxy]
-url = "https://compass-production.up.railway.app/proxy"
+url = "https://compass-production-1a642333.up.railway.app/proxy"
 subpath = "compass"
 prefix = "apps"
 
 [access_scopes]
 # Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
-scopes = "read_markets,read_orders,read_products,write_customers"
+scopes = "read_markets,read_orders,read_products,write_app_proxy,write_customers"
 
 [auth]
 redirect_urls = [
-  "https://compass-production.up.railway.app/auth/callback",
-  "https://compass-production.up.railway.app/auth/shopify/callback",
-  "https://compass-production.up.railway.app/api/auth/callback",
+  "https://compass-production-1a642333.up.railway.app/auth/callback",
+  "https://compass-production-1a642333.up.railway.app/auth/shopify/callback",
+  "https://compass-production-1a642333.up.railway.app/api/auth/callback",
 ]

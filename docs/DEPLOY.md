@@ -5,8 +5,8 @@ Same setup as Ribbon (`~/Desktop/ribbon/docs/DEPLOY.md`): one Railway service + 
 | What | Where |
 |---|---|
 | Shopify app | "compass", client id `bb9bf18dac2fb028dbe6704b18c25514` (linked in `shopify.app.toml`) |
-| Railway | service `compass` (GitHub `developerhasan99/compass`, auto-deploys `master`) + `Postgres` |
-| URL | https://compass-production.up.railway.app |
+| Railway | project `calm-education` → service `compass` (GitHub `developerhasan99/compass`, auto-deploys `master`) + `Postgres` |
+| URL | https://compass-production-1a642333.up.railway.app |
 
 ## 1. Railway (once)
 1. Railway → New project → **Deploy from GitHub repo** → `developerhasan99/compass`. It builds the `Dockerfile`.
@@ -19,11 +19,10 @@ Same setup as Ribbon (`~/Desktop/ribbon/docs/DEPLOY.md`): one Railway service + 
 | `SHOPIFY_API_KEY` | `bb9bf18dac2fb028dbe6704b18c25514` |
 | `SHOPIFY_API_SECRET` | Client secret (Dev Dashboard → app → Settings) — never commit it |
 | `SCOPES` | same string as `[access_scopes] scopes` in `shopify.app.toml` |
-| `SHOPIFY_APP_URL` | `https://compass-production.up.railway.app` |
+| `SHOPIFY_APP_URL` | `https://compass-production-1a642333.up.railway.app` |
 | `NODE_ENV` | `production` |
 
-4. Settings → Networking → **Generate domain**, rename it to `compass-production` (if taken, put the real URL
-   everywhere `compass-production.up.railway.app` appears in `shopify.app.toml` and `SHOPIFY_APP_URL`). Healthcheck path: `/`.
+4. Settings → Networking → **Generate domain** (port 8080). That URL goes in `SHOPIFY_APP_URL` and everywhere in `shopify.app.toml`.
 
 Migrations run on every boot (`prisma migrate deploy`).
 
