@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "Quiz" ADD COLUMN "cards" JSONB NOT NULL DEFAULT '{}';

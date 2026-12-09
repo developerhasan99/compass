@@ -25,9 +25,15 @@ Responses table + detail (answers, tags, scores, recommended + why) + CSV export
 Plus archetype → collections (owner decision 1), set on the Quizzes page.
 On completion with email: create/update Shopify customer, email consent (single opt-in), archetype tags. Per-quiz toggle.
 
-## M4 — editor
-Question/choice/logic/results editing with live preview running the real renderer (Ribbon editor layout).
-Until then, quizzes are edited in RevenueHunt and re-imported.
+## M4 — quiz builder ✅ code + tests + harness screenshots (2026-12-09); dev-store run pending
+Plan: `~/.claude/plans/valiant-imagining-peacock-*.md`. Decisions: flow map + rule panel; logic = jump by answer, ANY/ALL,
+score and top-archetype conditions, show/hide results blocks (no multiple results pages); one market per quiz (duplicate for
+another); edits save as a draft, Publish makes them live.
+- Quizzes page: Create quiz, Edit, Duplicate, "Unpublished changes" badge.
+- Builder `/app/quizzes/:id`: Questions (types, copy, answers with upvotes/score/tags) · Logic flow (map + rules) · Results
+  (blocks with "show only if", upvotes/fixed products, bottom bar) · Design (25 colour tokens + CSS) · Texts · Settings (name, archetypes).
+- Live preview = the real storefront files in a sandboxed iframe; products via `/app/preview-products`.
+- Open: picture upload (needs `write_files` scope) — image URL field for now.
 
 ## Cutover
 Link + deploy (same as Ribbon DEPLOY.md) → import 3 quizzes → assign markets → enable embed → QA each market →

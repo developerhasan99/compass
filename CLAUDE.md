@@ -22,7 +22,8 @@ Sister app of `~/Desktop/ribbon` — same stack, same patterns, same hosting (Ra
 - `extensions/compass-theme/assets/compass.js` + `compass.css` — overlay renderer (no logic; tested in `app/tests/storefront.test.js`).
   `dev/preview.html` = browser harness with the Sweden quiz and mocked cart/products.
 - `extensions/compass-theme/blocks/compass-embed.liquid` — app embed; picks quiz by `localization.market`, reads `shop.metafields.compass.quizzes`.
-- `app/services/quizzes.server.js` — import from RevenueHunt, market assignment, **publish** (writes the metafield, resolves collections → product ids).
+- `app/services/quizzes.server.js` — import from RevenueHunt, create/duplicate, drafts, market assignment, **publish** (writes the metafield, resolves collections → product ids).
+- `app/routes/app.quizzes.$id.jsx` + `app/components/builder/` — the quiz builder (M4).
 - `app/routes/proxy.event.jsx` — App Proxy `/apps/compass/event`: storefront upserts the run state (Response row).
 - `app/routes/webhooks.orders.create.jsx` + `app/services/attribution.js` — orders with cart attribute `_compass` → QuizOrder.
 - `app/services/leads.server.js` — completed run with email → Shopify customer (called once per run from the proxy, claim on `Response.leadSyncedAt`).
@@ -32,8 +33,17 @@ Sister app of `~/Desktop/ribbon` — same stack, same patterns, same hosting (Ra
 - Quiz definition = RevenueHunt JSON shape (so imports are 1:1). Extend it, don't rename fields.
 - Storefront renders from the metafield only; the proxy call is fire-and-forget — the quiz must work if the app server is down.
 - Every admin change goes live only via `publish()` (the index action always republishes).
+- Builder edits go to `Quiz.draft`; `publish()` reads `definition` only. `publishDraft` = draft → definition → publish (rolls back on failure).
+- Logic extensions the engine reads (all optional, RevenueHunt imports unaffected): `rule.match: "any"`, conditions with
+  `sourceType: "variable"` (score compare) / `"winner"` (top archetype), results `section.logic.showLogic` (hidden sections take no products),
+  `def.variables: [{ref, name}]`. `app/services/quiz-builder.js` validates (errors block save) and lays out the flow map.
 - One app, many stores: a quiz imported from another store keeps its definition as-is; `Quiz.remap` ({fromGid: toGid}, set with the
   collection/product picker on the Quizzes page) swaps in this store's ids at publish (`app/services/remap.js`).
+- Result cards (`Quiz.cards`, page `app.cards.$id.jsx`, per store like `remap`): subtitle per product = typed line, else the chosen
+  product metafields joined with " · " (text types only, read at publish → `def.cards.subtitles`, so a metafield edit shows after the
+  next publish); `def.cards.bundle` = linked bundle product. The results' bundle button tags the cart (`_compass`) and opens
+  `/products/<handle>?compass_bundle=<ids>`; `prefillBundle()` in compass.js pushes them into `Alpine.store('bundleBuilder')`
+  (never via the theme's add helper: it checks out on the last slot) and fires `compass:bundle-prefill` for other builders.
 - Proxy is public: validate/bound every field; Response id is browser-generated; upsert = idempotent.
 - Webhook handler idempotent, no Admin API calls. Attribution only via `_compass` cart attribute.
 - Progress = position on the visitor's own path (RevenueHunt's divides by all questions — don't copy that bug).

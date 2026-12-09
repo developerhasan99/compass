@@ -35,9 +35,12 @@ model Quiz {
   name           String
   marketId       String? // gid://shopify/Market/…; one quiz per market
   isDefault      Boolean  @default(false) // shown when the visitor's market has no quiz
-  definition     Json
+  definition     Json // live: what publish() writes to the storefront
+  draft          Json? // builder edits not yet published; null = none
+  publishedAt    DateTime? // null = never published (new or copied quiz): no market, not in the metafield
   remap          Json     @default("{}") // {fromGid: toGid}: ids from the source store → this store's, applied at publish
   archetypes     Json     @default("{}") // {variableRef: [collectionGid]}: the winning archetype's collections get +1, applied at publish
+  cards          Json     @default("{}") // result cards: {fields: ["ns.key"], subtitles: {productGid: text}, bundle: {productId, handle, title, max, label}}, applied at publish
   pushLeads      Boolean  @default(false) // completed runs with an email → Shopify customer + tags
   subscribeLeads Boolean  @default(false) // …and email marketing SUBSCRIBED (single opt-in)
   createdAt      DateTime @default(now())
@@ -55,6 +58,8 @@ model Response {
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
   completedAt  DateTime?
+  cartedAt     DateTime? // first add to cart from the results page
+  checkoutAt   DateTime? // first checkout started with this run's cart (checkouts/create webhook)
   email        String?
   path         String[] // question refs shown, in order — drives the drop-off funnel
   answers      Json // { choiceBlockRef: [choiceRef] }

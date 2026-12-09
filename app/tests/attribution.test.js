@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { quizOrderFromWebhook } from "../services/attribution.js";
+import { quizOrderFromWebhook, quizResponseId } from "../services/attribution.js";
 
 const order = {
   admin_graphql_api_id: "gid://shopify/Order/1",
@@ -19,4 +19,10 @@ test("credits a quiz order in shop currency", () => {
 test("ignores orders without the quiz attribute", () => {
   assert.equal(quizOrderFromWebhook("s", { ...order, note_attributes: [] }), null);
   assert.equal(quizOrderFromWebhook("s", order), null);
+});
+
+test("checkout payload → quiz run id", () => {
+  assert.equal(quizResponseId({ note_attributes: [{ name: "x", value: "1" }, { name: "_compass", value: "r9" }] }), "r9");
+  assert.equal(quizResponseId({ note_attributes: [{ name: "_compass", value: "" }] }), null);
+  assert.equal(quizResponseId({}), null);
 });

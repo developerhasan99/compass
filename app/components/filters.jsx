@@ -1,4 +1,4 @@
-// Quiz + date-range filter bar shared by Analytics and Responses. State lives in the URL (?quiz=&range=).
+// Quiz + date-range filter bar shared by Analytics, Quiz steps and Responses. State lives in the URL (?quiz=&range=).
 import { useNavigate, useSearchParams } from "react-router";
 import { Button, ButtonGroup, InlineStack, Select } from "@shopify/polaris";
 
@@ -15,6 +15,7 @@ export function Filters({ quizzes, quizId, rangeId }) {
     const p = new URLSearchParams(params);
     p.set(k, v);
     p.delete("page");
+    if (k === "quiz") p.delete("seg"); // answer filters belong to one quiz
     navigate(`?${p}`);
   };
   return (

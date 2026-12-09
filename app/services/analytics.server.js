@@ -26,8 +26,8 @@ export function loadRows(shop, quizId, from, to, { full = true } = {}) {
       where,
       orderBy: { createdAt: "desc" },
       select: full
-        ? { id: true, createdAt: true, completedAt: true, email: true, path: true, answers: true, scores: true, tags: true, recommended: true }
-        : { id: true, completedAt: true },
+        ? { id: true, createdAt: true, completedAt: true, cartedAt: true, checkoutAt: true, email: true, path: true, answers: true, scores: true, tags: true, recommended: true }
+        : { id: true, createdAt: true, completedAt: true, cartedAt: true, checkoutAt: true, email: true },
     }),
     prisma.quizOrder.findMany({ where, select: { id: true, responseId: true, createdAt: true, totalShop: true } }),
   ]);

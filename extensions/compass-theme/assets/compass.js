@@ -6,7 +6,42 @@
  * Data: #compass-quiz, #compass-catalog (from the shop metafield) and window.CompassContext (embed).
  * Progress is posted to the app proxy fire-and-forget: if the app server is down the quiz still works.
  * window.Compass = { open, close, choose, next, back, retake, state } (used by tests and theme code).
+ *
+ * Bundle hand-off: the results' bundle button opens the linked bundle product with ?compass_bundle=<product ids>;
+ * prefillBundle() below preselects them in the theme's bundle builder (Alpine store "bundleBuilder") and fires
+ * "compass:bundle-prefill" { ids } for themes with another builder.
  */
+(function prefillBundle() {
+  var raw;
+  try { raw = new URLSearchParams(window.location.search).get("compass_bundle"); } catch (e) { return; }
+  if (!raw) return;
+  var ids = [];
+  raw.split(",").forEach(function (x) {
+    var n = parseInt(x, 10);
+    if (n > 0 && ids.indexOf(n) === -1 && ids.length < 12) ids.push(n);
+  });
+  if (!ids.length) return;
+  try { document.dispatchEvent(new CustomEvent("compass:bundle-prefill", { detail: { ids: ids } })); } catch (e) {}
+  var waited = 0;
+  var timer = setInterval(function () {
+    waited += 100;
+    var store = null;
+    try { store = window.Alpine && window.Alpine.store && window.Alpine.store("bundleBuilder"); } catch (e) {}
+    if (store && store.availableProducts && store.availableProducts.length && store.selectedProducts) {
+      clearInterval(timer);
+      // Push the products straight in. Never call the theme's add/remove helper: on the last free slot it adds the
+      // bundle to the cart and redirects to checkout, without the visitor tapping anything.
+      ids.forEach(function (id) {
+        var cap = Number(store.bundleSize || store.maxProducts) || 0;
+        if (cap && store.selectedProducts.length >= cap) return;
+        var already = store.selectedProducts.some(function (p) { return Number(p.id) === id; });
+        var product = store.availableProducts.filter(function (p) { return Number(p.id) === id; })[0];
+        if (product && !already) store.selectedProducts.push(product);
+      });
+    } else if (waited >= 10000) clearInterval(timer);
+  }, 100);
+})();
+
 (function () {
   var ctx = window.CompassContext;
   var E = window.CompassEngine;
@@ -23,7 +58,7 @@
   var KEY = "compass:" + ctx.quizId;
   var DEFAULTS = {
     next: "Next", x_complete: "{{percent}}% complete", add_to_cart: "Add to cart", sold_out: "Sold out",
-    retake_quiz: "Retake quiz", proceed_to_cart: "Continue to cart", proceed_to_checkout: "Proceed to checkout",
+    retake_quiz: "Retake quiz", proceed_to_cart: "Continue to cart", bundle_cta: "Get all {{count}} in the bundle", proceed_to_checkout: "Proceed to checkout",
     count_in_cart: "{{count}} in cart", ada_previous_question: "Previous question", select_variant: "Select variant",
   };
   var PLACEHOLDER = "Type your question text here"; // RevenueHunt's default text block, left in by mistake on live quizzes
@@ -79,7 +114,20 @@
   function fresh() {
     return { id: rid(), path: [quiz.questions[0].ref], answers: {}, email: "", completed: false, recommended: [] };
   }
+  // Builder preview (admin): never touches localStorage or the proxy, starts at the question being edited.
+  var PREVIEW = !!ctx.preview;
   function load() {
+    if (PREVIEW) {
+      var st = fresh();
+      if (ctx.startRef === E.RESULTS) {
+        // Sample answers count only on the path, so put every question on it.
+        st.completed = true;
+        st.answers = ctx.answers || {};
+        st.path = quiz.questions.map(function (q) { return q.ref; });
+      }
+      else if (ctx.startRef && question(ctx.startRef)) st.path = [ctx.startRef];
+      return st;
+    }
     try {
       var s = JSON.parse(localStorage.getItem(KEY));
       if (s && s.id && s.path && s.path.length && question(s.path[s.path.length - 1])) return s;
@@ -87,6 +135,7 @@
     return fresh();
   }
   function save() {
+    if (PREVIEW) return;
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
   }
   // Only answers on the current path count (going back and switching branch must not keep the other branch's score).
@@ -99,10 +148,11 @@
     return out;
   }
   function report() {
+    if (PREVIEW) return;
     var s = E.score(quiz, pathAnswers());
     var body = {
       id: state.id, quizId: ctx.quizId, marketId: ctx.marketId, path: state.path, answers: pathAnswers(),
-      scores: s.scores, tags: s.tags, email: state.email, completed: state.completed, recommended: state.recommended,
+      scores: s.scores, tags: s.tags, email: state.email, completed: state.completed, recommended: state.recommended, carted: !!state.carted,
     };
     try {
       fetch(ctx.endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), keepalive: true })
@@ -168,10 +218,15 @@
     var prefs = page.preferences || {};
     var slotIdx = 0;
     var slots = recommend().slots;
+    shown = [];
     var html = '<div class="cq-body"><div class="cq-results">';
-    // ponytail: section show-logic not evaluated (TryScent doesn't use it); add when a quiz needs per-answer sections.
+    var answers = pathAnswers();
     page.sections.forEach(function (s) {
-      if (s.logic && s.logic.defaultShow === false) return;
+      if (!E.showSection(quiz, s, answers)) {
+        // Hidden section: its slots still occupy positions in recommend()'s list, keep the index aligned.
+        s.blocks.forEach(function (b) { if (b.type === "slots") slotIdx += ((b.preferences && b.preferences.slots) || []).length; });
+        return;
+      }
       s.blocks.forEach(function (b) {
         if (b.type !== "slots") return (html += viewBlock(null, b));
         var p = b.preferences || {};
@@ -182,11 +237,17 @@
             (desc ? '<div class="cq-text">' + desc + "</div>" : "") + '<div class="cq-cards">' +
             ids.map(function (gid) {
               var handle = catalog.products && catalog.products[gid];
-              return handle ? '<div class="cq-card is-loading" data-handle="' + esc(handle) + '"></div>' : "";
+              if (handle && shown.indexOf(gid) === -1) shown.push(gid);
+              return handle ? '<div class="cq-card is-loading" data-handle="' + esc(handle) + '" data-gid="' + esc(gid) + '"></div>' : "";
             }).join("") + "</div></div>";
         });
       });
     });
+    var b = bundleOffer();
+    if (b && shown.length) {
+      html += '<div class="cq-bundle"><button type="button" class="cq-btn cq-primary cq-bundle-btn" data-act="bundle">' +
+        esc((b.label || T("bundle_cta")).split("{{count}}").join(String(Math.min(b.max, shown.length)))) + "</button></div>";
+    }
     html += "</div></div>";
     if (prefs.showBar !== false) {
       html += '<div class="cq-bar">' +
@@ -201,13 +262,20 @@
     return E.recommend(quiz, pathAnswers(), catalog);
   }
 
-  function viewCard(product) {
+  function bundleOffer() {
+    var b = quiz.cards && quiz.cards.bundle;
+    return b && b.handle ? { handle: b.handle, max: Number(b.max) || 6, label: b.label || "" } : null;
+  }
+
+  function viewCard(product, gid) {
+    var sub = quiz.cards && quiz.cards.subtitles && quiz.cards.subtitles[gid];
     var variants = product.variants || [];
     var v = variants.filter(function (x) { return x.available; })[0] || variants[0];
     var img = (v && v.featured_image && v.featured_image.src) || product.featured_image || "";
     if (/^(https?:)?\/\//.test(img)) img += (img.indexOf("?") > 0 ? "&" : "?") + "width=600"; // Shopify CDN resize
     return (img ? '<img class="cq-card-img" src="' + esc(img) + '" alt="' + esc(product.title) + '" loading="lazy">' : "") +
       '<div class="cq-card-title">' + esc(product.title) + "</div>" +
+      (sub ? '<div class="cq-card-sub">' + esc(sub) + "</div>" : "") +
       '<div class="cq-card-price">' + viewPrice(v) + "</div>" +
       (variants.length > 1
         ? '<select class="cq-select" data-act="variant" aria-label="' + esc(T("select_variant")) + '">' +
@@ -226,6 +294,8 @@
   }
 
   var products = {};
+  var shown = []; // product gids on the results page, in display order (bundle hand-off order)
+  var gone = {}; // gid → true when the product isn't sold in this market (its card was removed)
   function fillCards() {
     var cards = root.querySelectorAll(".cq-card[data-handle]");
     Array.prototype.forEach.call(cards, function (card) {
@@ -233,11 +303,14 @@
       (products[handle] || (products[handle] = fetch(ROOT + "products/" + encodeURIComponent(handle) + ".js")
         .then(function (r) { if (!r.ok) throw r; return r.json(); })))
         .then(function (p) {
-          card.innerHTML = viewCard(p);
+          card.innerHTML = viewCard(p, card.getAttribute("data-gid"));
           card.className = "cq-card";
           card.__product = p;
         })
-        .catch(function () { if (card.parentNode) card.parentNode.removeChild(card); }); // not sold in this market
+        .catch(function () {
+          gone[card.getAttribute("data-gid")] = true;
+          if (card.parentNode) card.parentNode.removeChild(card); // not sold in this market
+        });
     });
   }
 
@@ -313,6 +386,7 @@
     if (state.completed || state.path.length < 2) return;
     state.path.pop();
     save();
+    report(); // keeps the stored path equal to what the visitor sees
     render();
   }
 
@@ -322,7 +396,7 @@
     render();
   }
 
-  var tagged = false;
+  var taggedId = null; // the run the cart attribute points to; a retake must re-tag
   function add(btn) {
     var card = btn.closest(".cq-card");
     var sel = card && card.querySelector(".cq-select");
@@ -334,15 +408,33 @@
         .then(function (r) { if (!r.ok) throw r; return r.json(); });
     };
     // Attribution: the order webhook credits the quiz via this cart attribute.
-    return (tagged ? Promise.resolve() : post("cart/update.js", { attributes: { _compass: state.id } }).then(function () { tagged = true; }))
+    var id = state.id;
+    return (taggedId === id ? Promise.resolve() : post("cart/update.js", { attributes: { _compass: id } }).then(function () { taggedId = id; }))
       .then(function () { return post("cart/add.js", { items: [{ id: variant, quantity: 1 }] }); })
       .then(function () {
         btn.__count = (btn.__count || 0) + 1;
+        if (!state.carted) { state.carted = true; save(); report(); }
         btn.textContent = T("count_in_cart", { count: btn.__count });
         document.dispatchEvent(new CustomEvent("compass:added", { detail: { variantId: variant } }));
       })
       .catch(function () { btn.textContent = T("sold_out"); })
       .then(function () { btn.disabled = false; });
+  }
+
+  // The top recommendations go to the bundle product page, prefilled there by prefillBundle(). The cart is tagged
+  // first, so a bundle bought there is credited to this run like any other add to cart.
+  function bundle() {
+    var b = bundleOffer();
+    if (!b) return;
+    var ids = shown.filter(function (g) { return !gone[g]; }).slice(0, b.max).map(function (g) { return g.split("/").pop(); });
+    if (!ids.length) return;
+    var url = ROOT + "products/" + encodeURIComponent(b.handle) + "?compass_bundle=" + ids.join(",");
+    var go = function () { window.location.href = url; };
+    document.dispatchEvent(new CustomEvent("compass:bundle", { detail: { handle: b.handle, productIds: ids } }));
+    if (PREVIEW) return;
+    return fetch(ROOT + "cart/update.js", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ attributes: { _compass: state.id } }) })
+      .then(function () { taggedId = state.id; }, function () {})
+      .then(go);
   }
 
   // ---- shell ----
@@ -369,6 +461,7 @@
       else if (act === "retake") retake();
       else if (act === "close") close();
       else if (act === "add") add(t);
+      else if (act === "bundle") bundle();
     });
     root.addEventListener("change", function (e) {
       if (!e.target.closest || !e.target.closest('[data-act="variant"]')) return;
@@ -412,7 +505,7 @@
   if (location.hash === "#quiz") open();
 
   window.Compass = {
-    open: open, close: close, choose: choose, next: next, back: back, retake: retake, add: add,
+    open: open, close: close, choose: choose, next: next, back: back, retake: retake, add: add, bundle: bundle,
     state: function () { return state; },
   };
 })();

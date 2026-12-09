@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import { useFetcher, useLoaderData } from "react-router";
+import { useFetcher, useLoaderData, useNavigate } from "react-router";
 import { Badge, BlockStack, Button, Card, Checkbox, Divider, EmptyState, IndexTable, InlineStack, Page, Select, Text, TextField } from "@shopify/polaris";
 import { TitleBar, useAppBridge } from "@shopify/app-bridge-react";
 import { authenticate } from "../shopify.server";
 import { gql } from "../services/gql.server";
-import { assignMarket, deleteQuiz, importRevenueHunt, listQuizzes, publish, setArchetype, setLeads, setRemap } from "../services/quizzes.server";
+import { assignMarket, createQuiz, deleteQuiz, duplicateQuiz, importFile, importRevenueHunt, listQuizzes, publish, setArchetype, setLeads, setRemap } from "../services/quizzes.server";
 import { quizVariables, referencedIds } from "../services/remap";
 
 export const loader = async ({ request }) => {
@@ -29,6 +29,8 @@ export const loader = async ({ request }) => {
       name: q.name,
       market: q.isDefault ? "default" : q.marketId || "",
       questions: q.definition.questions?.length ?? 0,
+      hasDraft: !!q.draft,
+      published: !!q.publishedAt,
       updatedAt: q.updatedAt,
       // Unmapped + not in this store = the quiz recommends nothing for that answer.
       refs: refs[i].map((r) => ({ ...r, type: r.id.includes("/Product/") ? "product" : "collection", title: titles[r.to || r.id] || null })),
@@ -50,6 +52,10 @@ export const action = async ({ request }) => {
   const form = await request.formData();
   const intent = form.get("intent");
   try {
+    // New and copied quizzes have no market yet, so the storefront is unchanged: open the builder, no publish.
+    if (intent === "create") return { ok: true, open: (await createQuiz(session.shop, form.get("name"))).id };
+    if (intent === "duplicate") return { ok: true, open: (await duplicateQuiz(session.shop, form.get("id"))).id };
+    if (intent === "importFile") return { ok: true, open: (await importFile(session.shop, String(form.get("json") || ""))).id };
     if (intent === "import") {
       const from = String(form.get("from") || "").trim().toLowerCase();
       await importRevenueHunt(session.shop, String(form.get("rhId")).trim(), from || undefined);
@@ -71,7 +77,9 @@ export default function Quizzes() {
   const { quizzes, markets } = useLoaderData();
   const fetcher = useFetcher();
   const shopify = useAppBridge();
+  const navigate = useNavigate();
   const [rhId, setRhId] = useState("");
+  const [newName, setNewName] = useState("");
   const [from, setFrom] = useState("");
   const busy = fetcher.state !== "idle";
   const submit = (data) => fetcher.submit(data, { method: "post" });
@@ -86,8 +94,12 @@ export default function Quizzes() {
   };
 
   useEffect(() => {
+    if (fetcher.data?.open) {
+      navigate(`/app/quizzes/${fetcher.data.open}`);
+      return;
+    }
     if (fetcher.data) shopify.toast.show(fetcher.data.message, { isError: !fetcher.data.ok });
-  }, [fetcher.data, shopify]);
+  }, [fetcher.data, shopify, navigate]);
 
   const marketOptions = [
     { label: "Not shown", value: "" },
@@ -99,6 +111,17 @@ export default function Quizzes() {
     <Page title="Quizzes">
       <TitleBar title="Quizzes" />
       <BlockStack gap="400">
+        <Card>
+          <BlockStack gap="200">
+            <Text as="h2" variant="headingMd">Create a quiz</Text>
+            <InlineStack gap="200" blockAlign="end">
+              <div style={{ flex: 1 }}>
+                <TextField label="Name" helpText="Only you see it. Assign a market below once it's published." value={newName} onChange={setNewName} autoComplete="off" placeholder="e.g. Scent quiz – Norway" />
+              </div>
+              <Button variant="primary" loading={busy} disabled={!newName.trim()} onClick={() => submit({ intent: "create", name: newName })}>Create and edit</Button>
+            </InlineStack>
+          </BlockStack>
+        </Card>
         <Card>
           <BlockStack gap="200">
             <Text as="h2" variant="headingMd">Import from RevenueHunt</Text>
@@ -122,16 +145,29 @@ export default function Quizzes() {
                   autoComplete="off"
                 />
               </div>
-              <Button variant="primary" loading={busy} disabled={!rhId} onClick={() => submit({ intent: "import", rhId, from })}>
+              <Button loading={busy} disabled={!rhId} onClick={() => submit({ intent: "import", rhId, from })}>
                 Import
               </Button>
+            </InlineStack>
+            <InlineStack gap="200" blockAlign="center">
+              <Text as="span" tone="subdued">Or import a quiz file (.json), e.g. one copied from another store:</Text>
+              <input
+                type="file"
+                accept=".json,application/json"
+                disabled={busy}
+                onChange={async (e) => {
+                  const file = e.target.files?.[0];
+                  e.target.value = "";
+                  if (file) submit({ intent: "importFile", json: await file.text() });
+                }}
+              />
             </InlineStack>
           </BlockStack>
         </Card>
         <Card padding="0">
           {quizzes.length === 0 ? (
             <EmptyState heading="No quizzes yet" image="">
-              <p>Import your RevenueHunt quizzes above to start.</p>
+              <p>Create a quiz or import one from RevenueHunt above.</p>
             </EmptyState>
           ) : (
             <IndexTable
@@ -143,23 +179,31 @@ export default function Quizzes() {
               {quizzes.map((q, i) => (
                 <IndexTable.Row id={q.id} key={q.id} position={i}>
                   <IndexTable.Cell>
-                    <Text as="span" fontWeight="semibold">{q.name}</Text>
+                    <InlineStack gap="200" blockAlign="center">
+                      <Text as="span" fontWeight="semibold">{q.name}</Text>
+                      {q.hasDraft && <Badge tone="info">Unpublished changes</Badge>}
+                    </InlineStack>
                   </IndexTable.Cell>
                   <IndexTable.Cell>{q.questions}</IndexTable.Cell>
                   <IndexTable.Cell>
                     <Select
                       label="Market"
                       labelHidden
-                      options={marketOptions}
+                      options={q.published ? marketOptions : [{ label: "Publish first", value: "" }]}
                       value={q.market}
-                      disabled={busy}
+                      disabled={busy || !q.published}
                       onChange={(market) => submit({ intent: "market", id: q.id, market })}
                     />
                   </IndexTable.Cell>
                   <IndexTable.Cell>
+                    <InlineStack gap="300" wrap={false}>
+                    <Button variant="plain" onClick={() => navigate(`/app/quizzes/${q.id}`)}>Edit</Button>
+                    <Button variant="plain" onClick={() => navigate(`/app/cards/${q.id}`)}>Result cards</Button>
+                    <Button variant="plain" disabled={busy} onClick={() => submit({ intent: "duplicate", id: q.id })}>Duplicate</Button>
                     <Button tone="critical" variant="plain" disabled={busy} onClick={() => confirm(`Delete "${q.name}"? Its responses stay.`) && submit({ intent: "delete", id: q.id })}>
                       Delete
                     </Button>
+                    </InlineStack>
                   </IndexTable.Cell>
                 </IndexTable.Row>
               ))}

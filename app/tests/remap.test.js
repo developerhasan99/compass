@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { answerTags, applyArchetypes, applyRemap, emailConsent, quizVariables, referencedIds } from "../services/remap.js";
+import { answerTags, applyArchetypes, applyCards, applyRemap, emailConsent, metafieldText, quizVariables, referencedIds } from "../services/remap.js";
 
 const sweden = JSON.parse(readFileSync(new URL("./fixtures/sweden.json", import.meta.url)));
 const MEN = "gid://shopify/Collection/300524699718";
@@ -48,4 +48,32 @@ test("answerTags comes from the stored quiz, ignoring unknown choices", () => {
 test("emailConsent follows the email step (Sweden asks, single opt-in)", () => {
   assert.deepEqual(emailConsent(sweden), { optInLevel: "SINGLE_OPT_IN" });
   assert.equal(emailConsent({ questions: [] }), null);
+});
+
+test("metafieldText: text, lists and rich text become one short line; references give nothing", () => {
+  assert.equal(metafieldText("single_line_text_field", " Söt "), "Söt");
+  assert.equal(metafieldText("list.single_line_text_field", '["Håller 12+ timmar","Eau de parfum"]'), "Håller 12+ timmar, Eau de parfum");
+  const rich = JSON.stringify({ type: "root", children: [{ type: "paragraph", children: [{ type: "text", value: "Crisp" }, { type: "text", value: "blackcurrant." }] }] });
+  assert.equal(metafieldText("rich_text_field", rich), "Crisp blackcurrant.");
+  assert.equal(metafieldText("metaobject_reference", "gid://shopify/Metaobject/1"), "");
+  assert.equal(metafieldText("list.single_line_text_field", "not json"), "");
+  assert.ok(metafieldText("multi_line_text_field", "x".repeat(400)).length <= 140);
+});
+
+test("applyCards: typed line wins, fields join in order, unknown products dropped, bundle normalised", () => {
+  const P = (n) => `gid://shopify/Product/${n}`;
+  const def = { questions: [] };
+  const out = applyCards(def, {
+    fields: ["custom.fragrance_family", "custom.occasion"],
+    subtitles: { [P(1)]: "Our pick for date night", [P(9)]: "not in this quiz" },
+    bundle: { productId: P(8468974764102), handle: "6-x-50ml-parfymflasko", max: "40", label: "Get all {{count}}" },
+  }, {
+    [P(1)]: { "custom.fragrance_family": "Söt" },
+    [P(2)]: { "custom.fragrance_family": "Söt", "custom.occasion": "Dejtkväll" },
+    [P(3)]: {},
+  });
+  assert.deepEqual(out.cards.subtitles, { [P(1)]: "Our pick for date night", [P(2)]: "Söt · Dejtkväll" });
+  assert.deepEqual(out.cards.bundle, { handle: "6-x-50ml-parfymflasko", productId: "8468974764102", max: 12, label: "Get all {{count}}" });
+  assert.equal(def.cards, undefined, "input untouched");
+  assert.equal(applyCards(def, {}, {}), def, "nothing set = same definition");
 });

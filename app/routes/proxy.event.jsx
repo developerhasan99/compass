@@ -45,13 +45,21 @@ export const action = async ({ request }) => {
     tags: refs(body.tags, 50),
     recommended: refs(body.recommended, 50),
     email: EMAIL.test(body.email ?? "") ? body.email.toLowerCase() : null,
-    completedAt: body.completed ? new Date() : null,
   };
-  await prisma.response.upsert({ where: { id: body.id }, update: row, create: { id: body.id, ...row } });
+  const now = new Date();
+  await prisma.response.upsert({
+    where: { id: body.id },
+    update: row,
+    create: { id: body.id, ...row, completedAt: body.completed ? now : null, cartedAt: body.carted === true ? now : null },
+  });
+  // Completion time = first report that says completed; later reports (going back, add to cart) never move it.
+  if (body.completed) await prisma.response.updateMany({ where: { id: body.id, shop, completedAt: null }, data: { completedAt: now } });
+  // First add to cart only: never cleared by later snapshots, never moved by repeats.
+  if (body.carted === true) await prisma.response.updateMany({ where: { id: body.id, shop, cartedAt: null }, data: { cartedAt: new Date() } });
 
   // Lead → Shopify customer, once per run: the claim (leadSyncedAt null → now) wins for exactly one event.
   // Tags are recomputed from the stored quiz (never the browser's list); consent follows the quiz's email step.
-  if (quiz.pushLeads && row.email && row.completedAt && admin) {
+  if (quiz.pushLeads && row.email && body.completed && admin) {
     const recent = await prisma.response.count({ where: { shop, leadSyncedAt: { gt: new Date(Date.now() - 60_000) } } });
     if (recent >= LEADS_PER_MINUTE) {
       console.error(`[compass] lead push skipped for ${shop} response ${body.id}: over ${LEADS_PER_MINUTE}/min`);

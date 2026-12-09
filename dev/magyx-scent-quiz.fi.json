@@ -1,0 +1,4936 @@
+{
+ "name": "Löydä tuoksusi (Suomi)",
+ "preferences": {
+  "saveQuizProgress": true
+ },
+ "design": {},
+ "content": {
+  "next": {
+   "value": "Seuraava",
+   "category": "general"
+  },
+  "x_complete": {
+   "value": "{{percent}}% valmis",
+   "category": "general"
+  },
+  "add_to_cart": {
+   "value": "Lisää ostoskoriin",
+   "category": "general"
+  },
+  "sold_out": {
+   "value": "Loppuunmyyty",
+   "category": "general"
+  },
+  "retake_quiz": {
+   "value": "Tee testi uudelleen",
+   "category": "general"
+  },
+  "proceed_to_cart": {
+   "value": "Jatka ostoskoriin",
+   "category": "general"
+  },
+  "bundle_cta": {
+   "value": "Kaikki {{count}} pakettiin",
+   "category": "general"
+  },
+  "proceed_to_checkout": {
+   "value": "Jatka kassalle",
+   "category": "general"
+  },
+  "count_in_cart": {
+   "value": "{{count}} korissa",
+   "category": "general"
+  },
+  "ada_previous_question": {
+   "value": "Edellinen kysymys",
+   "category": "general"
+  },
+  "select_variant": {
+   "value": "Valitse vaihtoehto",
+   "category": "general"
+  }
+ },
+ "variables": [],
+ "questions": [
+  {
+   "ref": "q-gender",
+   "name": "Kenelle etsimme tuoksua?",
+   "blocks": [
+    {
+     "ref": "qbh-gender",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>Kenelle etsimme tuoksua?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-gender",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-gender-female",
+        "label": "Feminiininen",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-gender-female.jpg?v=142957881924917550071794004288",
+        "imageAltText": "Feminiininen",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-gender-male",
+        "label": "Maskuliininen",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-gender-male.jpg?v=47327036525294039371794004289",
+        "imageAltText": "Maskuliininen",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-gender",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [
+     {
+      "conditions": [
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-gender",
+        "operator": "is",
+        "value": "c-gender-male"
+       }
+      ],
+      "destinationRef": "q-unisex-m"
+     }
+    ],
+    "skipLogic": [],
+    "defaultDestinationRef": "q-unisex-f"
+   }
+  },
+  {
+   "ref": "q-unisex-f",
+   "name": "Sopivatko unisex-tuoksut sinulle?",
+   "blocks": [
+    {
+     "ref": "qbh-unisex-f",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>Sopivatko unisex-tuoksut sinulle?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-unisex-f",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-unisex-f-yes",
+        "label": "Kyllä, myös unisex",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-unisex-yes.jpg?v=35079816746888082411794004299",
+        "imageAltText": "Kyllä, myös unisex",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-unisex-f-no",
+        "label": "Vain feminiiniset",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-female-unisex-no.jpg?v=25916275664799083051794004288",
+        "imageAltText": "Vain feminiiniset",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-unisex-f",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "q-notes"
+   }
+  },
+  {
+   "ref": "q-unisex-m",
+   "name": "Sopivatko unisex-tuoksut sinulle?",
+   "blocks": [
+    {
+     "ref": "qbh-unisex-m",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>Sopivatko unisex-tuoksut sinulle?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-unisex-m",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-unisex-m-yes",
+        "label": "Kyllä, myös unisex",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-unisex-yes.jpg?v=35079816746888082411794004299",
+        "imageAltText": "Kyllä, myös unisex",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-unisex-m-no",
+        "label": "Vain maskuliiniset",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-male-unisex-no.jpg?v=21094093674310922011794004297",
+        "imageAltText": "Vain maskuliiniset",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-unisex-m",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "q-notes"
+   }
+  },
+  {
+   "ref": "q-scents-f",
+   "name": "Millaisia tuoksuja valitset yleensä?",
+   "blocks": [
+    {
+     "ref": "qbh-scents-f",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>Millaisia tuoksuja valitset yleensä?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-scents-f",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-scents-f-warm",
+        "label": "Lämpimiä",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-warm.jpg?v=31417705744302554891794004286",
+        "imageAltText": "Lämpimiä",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-scents-f-fresh",
+        "label": "Raikkaita",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-fresh.jpg?v=83206565462397675661794004286",
+        "imageAltText": "Raikkaita",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-scents-f",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "q-mood-f"
+   }
+  },
+  {
+   "ref": "q-scents-m",
+   "name": "Millaisia tuoksuja valitset yleensä?",
+   "blocks": [
+    {
+     "ref": "qbh-scents-m",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>Millaisia tuoksuja valitset yleensä?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-scents-m",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-scents-m-sophisticated",
+        "label": "Hienostuneita",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-refined.jpg?v=64953824630889027561794004295",
+        "imageAltText": "Hienostuneita",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-scents-m-sporty",
+        "label": "Raikkaita",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-fresh.jpg?v=143707751310212649141794004295",
+        "imageAltText": "Raikkaita",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-scents-m",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [
+     {
+      "conditions": [
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-scents-m",
+        "operator": "is",
+        "value": "c-scents-m-sporty"
+       }
+      ],
+      "destinationRef": "q-energy-m"
+     }
+    ],
+    "skipLogic": [],
+    "defaultDestinationRef": "q-mood-m"
+   }
+  },
+  {
+   "ref": "q-mood-f",
+   "name": "Millaisen tunnelman haluat luoda?",
+   "blocks": [
+    {
+     "ref": "qbh-mood-f",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>Millaisen tunnelman haluat luoda?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-mood-f",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-mood-f-sophisticated",
+        "label": "Elegantti",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-elegant.jpg?v=116264150072598612771794004284",
+        "imageAltText": "Elegantti",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-mood-f-playful",
+        "label": "Leikkisä",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-playful.jpg?v=25889082259402687381794004286",
+        "imageAltText": "Leikkisä",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-mood-f",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "q-energy-f"
+   }
+  },
+  {
+   "ref": "q-mood-m",
+   "name": "Millaisen tunnelman haluat luoda?",
+   "blocks": [
+    {
+     "ref": "qbh-mood-m",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>Millaisen tunnelman haluat luoda?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-mood-m",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-mood-m-dark",
+        "label": "Tumma",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-dark.jpg?v=165001916780468468191794004289",
+        "imageAltText": "Tumma",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-mood-m-light",
+        "label": "Kevyt",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-light.jpg?v=21222356693387075591794004295",
+        "imageAltText": "Kevyt",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-mood-m",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "q-habit-m"
+   }
+  },
+  {
+   "ref": "q-energy-f",
+   "name": "Kuinka voimakas tuoksusi saa olla?",
+   "blocks": [
+    {
+     "ref": "qbh-energy-f",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>Kuinka voimakas tuoksusi saa olla?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-energy-f",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-energy-f-bold",
+        "label": "Voimakas",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-bold.jpg?v=161821519630982081061794004283",
+        "imageAltText": "Voimakas",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-energy-f-soft",
+        "label": "Pehmeä",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-soft.jpg?v=78636148509567652021794004286",
+        "imageAltText": "Pehmeä",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-energy-f",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "q-habit-f"
+   }
+  },
+  {
+   "ref": "q-energy-m",
+   "name": "Kuinka voimakas tuoksusi saa olla?",
+   "blocks": [
+    {
+     "ref": "qbh-energy-m",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>Kuinka voimakas tuoksusi saa olla?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-energy-m",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-energy-m-sensual",
+        "label": "Lämpimiä",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-warm.jpg?v=110667867797470621171794004296",
+        "imageAltText": "Lämpimiä",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-energy-m-clean",
+        "label": "Puhdas",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-clean.jpg?v=64252463309812779791794004289",
+        "imageAltText": "Puhdas",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-energy-m",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "q-habit-m"
+   }
+  },
+  {
+   "ref": "q-habit-f",
+   "name": "Miten käytät tuoksuja?",
+   "blocks": [
+    {
+     "ref": "qbh-habit-f",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>Miten käytät tuoksuja?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-habit-f",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-habit-f-shifter",
+        "label": "Vaihtelen tuoksuja",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-female-shifter.jpg?v=171270957137454083041794004287",
+        "imageAltText": "Vaihtelen tuoksuja",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-habit-f-spritzer",
+        "label": "Yksi tunnustuoksu",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-female-spritzer.jpg?v=46714120630075045471794004287",
+        "imageAltText": "Yksi tunnustuoksu",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-habit-f",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "q-age"
+   }
+  },
+  {
+   "ref": "q-habit-m",
+   "name": "Miten käytät tuoksuja?",
+   "blocks": [
+    {
+     "ref": "qbh-habit-m",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>Miten käytät tuoksuja?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-habit-m",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-habit-m-shifter",
+        "label": "Vaihtelen tuoksuja",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-male-shifter.jpg?v=147844816895636402171794004296",
+        "imageAltText": "Vaihtelen tuoksuja",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-habit-m-spritzer",
+        "label": "Yksi tunnustuoksu",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-male-spritzer.jpg?v=67993908535735808471794004296",
+        "imageAltText": "Yksi tunnustuoksu",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-habit-m",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "q-age"
+   }
+  },
+  {
+   "ref": "q-age",
+   "name": "Kuinka vanha olet?",
+   "blocks": [
+    {
+     "ref": "qbh-age",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>Kuinka vanha olet?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbt-age",
+     "type": "text",
+     "preferences": {
+      "type": "text",
+      "content": "<p>Se auttaa meitä hiomaan suosituksiasi.</p>",
+      "textAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-age",
+     "type": "choice",
+     "preferences": {
+      "type": "multiple_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-age-0",
+        "label": "Under 25",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-age-1",
+        "label": "25-34",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-age-2",
+        "label": "35-44",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-age-3",
+        "label": "45-54",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-age-4",
+        "label": "55+",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-age-5",
+        "label": "En halua kertoa",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-age",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [
+     {
+      "conditions": [
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-gender",
+        "operator": "is",
+        "value": "c-gender-female"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-scents-f",
+        "operator": "is",
+        "value": "c-scents-f-warm"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-mood-f",
+        "operator": "is",
+        "value": "c-mood-f-sophisticated"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-energy-f",
+        "operator": "is",
+        "value": "c-energy-f-bold"
+       }
+      ],
+      "destinationRef": "q-feel-f-warm-sophisticated-bold"
+     },
+     {
+      "conditions": [
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-gender",
+        "operator": "is",
+        "value": "c-gender-female"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-scents-f",
+        "operator": "is",
+        "value": "c-scents-f-warm"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-mood-f",
+        "operator": "is",
+        "value": "c-mood-f-sophisticated"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-energy-f",
+        "operator": "is",
+        "value": "c-energy-f-soft"
+       }
+      ],
+      "destinationRef": "q-feel-f-warm-sophisticated-soft"
+     },
+     {
+      "conditions": [
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-gender",
+        "operator": "is",
+        "value": "c-gender-female"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-scents-f",
+        "operator": "is",
+        "value": "c-scents-f-warm"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-mood-f",
+        "operator": "is",
+        "value": "c-mood-f-playful"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-energy-f",
+        "operator": "is",
+        "value": "c-energy-f-bold"
+       }
+      ],
+      "destinationRef": "q-feel-f-warm-playful-bold"
+     },
+     {
+      "conditions": [
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-gender",
+        "operator": "is",
+        "value": "c-gender-female"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-scents-f",
+        "operator": "is",
+        "value": "c-scents-f-warm"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-mood-f",
+        "operator": "is",
+        "value": "c-mood-f-playful"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-energy-f",
+        "operator": "is",
+        "value": "c-energy-f-soft"
+       }
+      ],
+      "destinationRef": "q-feel-f-warm-playful-soft"
+     },
+     {
+      "conditions": [
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-gender",
+        "operator": "is",
+        "value": "c-gender-female"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-scents-f",
+        "operator": "is",
+        "value": "c-scents-f-fresh"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-mood-f",
+        "operator": "is",
+        "value": "c-mood-f-sophisticated"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-energy-f",
+        "operator": "is",
+        "value": "c-energy-f-bold"
+       }
+      ],
+      "destinationRef": "q-feel-f-fresh-sophisticated-bold"
+     },
+     {
+      "conditions": [
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-gender",
+        "operator": "is",
+        "value": "c-gender-female"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-scents-f",
+        "operator": "is",
+        "value": "c-scents-f-fresh"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-mood-f",
+        "operator": "is",
+        "value": "c-mood-f-sophisticated"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-energy-f",
+        "operator": "is",
+        "value": "c-energy-f-soft"
+       }
+      ],
+      "destinationRef": "q-feel-f-fresh-sophisticated-soft"
+     },
+     {
+      "conditions": [
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-gender",
+        "operator": "is",
+        "value": "c-gender-female"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-scents-f",
+        "operator": "is",
+        "value": "c-scents-f-fresh"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-mood-f",
+        "operator": "is",
+        "value": "c-mood-f-playful"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-energy-f",
+        "operator": "is",
+        "value": "c-energy-f-bold"
+       }
+      ],
+      "destinationRef": "q-feel-f-fresh-playful-bold"
+     },
+     {
+      "conditions": [
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-gender",
+        "operator": "is",
+        "value": "c-gender-female"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-scents-f",
+        "operator": "is",
+        "value": "c-scents-f-fresh"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-mood-f",
+        "operator": "is",
+        "value": "c-mood-f-playful"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-energy-f",
+        "operator": "is",
+        "value": "c-energy-f-soft"
+       }
+      ],
+      "destinationRef": "q-feel-f-fresh-playful-soft"
+     },
+     {
+      "conditions": [
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-gender",
+        "operator": "is",
+        "value": "c-gender-male"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-scents-m",
+        "operator": "is",
+        "value": "c-scents-m-sophisticated"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-mood-m",
+        "operator": "is",
+        "value": "c-mood-m-dark"
+       }
+      ],
+      "destinationRef": "q-feel-m-sophisticated-dark"
+     },
+     {
+      "conditions": [
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-gender",
+        "operator": "is",
+        "value": "c-gender-male"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-scents-m",
+        "operator": "is",
+        "value": "c-scents-m-sophisticated"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-mood-m",
+        "operator": "is",
+        "value": "c-mood-m-light"
+       }
+      ],
+      "destinationRef": "q-feel-m-sophisticated-light"
+     },
+     {
+      "conditions": [
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-gender",
+        "operator": "is",
+        "value": "c-gender-male"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-scents-m",
+        "operator": "is",
+        "value": "c-scents-m-sporty"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-energy-m",
+        "operator": "is",
+        "value": "c-energy-m-sensual"
+       }
+      ],
+      "destinationRef": "q-feel-m-sporty-sensual"
+     },
+     {
+      "conditions": [
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-gender",
+        "operator": "is",
+        "value": "c-gender-male"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-scents-m",
+        "operator": "is",
+        "value": "c-scents-m-sporty"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-energy-m",
+        "operator": "is",
+        "value": "c-energy-m-clean"
+       }
+      ],
+      "destinationRef": "q-feel-m-sporty-clean"
+     }
+    ],
+    "skipLogic": [],
+    "defaultDestinationRef": "results"
+   }
+  },
+  {
+   "ref": "q-feel-f-warm-sophisticated-bold",
+   "name": "Millaisen olon haluat tuoksusi antavan?",
+   "blocks": [
+    {
+     "ref": "qbh-feel-f-warm-sophisticated-bold",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>Millaisen olon haluat tuoksusi antavan?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-feel-f-warm-sophisticated-bold",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-feel-f-warm-sophisticated-bold-adventurous",
+        "label": "Ulospäinsuuntautunut & seikkailunhaluinen",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-adventurous.jpg?v=40649374596362829231794004284",
+        "imageAltText": "Ulospäinsuuntautunut & seikkailunhaluinen",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8529099194438",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/7892876918854",
+         "gid://shopify/Product/8546897068102",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8546891923526",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8546899394630"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-warm-sophisticated-bold-chic",
+        "label": "Aistikas & tyylikäs",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-chic.jpg?v=38463887113918973701794004284",
+        "imageAltText": "Aistikas & tyylikäs",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8529099194438",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8546897068102",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/7892876918854",
+         "gid://shopify/Product/8546891923526",
+         "gid://shopify/Product/8546897887302",
+         "gid://shopify/Product/8546899394630"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-warm-sophisticated-bold-flirty",
+        "label": "Leikkisä & flirttaileva",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-flirty.jpg?v=8634487893227354281794004285",
+        "imageAltText": "Leikkisä & flirttaileva",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/8529099194438",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8546897068102",
+         "gid://shopify/Product/7892876918854",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8546891923526",
+         "gid://shopify/Product/8546897887302"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-warm-sophisticated-bold-mysterious",
+        "label": "Seksikäs & salaperäinen",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-mysterious.jpg?v=68512820479628384111794004285",
+        "imageAltText": "Seksikäs & salaperäinen",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8529099194438",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/7892876918854",
+         "gid://shopify/Product/8546897068102",
+         "gid://shopify/Product/8546891923526",
+         "gid://shopify/Product/8546897887302",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8546899394630"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-warm-sophisticated-bold-relaxed",
+        "label": "Rento & helppo",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-relaxed.jpg?v=81883389323018494971794004285",
+        "imageAltText": "Rento & helppo",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/7892876918854",
+         "gid://shopify/Product/8546897887302",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8529099194438",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/8546898673734",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8407767810118",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8315510751302"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-feel-f-warm-sophisticated-bold",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "results"
+   }
+  },
+  {
+   "ref": "q-feel-f-warm-sophisticated-soft",
+   "name": "Millaisen olon haluat tuoksusi antavan?",
+   "blocks": [
+    {
+     "ref": "qbh-feel-f-warm-sophisticated-soft",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>Millaisen olon haluat tuoksusi antavan?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-feel-f-warm-sophisticated-soft",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-feel-f-warm-sophisticated-soft-adventurous",
+        "label": "Ulospäinsuuntautunut & seikkailunhaluinen",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-adventurous.jpg?v=40649374596362829231794004284",
+        "imageAltText": "Ulospäinsuuntautunut & seikkailunhaluinen",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/8407767515206",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8245970501702"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-warm-sophisticated-soft-chic",
+        "label": "Aistikas & tyylikäs",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-chic.jpg?v=38463887113918973701794004284",
+        "imageAltText": "Aistikas & tyylikäs",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8407767515206",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8407767810118"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-warm-sophisticated-soft-flirty",
+        "label": "Leikkisä & flirttaileva",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-flirty.jpg?v=8634487893227354281794004285",
+        "imageAltText": "Leikkisä & flirttaileva",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8407767515206",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/10346933092422"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-warm-sophisticated-soft-mysterious",
+        "label": "Seksikäs & salaperäinen",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-mysterious.jpg?v=68512820479628384111794004285",
+        "imageAltText": "Seksikäs & salaperäinen",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/8407767515206",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8245970567238"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-warm-sophisticated-soft-relaxed",
+        "label": "Rento & helppo",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-relaxed.jpg?v=81883389323018494971794004285",
+        "imageAltText": "Rento & helppo",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8407767810118",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8546895102022",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/10346933354566"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-feel-f-warm-sophisticated-soft",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "results"
+   }
+  },
+  {
+   "ref": "q-feel-f-warm-playful-bold",
+   "name": "Millaisen olon haluat tuoksusi antavan?",
+   "blocks": [
+    {
+     "ref": "qbh-feel-f-warm-playful-bold",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>Millaisen olon haluat tuoksusi antavan?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-feel-f-warm-playful-bold",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-feel-f-warm-playful-bold-adventurous",
+        "label": "Ulospäinsuuntautunut & seikkailunhaluinen",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-adventurous.jpg?v=40649374596362829231794004284",
+        "imageAltText": "Ulospäinsuuntautunut & seikkailunhaluinen",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/10346933256262",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/8546897068102"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-warm-playful-bold-chic",
+        "label": "Aistikas & tyylikäs",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-chic.jpg?v=38463887113918973701794004284",
+        "imageAltText": "Aistikas & tyylikäs",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/8546897068102",
+         "gid://shopify/Product/10346933256262"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-warm-playful-bold-flirty",
+        "label": "Leikkisä & flirttaileva",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-flirty.jpg?v=8634487893227354281794004285",
+        "imageAltText": "Leikkisä & flirttaileva",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8546895102022",
+         "gid://shopify/Product/10346933256262",
+         "gid://shopify/Product/8546897068102"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-warm-playful-bold-mysterious",
+        "label": "Seksikäs & salaperäinen",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-mysterious.jpg?v=68512820479628384111794004285",
+        "imageAltText": "Seksikäs & salaperäinen",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/8546897068102",
+         "gid://shopify/Product/10346933256262",
+         "gid://shopify/Product/8245970272326"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-warm-playful-bold-relaxed",
+        "label": "Rento & helppo",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-relaxed.jpg?v=81883389323018494971794004285",
+        "imageAltText": "Rento & helppo",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/8546895102022",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8245970501702"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-feel-f-warm-playful-bold",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "results"
+   }
+  },
+  {
+   "ref": "q-feel-f-warm-playful-soft",
+   "name": "Millaisen olon haluat tuoksusi antavan?",
+   "blocks": [
+    {
+     "ref": "qbh-feel-f-warm-playful-soft",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>Millaisen olon haluat tuoksusi antavan?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-feel-f-warm-playful-soft",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-feel-f-warm-playful-soft-adventurous",
+        "label": "Ulospäinsuuntautunut & seikkailunhaluinen",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-adventurous.jpg?v=40649374596362829231794004284",
+        "imageAltText": "Ulospäinsuuntautunut & seikkailunhaluinen",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/10346933256262",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8546895102022",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8555398168646"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-warm-playful-soft-chic",
+        "label": "Aistikas & tyylikäs",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-chic.jpg?v=38463887113918973701794004284",
+        "imageAltText": "Aistikas & tyylikäs",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8546895102022",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/10346933256262",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/10220676677702"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-warm-playful-soft-flirty",
+        "label": "Leikkisä & flirttaileva",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-flirty.jpg?v=8634487893227354281794004285",
+        "imageAltText": "Leikkisä & flirttaileva",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8546895102022",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/10346933256262",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8555398168646"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-warm-playful-soft-mysterious",
+        "label": "Seksikäs & salaperäinen",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-mysterious.jpg?v=68512820479628384111794004285",
+        "imageAltText": "Seksikäs & salaperäinen",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/10346933256262",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8546895102022",
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8546897068102"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-warm-playful-soft-relaxed",
+        "label": "Rento & helppo",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-relaxed.jpg?v=81883389323018494971794004285",
+        "imageAltText": "Rento & helppo",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8546895102022",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245967978566"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-feel-f-warm-playful-soft",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "results"
+   }
+  },
+  {
+   "ref": "q-feel-f-fresh-sophisticated-bold",
+   "name": "Millaisen olon haluat tuoksusi antavan?",
+   "blocks": [
+    {
+     "ref": "qbh-feel-f-fresh-sophisticated-bold",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>Millaisen olon haluat tuoksusi antavan?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-feel-f-fresh-sophisticated-bold",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-feel-f-fresh-sophisticated-bold-adventurous",
+        "label": "Ulospäinsuuntautunut & seikkailunhaluinen",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-adventurous.jpg?v=40649374596362829231794004284",
+        "imageAltText": "Ulospäinsuuntautunut & seikkailunhaluinen",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/8407767154758",
+         "gid://shopify/Product/8245967814726"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-fresh-sophisticated-bold-chic",
+        "label": "Aistikas & tyylikäs",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-chic.jpg?v=38463887113918973701794004284",
+        "imageAltText": "Aistikas & tyylikäs",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8407767515206",
+         "gid://shopify/Product/8407767154758",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/8432714448966",
+         "gid://shopify/Product/8407767810118"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-fresh-sophisticated-bold-flirty",
+        "label": "Leikkisä & flirttaileva",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-flirty.jpg?v=8634487893227354281794004285",
+        "imageAltText": "Leikkisä & flirttaileva",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/8407767154758",
+         "gid://shopify/Product/8245967814726",
+         "gid://shopify/Product/8407767515206"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-fresh-sophisticated-bold-mysterious",
+        "label": "Seksikäs & salaperäinen",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-mysterious.jpg?v=68512820479628384111794004285",
+        "imageAltText": "Seksikäs & salaperäinen",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8407767515206",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8407767810118",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/8245967814726"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-fresh-sophisticated-bold-relaxed",
+        "label": "Rento & helppo",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-relaxed.jpg?v=81883389323018494971794004285",
+        "imageAltText": "Rento & helppo",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8407767154758",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8432714448966",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/8245967814726"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-feel-f-fresh-sophisticated-bold",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "results"
+   }
+  },
+  {
+   "ref": "q-feel-f-fresh-sophisticated-soft",
+   "name": "Millaisen olon haluat tuoksusi antavan?",
+   "blocks": [
+    {
+     "ref": "qbh-feel-f-fresh-sophisticated-soft",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>Millaisen olon haluat tuoksusi antavan?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-feel-f-fresh-sophisticated-soft",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-feel-f-fresh-sophisticated-soft-adventurous",
+        "label": "Ulospäinsuuntautunut & seikkailunhaluinen",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-adventurous.jpg?v=40649374596362829231794004284",
+        "imageAltText": "Ulospäinsuuntautunut & seikkailunhaluinen",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/8555398168646",
+         "gid://shopify/Product/8407767154758",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8432714448966",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8245967814726",
+         "gid://shopify/Product/8245970272326"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-fresh-sophisticated-soft-chic",
+        "label": "Aistikas & tyylikäs",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-chic.jpg?v=38463887113918973701794004284",
+        "imageAltText": "Aistikas & tyylikäs",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/8407767154758",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8407767515206",
+         "gid://shopify/Product/8432714448966",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8546895102022",
+         "gid://shopify/Product/8245967814726"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-fresh-sophisticated-soft-flirty",
+        "label": "Leikkisä & flirttaileva",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-flirty.jpg?v=8634487893227354281794004285",
+        "imageAltText": "Leikkisä & flirttaileva",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8546895102022",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/8555398168646",
+         "gid://shopify/Product/8407767154758",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8432714448966",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/8245967814726"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-fresh-sophisticated-soft-mysterious",
+        "label": "Seksikäs & salaperäinen",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-mysterious.jpg?v=68512820479628384111794004285",
+        "imageAltText": "Seksikäs & salaperäinen",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/8407767515206",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8407767154758",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/8555398168646",
+         "gid://shopify/Product/8546895102022"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-fresh-sophisticated-soft-relaxed",
+        "label": "Rento & helppo",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-relaxed.jpg?v=81883389323018494971794004285",
+        "imageAltText": "Rento & helppo",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8407767154758",
+         "gid://shopify/Product/8432714448966",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8546895102022",
+         "gid://shopify/Product/8555398168646",
+         "gid://shopify/Product/8245967814726",
+         "gid://shopify/Product/8245969551430"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-feel-f-fresh-sophisticated-soft",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "results"
+   }
+  },
+  {
+   "ref": "q-feel-f-fresh-playful-bold",
+   "name": "Millaisen olon haluat tuoksusi antavan?",
+   "blocks": [
+    {
+     "ref": "qbh-feel-f-fresh-playful-bold",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>Millaisen olon haluat tuoksusi antavan?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-feel-f-fresh-playful-bold",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-feel-f-fresh-playful-bold-adventurous",
+        "label": "Ulospäinsuuntautunut & seikkailunhaluinen",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-adventurous.jpg?v=40649374596362829231794004284",
+        "imageAltText": "Ulospäinsuuntautunut & seikkailunhaluinen",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8555398168646",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/8245967814726",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8245970567238"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-fresh-playful-bold-chic",
+        "label": "Aistikas & tyylikäs",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-chic.jpg?v=38463887113918973701794004284",
+        "imageAltText": "Aistikas & tyylikäs",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/8555398168646",
+         "gid://shopify/Product/8245967814726",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/8315510751302"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-fresh-playful-bold-flirty",
+        "label": "Leikkisä & flirttaileva",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-flirty.jpg?v=8634487893227354281794004285",
+        "imageAltText": "Leikkisä & flirttaileva",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8555398168646",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/8245967814726",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8245970567238"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-fresh-playful-bold-mysterious",
+        "label": "Seksikäs & salaperäinen",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-mysterious.jpg?v=68512820479628384111794004285",
+        "imageAltText": "Seksikäs & salaperäinen",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8555398168646",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8245967814726",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/10346933092422"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-fresh-playful-bold-relaxed",
+        "label": "Rento & helppo",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-relaxed.jpg?v=81883389323018494971794004285",
+        "imageAltText": "Rento & helppo",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8555398168646",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8407767154758",
+         "gid://shopify/Product/8245967814726",
+         "gid://shopify/Product/8432714448966",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8245970272326"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-feel-f-fresh-playful-bold",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "results"
+   }
+  },
+  {
+   "ref": "q-feel-f-fresh-playful-soft",
+   "name": "Millaisen olon haluat tuoksusi antavan?",
+   "blocks": [
+    {
+     "ref": "qbh-feel-f-fresh-playful-soft",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>Millaisen olon haluat tuoksusi antavan?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-feel-f-fresh-playful-soft",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-feel-f-fresh-playful-soft-adventurous",
+        "label": "Ulospäinsuuntautunut & seikkailunhaluinen",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-adventurous.jpg?v=40649374596362829231794004284",
+        "imageAltText": "Ulospäinsuuntautunut & seikkailunhaluinen",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8407767154758",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/8555398168646",
+         "gid://shopify/Product/8245967814726",
+         "gid://shopify/Product/10346933092422"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-fresh-playful-soft-chic",
+        "label": "Aistikas & tyylikäs",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-chic.jpg?v=38463887113918973701794004284",
+        "imageAltText": "Aistikas & tyylikäs",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8407767154758",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8432714448966",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8245967814726",
+         "gid://shopify/Product/8407767515206",
+         "gid://shopify/Product/10346933420102"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-fresh-playful-soft-flirty",
+        "label": "Leikkisä & flirttaileva",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-flirty.jpg?v=8634487893227354281794004285",
+        "imageAltText": "Leikkisä & flirttaileva",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8407767154758",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/8555398168646",
+         "gid://shopify/Product/8245967814726",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/8432714448966"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-fresh-playful-soft-mysterious",
+        "label": "Seksikäs & salaperäinen",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-mysterious.jpg?v=68512820479628384111794004285",
+        "imageAltText": "Seksikäs & salaperäinen",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8407767154758",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8245967814726",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8407767515206"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-fresh-playful-soft-relaxed",
+        "label": "Rento & helppo",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-relaxed.jpg?v=81883389323018494971794004285",
+        "imageAltText": "Rento & helppo",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8407767154758",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8432714448966",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/8245967814726",
+         "gid://shopify/Product/8245970272326"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-feel-f-fresh-playful-soft",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "results"
+   }
+  },
+  {
+   "ref": "q-feel-m-sophisticated-dark",
+   "name": "Millaisen olon haluat tuoksusi antavan?",
+   "blocks": [
+    {
+     "ref": "qbh-feel-m-sophisticated-dark",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>Millaisen olon haluat tuoksusi antavan?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-feel-m-sophisticated-dark",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-feel-m-sophisticated-dark-casual",
+        "label": "Huoleton & arkinen",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-casual.jpg?v=53991967701729197281794004290",
+        "imageAltText": "Huoleton & arkinen",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8546897887302",
+         "gid://shopify/Product/8432856891462",
+         "gid://shopify/Product/8546891923526",
+         "gid://shopify/Product/8529099194438",
+         "gid://shopify/Product/8245968732230",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8546898673734",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245970174022",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8546896412742",
+         "gid://shopify/Product/8546899984454"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-m-sophisticated-dark-sensual",
+        "label": "Itsevarma & aistikas",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-sensual.jpg?v=55792331599527500271794004291",
+        "imageAltText": "Itsevarma & aistikas",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8546891923526",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8245968732230",
+         "gid://shopify/Product/8529099194438",
+         "gid://shopify/Product/8546899984454",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8546899394630",
+         "gid://shopify/Product/8245970174022",
+         "gid://shopify/Product/8546897887302",
+         "gid://shopify/Product/10346933223494"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-m-sophisticated-dark-adventurous",
+        "label": "Ulospäinsuuntautunut & seikkailunhaluinen",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-adventurous.jpg?v=169909449902195253791794004290",
+        "imageAltText": "Ulospäinsuuntautunut & seikkailunhaluinen",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8546891923526",
+         "gid://shopify/Product/8529099194438",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8245968732230",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245970174022",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8546899984454",
+         "gid://shopify/Product/10346933223494",
+         "gid://shopify/Product/8245969420358",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8546899394630"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-m-sophisticated-dark-clean",
+        "label": "Raikas & puhdas",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-clean.jpg?v=113364004439098629381794004291",
+        "imageAltText": "Raikas & puhdas",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8546897887302",
+         "gid://shopify/Product/8432856891462",
+         "gid://shopify/Product/8546891923526",
+         "gid://shopify/Product/8529099194438",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8546898673734",
+         "gid://shopify/Product/8245968732230",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8245970174022",
+         "gid://shopify/Product/8546896412742",
+         "gid://shopify/Product/8546899984454"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-m-sophisticated-dark-classic",
+        "label": "Klassinen & ajaton",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-classic.jpg?v=161850707363910212851794004291",
+        "imageAltText": "Klassinen & ajaton",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8529099194438",
+         "gid://shopify/Product/8546891923526",
+         "gid://shopify/Product/8245970174022",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8432856891462",
+         "gid://shopify/Product/8546899984454",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8546891432006",
+         "gid://shopify/Product/8245968732230",
+         "gid://shopify/Product/8546897887302",
+         "gid://shopify/Product/8245969420358"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-feel-m-sophisticated-dark",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "results"
+   }
+  },
+  {
+   "ref": "q-feel-m-sophisticated-light",
+   "name": "Millaisen olon haluat tuoksusi antavan?",
+   "blocks": [
+    {
+     "ref": "qbh-feel-m-sophisticated-light",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>Millaisen olon haluat tuoksusi antavan?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-feel-m-sophisticated-light",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-feel-m-sophisticated-light-casual",
+        "label": "Huoleton & arkinen",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-casual.jpg?v=53991967701729197281794004290",
+        "imageAltText": "Huoleton & arkinen",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8432855220294",
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8245968928838",
+         "gid://shopify/Product/8546904866886",
+         "gid://shopify/Product/8245969748038",
+         "gid://shopify/Product/7892873478214",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245969059910",
+         "gid://shopify/Product/7892877410374",
+         "gid://shopify/Product/8546886254662",
+         "gid://shopify/Product/8245969616966",
+         "gid://shopify/Product/8245969420358"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-m-sophisticated-light-sensual",
+        "label": "Itsevarma & aistikas",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-sensual.jpg?v=55792331599527500271794004291",
+        "imageAltText": "Itsevarma & aistikas",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245969420358",
+         "gid://shopify/Product/8245969322054",
+         "gid://shopify/Product/8245968928838",
+         "gid://shopify/Product/7892873478214",
+         "gid://shopify/Product/8245969190982",
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8546904866886",
+         "gid://shopify/Product/8559031451718",
+         "gid://shopify/Product/8432855220294",
+         "gid://shopify/Product/8245968994374",
+         "gid://shopify/Product/7892877410374",
+         "gid://shopify/Product/8245970600006"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-m-sophisticated-light-adventurous",
+        "label": "Ulospäinsuuntautunut & seikkailunhaluinen",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-adventurous.jpg?v=169909449902195253791794004290",
+        "imageAltText": "Ulospäinsuuntautunut & seikkailunhaluinen",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8432855220294",
+         "gid://shopify/Product/8245969420358",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245968928838",
+         "gid://shopify/Product/8245969059910",
+         "gid://shopify/Product/8245969616966",
+         "gid://shopify/Product/8245969190982",
+         "gid://shopify/Product/8245969748038",
+         "gid://shopify/Product/8546904866886",
+         "gid://shopify/Product/8245969322054",
+         "gid://shopify/Product/7892873478214"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-m-sophisticated-light-clean",
+        "label": "Raikas & puhdas",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-clean.jpg?v=113364004439098629381794004291",
+        "imageAltText": "Raikas & puhdas",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8432855220294",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245969059910",
+         "gid://shopify/Product/8245969616966",
+         "gid://shopify/Product/8245968928838",
+         "gid://shopify/Product/8245969748038",
+         "gid://shopify/Product/8546904866886",
+         "gid://shopify/Product/8245969190982",
+         "gid://shopify/Product/8546886254662",
+         "gid://shopify/Product/7892873478214",
+         "gid://shopify/Product/7892877410374"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-m-sophisticated-light-classic",
+        "label": "Klassinen & ajaton",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-classic.jpg?v=161850707363910212851794004291",
+        "imageAltText": "Klassinen & ajaton",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8432855220294",
+         "gid://shopify/Product/8245968928838",
+         "gid://shopify/Product/8245969190982",
+         "gid://shopify/Product/7892873478214",
+         "gid://shopify/Product/8245969748038",
+         "gid://shopify/Product/7892877410374",
+         "gid://shopify/Product/8245969420358",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245969616966",
+         "gid://shopify/Product/8245969879110",
+         "gid://shopify/Product/8245969059910"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-feel-m-sophisticated-light",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "results"
+   }
+  },
+  {
+   "ref": "q-feel-m-sporty-sensual",
+   "name": "Millaisen olon haluat tuoksusi antavan?",
+   "blocks": [
+    {
+     "ref": "qbh-feel-m-sporty-sensual",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>Millaisen olon haluat tuoksusi antavan?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-feel-m-sporty-sensual",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-feel-m-sporty-sensual-casual",
+        "label": "Huoleton & arkinen",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-casual.jpg?v=53991967701729197281794004290",
+        "imageAltText": "Huoleton & arkinen",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8432856891462",
+         "gid://shopify/Product/10346933190726",
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8245969125446",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8245968928838",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8245969322054",
+         "gid://shopify/Product/8245968994374",
+         "gid://shopify/Product/8245969780806"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-m-sporty-sensual-sensual",
+        "label": "Itsevarma & aistikas",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-sensual.jpg?v=55792331599527500271794004291",
+        "imageAltText": "Itsevarma & aistikas",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10346933190726",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8245969125446",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8245968994374",
+         "gid://shopify/Product/8407768629318",
+         "gid://shopify/Product/8546897068102",
+         "gid://shopify/Product/8245969780806",
+         "gid://shopify/Product/8245969322054",
+         "gid://shopify/Product/8245968732230"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-m-sporty-sensual-adventurous",
+        "label": "Ulospäinsuuntautunut & seikkailunhaluinen",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-adventurous.jpg?v=169909449902195253791794004290",
+        "imageAltText": "Ulospäinsuuntautunut & seikkailunhaluinen",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10346933190726",
+         "gid://shopify/Product/8245969125446",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8245968994374",
+         "gid://shopify/Product/8245969322054",
+         "gid://shopify/Product/8407768629318",
+         "gid://shopify/Product/8245969780806",
+         "gid://shopify/Product/8546897068102",
+         "gid://shopify/Product/8245968732230"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-m-sporty-sensual-clean",
+        "label": "Raikas & puhdas",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-clean.jpg?v=113364004439098629381794004291",
+        "imageAltText": "Raikas & puhdas",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8432856891462",
+         "gid://shopify/Product/10346933190726",
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8245969125446",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8245968928838",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8245968994374",
+         "gid://shopify/Product/8546904866886",
+         "gid://shopify/Product/8245969748038"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-m-sporty-sensual-classic",
+        "label": "Klassinen & ajaton",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-classic.jpg?v=161850707363910212851794004291",
+        "imageAltText": "Klassinen & ajaton",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8432856891462",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/10346933190726",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8245969125446",
+         "gid://shopify/Product/8245970174022",
+         "gid://shopify/Product/8245968928838",
+         "gid://shopify/Product/8546891923526",
+         "gid://shopify/Product/8546891432006",
+         "gid://shopify/Product/8245968994374"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-feel-m-sporty-sensual",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "results"
+   }
+  },
+  {
+   "ref": "q-feel-m-sporty-clean",
+   "name": "Millaisen olon haluat tuoksusi antavan?",
+   "blocks": [
+    {
+     "ref": "qbh-feel-m-sporty-clean",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>Millaisen olon haluat tuoksusi antavan?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-feel-m-sporty-clean",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-feel-m-sporty-clean-casual",
+        "label": "Huoleton & arkinen",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-casual.jpg?v=53991967701729197281794004290",
+        "imageAltText": "Huoleton & arkinen",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245969616966",
+         "gid://shopify/Product/8432855220294",
+         "gid://shopify/Product/8245969059910",
+         "gid://shopify/Product/8546904866886",
+         "gid://shopify/Product/8245968928838",
+         "gid://shopify/Product/8546886254662",
+         "gid://shopify/Product/8245969748038",
+         "gid://shopify/Product/10346933551174",
+         "gid://shopify/Product/7892877410374",
+         "gid://shopify/Product/8245969879110"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-m-sporty-clean-sensual",
+        "label": "Itsevarma & aistikas",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-sensual.jpg?v=55792331599527500271794004291",
+        "imageAltText": "Itsevarma & aistikas",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245969616966",
+         "gid://shopify/Product/8546904866886",
+         "gid://shopify/Product/8245969059910",
+         "gid://shopify/Product/8245968928838",
+         "gid://shopify/Product/8432855220294",
+         "gid://shopify/Product/8245969322054",
+         "gid://shopify/Product/8559031451718",
+         "gid://shopify/Product/10346933551174",
+         "gid://shopify/Product/8546886254662",
+         "gid://shopify/Product/8245969420358"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-m-sporty-clean-adventurous",
+        "label": "Ulospäinsuuntautunut & seikkailunhaluinen",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-adventurous.jpg?v=169909449902195253791794004290",
+        "imageAltText": "Ulospäinsuuntautunut & seikkailunhaluinen",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245969616966",
+         "gid://shopify/Product/8245969059910",
+         "gid://shopify/Product/8432855220294",
+         "gid://shopify/Product/8546904866886",
+         "gid://shopify/Product/8546886254662",
+         "gid://shopify/Product/8245968928838",
+         "gid://shopify/Product/8245969748038",
+         "gid://shopify/Product/8245969322054",
+         "gid://shopify/Product/8559031451718",
+         "gid://shopify/Product/8245969190982"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-m-sporty-clean-clean",
+        "label": "Raikas & puhdas",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-clean.jpg?v=113364004439098629381794004291",
+        "imageAltText": "Raikas & puhdas",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245969616966",
+         "gid://shopify/Product/8245969059910",
+         "gid://shopify/Product/8432855220294",
+         "gid://shopify/Product/8546904866886",
+         "gid://shopify/Product/8546886254662",
+         "gid://shopify/Product/8245968928838",
+         "gid://shopify/Product/8245969748038",
+         "gid://shopify/Product/10346933551174",
+         "gid://shopify/Product/8245969190982",
+         "gid://shopify/Product/7892877410374"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-m-sporty-clean-classic",
+        "label": "Klassinen & ajaton",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-classic.jpg?v=161850707363910212851794004291",
+        "imageAltText": "Klassinen & ajaton",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245969616966",
+         "gid://shopify/Product/8432855220294",
+         "gid://shopify/Product/8245969059910",
+         "gid://shopify/Product/8245968928838",
+         "gid://shopify/Product/8245969748038",
+         "gid://shopify/Product/10346933551174",
+         "gid://shopify/Product/8245969190982",
+         "gid://shopify/Product/7892877410374",
+         "gid://shopify/Product/8546904866886",
+         "gid://shopify/Product/8245969879110"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-feel-m-sporty-clean",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "results"
+   }
+  },
+  {
+   "ref": "q-notes",
+   "name": "Valitse enintään 3 lempinuottia",
+   "blocks": [
+    {
+     "ref": "qbh-notes",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>Valitse enintään 3 lempinuottia</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbt-notes",
+     "type": "text",
+     "preferences": {
+      "type": "text",
+      "content": "<p>Etkö ole varma? Ohita. Löydämme silti sopivan tuoksun.</p>",
+      "textAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-notes",
+     "type": "choice",
+     "preferences": {
+      "type": "multiple_choice",
+      "multipleSelection": true,
+      "choices": [
+       {
+        "ref": "c-notes-vanilla",
+        "label": "Vanilja",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8546891923526",
+         "gid://shopify/Product/8546891432006",
+         "gid://shopify/Product/8546897068102",
+         "gid://shopify/Product/8546895102022",
+         "gid://shopify/Product/8546899394630",
+         "gid://shopify/Product/8546898673734",
+         "gid://shopify/Product/8555398168646",
+         "gid://shopify/Product/8245968994374",
+         "gid://shopify/Product/8245969780806",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8432856891462",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/8245968928838",
+         "gid://shopify/Product/8245969682502",
+         "gid://shopify/Product/7892873478214",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8407767515206",
+         "gid://shopify/Product/8407768629318"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-amber",
+        "label": "Ambra",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10346933551174",
+         "gid://shopify/Product/8546891923526",
+         "gid://shopify/Product/8546891432006",
+         "gid://shopify/Product/8546897887302",
+         "gid://shopify/Product/8546899394630",
+         "gid://shopify/Product/8546898673734",
+         "gid://shopify/Product/8245969780806",
+         "gid://shopify/Product/10346933223494",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/7892876918854",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8315511341126"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-musk",
+        "label": "Myski",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8546886254662",
+         "gid://shopify/Product/8546891432006",
+         "gid://shopify/Product/8555398168646",
+         "gid://shopify/Product/8245968994374",
+         "gid://shopify/Product/8245969059910",
+         "gid://shopify/Product/8245969879110",
+         "gid://shopify/Product/10346933223494",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8407767154758"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-tonka",
+        "label": "Tonka",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8546887565382",
+         "gid://shopify/Product/8546891432006",
+         "gid://shopify/Product/8546897068102",
+         "gid://shopify/Product/8555398168646",
+         "gid://shopify/Product/8245968994374",
+         "gid://shopify/Product/8245969125446",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8407768629318"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-spices",
+        "label": "Mausteet",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8546886254662",
+         "gid://shopify/Product/8546904866886",
+         "gid://shopify/Product/8546897068102",
+         "gid://shopify/Product/8546899984454",
+         "gid://shopify/Product/8555398103110",
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8245968994374",
+         "gid://shopify/Product/8245969125446",
+         "gid://shopify/Product/8245969322054",
+         "gid://shopify/Product/8245969420358",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245969780806",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8432856891462",
+         "gid://shopify/Product/10346933223494",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/8245970600006",
+         "gid://shopify/Product/7892876918854",
+         "gid://shopify/Product/7892877410374",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/10346933190726",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8315511341126"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-smoky-incense",
+        "label": "Savuinen / Suitsuke",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8546886254662",
+         "gid://shopify/Product/8546904866886",
+         "gid://shopify/Product/8546897068102",
+         "gid://shopify/Product/8546896412742",
+         "gid://shopify/Product/8546899984454",
+         "gid://shopify/Product/8546898673734",
+         "gid://shopify/Product/8559031451718",
+         "gid://shopify/Product/8432855220294",
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8407768629318",
+         "gid://shopify/Product/8529099194438"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-oud-wood",
+        "label": "Oud",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8546891923526",
+         "gid://shopify/Product/8245970174022"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-sandalwood",
+        "label": "Santelipuu",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/10346933551174",
+         "gid://shopify/Product/8546896412742",
+         "gid://shopify/Product/8546898673734",
+         "gid://shopify/Product/8555398168646",
+         "gid://shopify/Product/8555398103110",
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8245969125446",
+         "gid://shopify/Product/8245969748038",
+         "gid://shopify/Product/8245969879110",
+         "gid://shopify/Product/8432856891462",
+         "gid://shopify/Product/8245970174022",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/8245968928838",
+         "gid://shopify/Product/8245969682502",
+         "gid://shopify/Product/8245970600006",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/10346933190726",
+         "gid://shopify/Product/8407767810118",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8407767515206",
+         "gid://shopify/Product/8315511341126"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-cedar-wood",
+        "label": "Seetri",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8546886254662",
+         "gid://shopify/Product/8546904866886",
+         "gid://shopify/Product/8546891923526",
+         "gid://shopify/Product/8546891432006",
+         "gid://shopify/Product/8546896412742",
+         "gid://shopify/Product/8546900475974",
+         "gid://shopify/Product/8546899984454",
+         "gid://shopify/Product/8546899394630",
+         "gid://shopify/Product/8546898673734",
+         "gid://shopify/Product/8555398103110",
+         "gid://shopify/Product/8432855220294",
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8245968732230",
+         "gid://shopify/Product/8245968994374",
+         "gid://shopify/Product/8245969059910",
+         "gid://shopify/Product/8245969190982",
+         "gid://shopify/Product/8245969322054",
+         "gid://shopify/Product/8245969420358",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245969616966",
+         "gid://shopify/Product/8245969748038",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/7892873478214",
+         "gid://shopify/Product/7892876918854",
+         "gid://shopify/Product/7892877410374",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8245967814726",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/10346933420102"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-vetiver",
+        "label": "Vetiveria",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8555398103110",
+         "gid://shopify/Product/8245969190982",
+         "gid://shopify/Product/8245969420358",
+         "gid://shopify/Product/8245969748038",
+         "gid://shopify/Product/8245969879110",
+         "gid://shopify/Product/8245970174022",
+         "gid://shopify/Product/10346933256262",
+         "gid://shopify/Product/8245970600006",
+         "gid://shopify/Product/7892873478214",
+         "gid://shopify/Product/7892877410374",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8315511341126"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-patchouli",
+        "label": "Patsuli",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8546886254662",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/8546895102022",
+         "gid://shopify/Product/8555398168646",
+         "gid://shopify/Product/8432855220294",
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8245968732230",
+         "gid://shopify/Product/8245969125446",
+         "gid://shopify/Product/8245969322054",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245969616966",
+         "gid://shopify/Product/8245969748038",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/8245970600006",
+         "gid://shopify/Product/7892873478214",
+         "gid://shopify/Product/7892877410374",
+         "gid://shopify/Product/8245967814726",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8529099194438",
+         "gid://shopify/Product/8315511341126"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-white-florals",
+        "label": "Valkoiset kukat (jasmiini, tuberoosi)",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/8546897068102",
+         "gid://shopify/Product/8546895102022",
+         "gid://shopify/Product/8546899984454",
+         "gid://shopify/Product/8432855220294",
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8245968994374",
+         "gid://shopify/Product/8245969125446",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245969616966",
+         "gid://shopify/Product/8245969748038",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/7892876918854",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/10346933190726",
+         "gid://shopify/Product/8432714448966",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8407767515206",
+         "gid://shopify/Product/8529099194438",
+         "gid://shopify/Product/8315511341126"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-classic-florals",
+        "label": "Ruusu & iiris",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8546891923526",
+         "gid://shopify/Product/8546899984454",
+         "gid://shopify/Product/8546898673734",
+         "gid://shopify/Product/8555398168646",
+         "gid://shopify/Product/8555398103110",
+         "gid://shopify/Product/8245968732230",
+         "gid://shopify/Product/8245969190982",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245969748038",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/8245969682502",
+         "gid://shopify/Product/8245967814726",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8407767154758"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-watery-florals",
+        "label": "Vetiset kukat (lootus, lilja)",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245969125446",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8315510751302"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-citrus",
+        "label": "Sitrus",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8546904866886",
+         "gid://shopify/Product/8245968994374",
+         "gid://shopify/Product/8245969059910",
+         "gid://shopify/Product/8245969125446",
+         "gid://shopify/Product/8245969322054",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245969616966",
+         "gid://shopify/Product/8245969748038",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/10346933256262",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/8245968928838",
+         "gid://shopify/Product/7892873478214",
+         "gid://shopify/Product/7892877410374",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/10346933190726"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-marine-aquatic",
+        "label": "Meri / Akvaattinen",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8245969420358",
+         "gid://shopify/Product/8407767810118"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-green",
+        "label": "Vihreät (viikuna, tee, lehdet)",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10346933551174",
+         "gid://shopify/Product/8546904866886",
+         "gid://shopify/Product/8546895102022",
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8245969420358",
+         "gid://shopify/Product/8245969616966",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/8407767154758"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-aromatic",
+        "label": "Laventeli & yrtit",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8546886254662",
+         "gid://shopify/Product/8546891432006",
+         "gid://shopify/Product/8559031451718",
+         "gid://shopify/Product/8555398103110",
+         "gid://shopify/Product/8432855220294",
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8245969190982",
+         "gid://shopify/Product/8245969322054",
+         "gid://shopify/Product/8245969420358",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245969748038",
+         "gid://shopify/Product/10346933256262",
+         "gid://shopify/Product/7892873478214",
+         "gid://shopify/Product/7892877410374",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/10346933190726"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-berries",
+        "label": "Marjat",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8245967814726",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/8315510751302"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-stone-fruit",
+        "label": "Persikka & luumu",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245968732230",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8315511341126"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-orchard-fruit",
+        "label": "Omena & päärynä",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245968732230",
+         "gid://shopify/Product/8245969322054",
+         "gid://shopify/Product/7892873478214",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8245968011334"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-tropical-fruit",
+        "label": "Trooppiset hedelmät",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8546887565382",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/8245967781958"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ],
+      "optional": true,
+      "maxSelected": 3,
+      "errorMessage": "Valitse enintään 3."
+     }
+    },
+    {
+     "ref": "qbb-notes",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": "Jatka"
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [
+     {
+      "conditions": [
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-gender",
+        "operator": "is",
+        "value": "c-gender-male"
+       }
+      ],
+      "destinationRef": "q-scents-m"
+     }
+    ],
+    "skipLogic": [],
+    "defaultDestinationRef": "q-scents-f"
+   }
+  }
+ ],
+ "results": [
+  {
+   "ref": "r-main",
+   "preferences": {
+    "name": "Tulokset",
+    "showBar": true,
+    "proceedTo": "cart",
+    "retakeQuiz": true,
+    "allowDuplicatedRecommendations": false
+   },
+   "sections": [
+    {
+     "ref": "rs-f-warm-sophisticated-bold",
+     "logic": {
+      "showLogic": [
+       {
+        "conditions": [
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-gender",
+          "operator": "is",
+          "value": "c-gender-female"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-scents-f",
+          "operator": "is",
+          "value": "c-scents-f-warm"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-mood-f",
+          "operator": "is",
+          "value": "c-mood-f-sophisticated"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-energy-f",
+          "operator": "is",
+          "value": "c-energy-f-bold"
+         }
+        ]
+       }
+      ],
+      "defaultShow": false
+     },
+     "blocks": [
+      {
+       "ref": "rbh-f-warm-sophisticated-bold",
+       "type": "heading",
+       "preferences": {
+        "type": "heading",
+        "content": "<p>Tuoksuprofiili: Midnight Velvet</p>",
+        "headingSize": "large",
+        "headingAlignment": "center"
+       }
+      },
+      {
+       "ref": "rbt-f-warm-sophisticated-bold",
+       "type": "text",
+       "preferences": {
+        "type": "text",
+        "content": "<p>Lämmin, syvä &amp; rohkea</p><p>Käytät tuoksua kuin julistusta. Savuisia puita, tummia mausteita ja täyteläisiä kukkia, jotka viipyvät huoneessa kauan lähtösi jälkeen.</p><p>Ilta · Näyttävä · Pitkäkestoinen</p>",
+        "textAlignment": "center"
+       }
+      }
+     ]
+    },
+    {
+     "ref": "rs-f-warm-sophisticated-soft",
+     "logic": {
+      "showLogic": [
+       {
+        "conditions": [
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-gender",
+          "operator": "is",
+          "value": "c-gender-female"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-scents-f",
+          "operator": "is",
+          "value": "c-scents-f-warm"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-mood-f",
+          "operator": "is",
+          "value": "c-mood-f-sophisticated"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-energy-f",
+          "operator": "is",
+          "value": "c-energy-f-soft"
+         }
+        ]
+       }
+      ],
+      "defaultShow": false
+     },
+     "blocks": [
+      {
+       "ref": "rbh-f-warm-sophisticated-soft",
+       "type": "heading",
+       "preferences": {
+        "type": "heading",
+        "content": "<p>Tuoksuprofiili: Amber Silk</p>",
+        "headingSize": "large",
+        "headingAlignment": "center"
+       }
+      },
+      {
+       "ref": "rbt-f-warm-sophisticated-soft",
+       "type": "text",
+       "preferences": {
+        "type": "text",
+        "content": "<p>Makea, viimeistelty &amp; aistikas</p><p>Elegantti mutta ei koskaan liian voimakas. Pehmeää ambraa, kermaisia kukkia ja lämmin vaniljainen loppu, jonka huomaa vasta läheltä.</p><p>Treffi-ilta · Elegantti · Ihonläheinen</p>",
+        "textAlignment": "center"
+       }
+      }
+     ]
+    },
+    {
+     "ref": "rs-f-warm-playful-bold",
+     "logic": {
+      "showLogic": [
+       {
+        "conditions": [
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-gender",
+          "operator": "is",
+          "value": "c-gender-female"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-scents-f",
+          "operator": "is",
+          "value": "c-scents-f-warm"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-mood-f",
+          "operator": "is",
+          "value": "c-mood-f-playful"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-energy-f",
+          "operator": "is",
+          "value": "c-energy-f-bold"
+         }
+        ]
+       }
+      ],
+      "defaultShow": false
+     },
+     "blocks": [
+      {
+       "ref": "rbh-f-warm-playful-bold",
+       "type": "heading",
+       "preferences": {
+        "type": "heading",
+        "content": "<p>Tuoksuprofiili: Sugar Flame</p>",
+        "headingSize": "large",
+        "headingAlignment": "center"
+       }
+      },
+      {
+       "ref": "rbt-f-warm-playful-bold",
+       "type": "text",
+       "preferences": {
+        "type": "text",
+        "content": "<p>Lämmin, makea &amp; koukuttava</p><p>Hauska ja särmikäs. Karamellia, vaniljaa ja mehukkaita hedelmiä lämpimien mausteiden kääreessä, tuoksu, josta kysytään yhä uudelleen.</p><p>Ilta kaupungilla · Makea · Kehumagneetti</p>",
+        "textAlignment": "center"
+       }
+      }
+     ]
+    },
+    {
+     "ref": "rs-f-warm-playful-soft",
+     "logic": {
+      "showLogic": [
+       {
+        "conditions": [
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-gender",
+          "operator": "is",
+          "value": "c-gender-female"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-scents-f",
+          "operator": "is",
+          "value": "c-scents-f-warm"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-mood-f",
+          "operator": "is",
+          "value": "c-mood-f-playful"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-energy-f",
+          "operator": "is",
+          "value": "c-energy-f-soft"
+         }
+        ]
+       }
+      ],
+      "defaultShow": false
+     },
+     "blocks": [
+      {
+       "ref": "rbh-f-warm-playful-soft",
+       "type": "heading",
+       "preferences": {
+        "type": "heading",
+        "content": "<p>Tuoksuprofiili: Cashmere Crush</p>",
+        "headingSize": "large",
+        "headingAlignment": "center"
+       }
+      },
+      {
+       "ref": "rbt-f-warm-playful-soft",
+       "type": "text",
+       "preferences": {
+        "type": "text",
+        "content": "<p>Kermainen, kodikas &amp; lohdullinen</p><p>Tuoksusi on kuin pehmeä neule. Vaniljaa, tonkaa ja myskiä ripauksella hedelmää, makea mutta ei koskaan tahmea.</p><p>Arki · Kodikas · Makea</p>",
+        "textAlignment": "center"
+       }
+      }
+     ]
+    },
+    {
+     "ref": "rs-f-fresh-sophisticated-bold",
+     "logic": {
+      "showLogic": [
+       {
+        "conditions": [
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-gender",
+          "operator": "is",
+          "value": "c-gender-female"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-scents-f",
+          "operator": "is",
+          "value": "c-scents-f-fresh"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-mood-f",
+          "operator": "is",
+          "value": "c-mood-f-sophisticated"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-energy-f",
+          "operator": "is",
+          "value": "c-energy-f-bold"
+         }
+        ]
+       }
+      ],
+      "defaultShow": false
+     },
+     "blocks": [
+      {
+       "ref": "rbh-f-fresh-sophisticated-bold",
+       "type": "heading",
+       "preferences": {
+        "type": "heading",
+        "content": "<p>Tuoksuprofiili: White Garden</p>",
+        "headingSize": "large",
+        "headingAlignment": "center"
+       }
+      },
+      {
+       "ref": "rbt-f-fresh-sophisticated-bold",
+       "type": "text",
+       "preferences": {
+        "type": "text",
+        "content": "<p>Raikas, elegantti &amp; kukkainen</p><p>Puhdas ja itsevarma. Jasmiinia, appelsiininkukkaa ja kuplivaa sitrusta, joka tuntuu ylelliseltä ensimmäisestä suihkauksesta.</p><p>Toimisto · Elegantti · Kukkainen</p>",
+        "textAlignment": "center"
+       }
+      }
+     ]
+    },
+    {
+     "ref": "rs-f-fresh-sophisticated-soft",
+     "logic": {
+      "showLogic": [
+       {
+        "conditions": [
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-gender",
+          "operator": "is",
+          "value": "c-gender-female"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-scents-f",
+          "operator": "is",
+          "value": "c-scents-f-fresh"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-mood-f",
+          "operator": "is",
+          "value": "c-mood-f-sophisticated"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-energy-f",
+          "operator": "is",
+          "value": "c-energy-f-soft"
+         }
+        ]
+       }
+      ],
+      "defaultShow": false
+     },
+     "blocks": [
+      {
+       "ref": "rbh-f-fresh-sophisticated-soft",
+       "type": "heading",
+       "preferences": {
+        "type": "heading",
+        "content": "<p>Tuoksuprofiili: Petal Haze</p>",
+        "headingSize": "large",
+        "headingAlignment": "center"
+       }
+      },
+      {
+       "ref": "rbt-f-fresh-sophisticated-soft",
+       "type": "text",
+       "preferences": {
+        "type": "text",
+        "content": "<p>Pehmeä, kermainen &amp; kukkainen</p><p>Hiljaisen kaunis. Ruusua, iiristä ja pehmeää myskiä kermaisella pohjalla, puhtaan ihon ja tuoreiden kukkien tuoksu.</p><p>Päivä · Pehmeä · Kukkainen</p>",
+        "textAlignment": "center"
+       }
+      }
+     ]
+    },
+    {
+     "ref": "rs-f-fresh-playful-bold",
+     "logic": {
+      "showLogic": [
+       {
+        "conditions": [
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-gender",
+          "operator": "is",
+          "value": "c-gender-female"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-scents-f",
+          "operator": "is",
+          "value": "c-scents-f-fresh"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-mood-f",
+          "operator": "is",
+          "value": "c-mood-f-playful"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-energy-f",
+          "operator": "is",
+          "value": "c-energy-f-bold"
+         }
+        ]
+       }
+      ],
+      "defaultShow": false
+     },
+     "blocks": [
+      {
+       "ref": "rbh-f-fresh-playful-bold",
+       "type": "heading",
+       "preferences": {
+        "type": "heading",
+        "content": "<p>Tuoksuprofiili: Citrus Spark</p>",
+        "headingSize": "large",
+        "headingAlignment": "center"
+       }
+      },
+      {
+       "ref": "rbt-f-fresh-playful-bold",
+       "type": "text",
+       "preferences": {
+        "type": "text",
+        "content": "<p>Mehukas, kirkas &amp; eloisa</p><p>Puhdasta energiaa pullossa. Mehukkaita hedelmiä, kirpeää sitrusta ja säihkyviä kukkia, jotka saavat jokaisen päivän tuntumaan kesältä.</p><p>Kesä · Eloisa · Hauska</p>",
+        "textAlignment": "center"
+       }
+      }
+     ]
+    },
+    {
+     "ref": "rs-f-fresh-playful-soft",
+     "logic": {
+      "showLogic": [
+       {
+        "conditions": [
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-gender",
+          "operator": "is",
+          "value": "c-gender-female"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-scents-f",
+          "operator": "is",
+          "value": "c-scents-f-fresh"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-mood-f",
+          "operator": "is",
+          "value": "c-mood-f-playful"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-energy-f",
+          "operator": "is",
+          "value": "c-energy-f-soft"
+         }
+        ]
+       }
+      ],
+      "defaultShow": false
+     },
+     "blocks": [
+      {
+       "ref": "rbh-f-fresh-playful-soft",
+       "type": "heading",
+       "preferences": {
+        "type": "heading",
+        "content": "<p>Tuoksuprofiili: Sunday Bloom</p>",
+        "headingSize": "large",
+        "headingAlignment": "center"
+       }
+      },
+      {
+       "ref": "rbt-f-fresh-playful-soft",
+       "type": "text",
+       "preferences": {
+        "type": "text",
+        "content": "<p>Raikas, rehevä &amp; huoleton</p><p>Helppo käyttää, helppo rakastaa. Pehmeitä terälehtiä, vihreitä lehtiä ja tilkka sitrusta hitaisiin aamuihin ja aurinkoisiin iltapäiviin.</p><p>Arki · Kevyt · Raikas</p>",
+        "textAlignment": "center"
+       }
+      }
+     ]
+    },
+    {
+     "ref": "rs-m-sophisticated-dark",
+     "logic": {
+      "showLogic": [
+       {
+        "conditions": [
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-gender",
+          "operator": "is",
+          "value": "c-gender-male"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-scents-m",
+          "operator": "is",
+          "value": "c-scents-m-sophisticated"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-mood-m",
+          "operator": "is",
+          "value": "c-mood-m-dark"
+         }
+        ]
+       }
+      ],
+      "defaultShow": false
+     },
+     "blocks": [
+      {
+       "ref": "rbh-m-sophisticated-dark",
+       "type": "heading",
+       "preferences": {
+        "type": "heading",
+        "content": "<p>Tuoksuprofiili: Black Ember</p>",
+        "headingSize": "large",
+        "headingAlignment": "center"
+       }
+      },
+      {
+       "ref": "rbt-m-sophisticated-dark",
+       "type": "text",
+       "preferences": {
+        "type": "text",
+        "content": "<p>Tumma, savuinen &amp; määrätietoinen</p><p>Et seuraa huoneen tunnelmaa, vaan luot sen. Savuisia puita, nahkaa ja tummia mausteita, joissa on todellista läsnäoloa.</p><p>Ilta · Näyttävä · Pitkäkestoinen</p>",
+        "textAlignment": "center"
+       }
+      }
+     ]
+    },
+    {
+     "ref": "rs-m-sophisticated-light",
+     "logic": {
+      "showLogic": [
+       {
+        "conditions": [
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-gender",
+          "operator": "is",
+          "value": "c-gender-male"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-scents-m",
+          "operator": "is",
+          "value": "c-scents-m-sophisticated"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-mood-m",
+          "operator": "is",
+          "value": "c-mood-m-light"
+         }
+        ]
+       }
+      ],
+      "defaultShow": false
+     },
+     "blocks": [
+      {
+       "ref": "rbh-m-sophisticated-light",
+       "type": "heading",
+       "preferences": {
+        "type": "heading",
+        "content": "<p>Tuoksuprofiili: Silver Tailor</p>",
+        "headingSize": "large",
+        "headingAlignment": "center"
+       }
+      },
+      {
+       "ref": "rbt-m-sophisticated-light",
+       "type": "text",
+       "preferences": {
+        "type": "text",
+        "content": "<p>Raikas, hienostunut &amp; terävä</p><p>Selkeät linjat ja hiljainen itsevarmuus. Aromaattisia yrttejä, viileitä puita ja ripaus meri-ilmaa, jotka sopivat toimistolta illalliselle.</p><p>Toimisto · Hienostunut · Monipuolinen</p>",
+        "textAlignment": "center"
+       }
+      }
+     ]
+    },
+    {
+     "ref": "rs-m-sporty-sensual",
+     "logic": {
+      "showLogic": [
+       {
+        "conditions": [
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-gender",
+          "operator": "is",
+          "value": "c-gender-male"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-scents-m",
+          "operator": "is",
+          "value": "c-scents-m-sporty"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-energy-m",
+          "operator": "is",
+          "value": "c-energy-m-sensual"
+         }
+        ]
+       }
+      ],
+      "defaultShow": false
+     },
+     "blocks": [
+      {
+       "ref": "rbh-m-sporty-sensual",
+       "type": "heading",
+       "preferences": {
+        "type": "heading",
+        "content": "<p>Tuoksuprofiili: Night Drive</p>",
+        "headingSize": "large",
+        "headingAlignment": "center"
+       }
+      },
+      {
+       "ref": "rbt-m-sporty-sensual",
+       "type": "text",
+       "preferences": {
+        "type": "text",
+        "content": "<p>Makea, lämmin &amp; magneettinen</p><p>Vaivatonta charmia lämpimällä loppusoinnulla. Tonkaa, mausteita ja kermaisia puita, jotka vetävät ihmisiä hieman lähemmäs.</p><p>Treffi-ilta · Lämmin · Magneettinen</p>",
+        "textAlignment": "center"
+       }
+      }
+     ]
+    },
+    {
+     "ref": "rs-m-sporty-clean",
+     "logic": {
+      "showLogic": [
+       {
+        "conditions": [
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-gender",
+          "operator": "is",
+          "value": "c-gender-male"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-scents-m",
+          "operator": "is",
+          "value": "c-scents-m-sporty"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-energy-m",
+          "operator": "is",
+          "value": "c-energy-m-clean"
+         }
+        ]
+       }
+      ],
+      "defaultShow": false
+     },
+     "blocks": [
+      {
+       "ref": "rbh-m-sporty-clean",
+       "type": "heading",
+       "preferences": {
+        "type": "heading",
+        "content": "<p>Tuoksuprofiili: Open Water</p>",
+        "headingSize": "large",
+        "headingAlignment": "center"
+       }
+      },
+      {
+       "ref": "rbt-m-sporty-clean",
+       "type": "text",
+       "preferences": {
+        "type": "text",
+        "content": "<p>Kirpeä, puhdas &amp; vaivaton</p><p>Kuin suoraan suihkusta, joka kerta. Sitrusta, meri-ilmaa ja laventelia salille, toimistoon ja kaikkeen siltä väliltä.</p><p>Arki · Raikas · Sporttinen</p>",
+        "textAlignment": "center"
+       }
+      }
+     ]
+    },
+    {
+     "ref": "rs-picks-f-yes",
+     "logic": {
+      "showLogic": [
+       {
+        "conditions": [
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-gender",
+          "operator": "is",
+          "value": "c-gender-female"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-unisex-f",
+          "operator": "is",
+          "value": "c-unisex-f-yes"
+         }
+        ]
+       }
+      ],
+      "defaultShow": false
+     },
+     "blocks": [
+      {
+       "ref": "rb-picks-f-yes",
+       "type": "slots",
+       "preferences": {
+        "type": "slots",
+        "recommendationSystem": "upvotes",
+        "minUpvotes": 1,
+        "slots": [
+         {
+          "maxRecommendedItems": 6,
+          "heading": "<p>Sinun 6 tuoksuasi</p>",
+          "description": "<p>Kuusi tuoksua profiilissasi, joten voit vaihdella.</p>",
+          "includedProductsIds": [],
+          "excludedProductsIds": [
+           "gid://shopify/Product/8546886254662",
+           "gid://shopify/Product/8546887565382",
+           "gid://shopify/Product/10346933551174",
+           "gid://shopify/Product/8546904866886",
+           "gid://shopify/Product/8546899984454",
+           "gid://shopify/Product/8559031451718",
+           "gid://shopify/Product/8555398103110",
+           "gid://shopify/Product/8432855220294",
+           "gid://shopify/Product/8245968699462",
+           "gid://shopify/Product/8245968732230",
+           "gid://shopify/Product/8245968994374",
+           "gid://shopify/Product/8245969059910",
+           "gid://shopify/Product/8245969125446",
+           "gid://shopify/Product/8245969190982",
+           "gid://shopify/Product/8245969322054",
+           "gid://shopify/Product/8245969420358",
+           "gid://shopify/Product/8245969616966",
+           "gid://shopify/Product/8245969748038",
+           "gid://shopify/Product/8245969780806",
+           "gid://shopify/Product/8245969879110",
+           "gid://shopify/Product/8432856891462",
+           "gid://shopify/Product/10346933223494",
+           "gid://shopify/Product/8245968928838",
+           "gid://shopify/Product/8245970600006",
+           "gid://shopify/Product/7892873478214",
+           "gid://shopify/Product/7892877410374",
+           "gid://shopify/Product/10346933190726",
+           "gid://shopify/Product/8407768629318"
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "ref": "rs-picks-f-no",
+     "logic": {
+      "showLogic": [
+       {
+        "conditions": [
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-gender",
+          "operator": "is",
+          "value": "c-gender-female"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-unisex-f",
+          "operator": "is",
+          "value": "c-unisex-f-no"
+         }
+        ]
+       }
+      ],
+      "defaultShow": false
+     },
+     "blocks": [
+      {
+       "ref": "rb-picks-f-no",
+       "type": "slots",
+       "preferences": {
+        "type": "slots",
+        "recommendationSystem": "upvotes",
+        "minUpvotes": 1,
+        "slots": [
+         {
+          "maxRecommendedItems": 6,
+          "heading": "<p>Sinun 6 tuoksuasi</p>",
+          "description": "<p>Kuusi tuoksua profiilissasi, joten voit vaihdella.</p>",
+          "includedProductsIds": [],
+          "excludedProductsIds": [
+           "gid://shopify/Product/10220676677702",
+           "gid://shopify/Product/8546886254662",
+           "gid://shopify/Product/8546887565382",
+           "gid://shopify/Product/10346933551174",
+           "gid://shopify/Product/8546904866886",
+           "gid://shopify/Product/8546891432006",
+           "gid://shopify/Product/8546897068102",
+           "gid://shopify/Product/8546899984454",
+           "gid://shopify/Product/8559031451718",
+           "gid://shopify/Product/8555398103110",
+           "gid://shopify/Product/8432855220294",
+           "gid://shopify/Product/8245968699462",
+           "gid://shopify/Product/8245968732230",
+           "gid://shopify/Product/8245968994374",
+           "gid://shopify/Product/8245969059910",
+           "gid://shopify/Product/8245969125446",
+           "gid://shopify/Product/8245969190982",
+           "gid://shopify/Product/8245969322054",
+           "gid://shopify/Product/8245969420358",
+           "gid://shopify/Product/8245969551430",
+           "gid://shopify/Product/8245969616966",
+           "gid://shopify/Product/8245969748038",
+           "gid://shopify/Product/8245969780806",
+           "gid://shopify/Product/8245969879110",
+           "gid://shopify/Product/8432856891462",
+           "gid://shopify/Product/8245970174022",
+           "gid://shopify/Product/10346933223494",
+           "gid://shopify/Product/8245970501702",
+           "gid://shopify/Product/8245968928838",
+           "gid://shopify/Product/8245970600006",
+           "gid://shopify/Product/7892873478214",
+           "gid://shopify/Product/7892877410374",
+           "gid://shopify/Product/10346933190726",
+           "gid://shopify/Product/8407768629318",
+           "gid://shopify/Product/8529099194438",
+           "gid://shopify/Product/8315511341126"
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "ref": "rs-picks-m-yes",
+     "logic": {
+      "showLogic": [
+       {
+        "conditions": [
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-gender",
+          "operator": "is",
+          "value": "c-gender-male"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-unisex-m",
+          "operator": "is",
+          "value": "c-unisex-m-yes"
+         }
+        ]
+       }
+      ],
+      "defaultShow": false
+     },
+     "blocks": [
+      {
+       "ref": "rb-picks-m-yes",
+       "type": "slots",
+       "preferences": {
+        "type": "slots",
+        "recommendationSystem": "upvotes",
+        "minUpvotes": 1,
+        "slots": [
+         {
+          "maxRecommendedItems": 6,
+          "heading": "<p>Sinun 6 tuoksuasi</p>",
+          "description": "<p>Kuusi tuoksua profiilissasi, joten voit vaihdella.</p>",
+          "includedProductsIds": [],
+          "excludedProductsIds": [
+           "gid://shopify/Product/8546818687046",
+           "gid://shopify/Product/8546895102022",
+           "gid://shopify/Product/8245970272326",
+           "gid://shopify/Product/10346933256262",
+           "gid://shopify/Product/8245970567238",
+           "gid://shopify/Product/10346933354566",
+           "gid://shopify/Product/8245969682502",
+           "gid://shopify/Product/7892876918854",
+           "gid://shopify/Product/8245967781958",
+           "gid://shopify/Product/8245967814726",
+           "gid://shopify/Product/8245967978566",
+           "gid://shopify/Product/8245968011334",
+           "gid://shopify/Product/8245968076870",
+           "gid://shopify/Product/10346933026886",
+           "gid://shopify/Product/10346933092422",
+           "gid://shopify/Product/8407767810118",
+           "gid://shopify/Product/8432714448966",
+           "gid://shopify/Product/10346933420102",
+           "gid://shopify/Product/8315510751302",
+           "gid://shopify/Product/8407767154758",
+           "gid://shopify/Product/8407767515206"
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "ref": "rs-picks-m-no",
+     "logic": {
+      "showLogic": [
+       {
+        "conditions": [
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-gender",
+          "operator": "is",
+          "value": "c-gender-male"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-unisex-m",
+          "operator": "is",
+          "value": "c-unisex-m-no"
+         }
+        ]
+       }
+      ],
+      "defaultShow": false
+     },
+     "blocks": [
+      {
+       "ref": "rb-picks-m-no",
+       "type": "slots",
+       "preferences": {
+        "type": "slots",
+        "recommendationSystem": "upvotes",
+        "minUpvotes": 1,
+        "slots": [
+         {
+          "maxRecommendedItems": 6,
+          "heading": "<p>Sinun 6 tuoksuasi</p>",
+          "description": "<p>Kuusi tuoksua profiilissasi, joten voit vaihdella.</p>",
+          "includedProductsIds": [],
+          "excludedProductsIds": [
+           "gid://shopify/Product/10220676677702",
+           "gid://shopify/Product/8546818687046",
+           "gid://shopify/Product/8546891432006",
+           "gid://shopify/Product/8546897068102",
+           "gid://shopify/Product/8546895102022",
+           "gid://shopify/Product/8245969846342",
+           "gid://shopify/Product/8245970272326",
+           "gid://shopify/Product/8245970337862",
+           "gid://shopify/Product/10346933256262",
+           "gid://shopify/Product/8245970567238",
+           "gid://shopify/Product/10346933354566",
+           "gid://shopify/Product/8245969682502",
+           "gid://shopify/Product/7892876918854",
+           "gid://shopify/Product/8245967781958",
+           "gid://shopify/Product/8245967814726",
+           "gid://shopify/Product/8245967978566",
+           "gid://shopify/Product/8245968011334",
+           "gid://shopify/Product/8245968076870",
+           "gid://shopify/Product/10346933059654",
+           "gid://shopify/Product/10346933026886",
+           "gid://shopify/Product/10346933092422",
+           "gid://shopify/Product/8407767810118",
+           "gid://shopify/Product/8432714448966",
+           "gid://shopify/Product/10346933420102",
+           "gid://shopify/Product/8315510751302",
+           "gid://shopify/Product/8407767154758",
+           "gid://shopify/Product/8407767515206",
+           "gid://shopify/Product/8529099194438",
+           "gid://shopify/Product/8315511341126"
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

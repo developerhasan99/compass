@@ -40,6 +40,7 @@ export default function App() {
           <Link to="/app" rel="home">Home</Link>
           <Link to="/app">Quizzes</Link>
           <Link to="/app/analytics">Analytics</Link>
+          <Link to="/app/steps">Quiz steps</Link>
           <Link to="/app/responses">Responses</Link>
         </NavMenu>
         <Outlet />

@@ -23,6 +23,10 @@ api_version = "2027-01"
   topics = ["orders/create"]
   uri = "/webhooks/orders/create"
 
+  [[webhooks.subscriptions]]
+  topics = ["checkouts/create"]
+  uri = "/webhooks/checkouts/create"
+
 # Storefront /apps/compass/event → {url}/event = app/routes/proxy.event.jsx
 [app_proxy]
 url = "https://compass-production-1a642333.up.railway.app/proxy"

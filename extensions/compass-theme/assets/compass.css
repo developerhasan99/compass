@@ -105,6 +105,12 @@ html.compass-open { overflow: hidden; }
   background: var(--cq-inputBackgroundColor, #ede4d3);
 }
 .cq-card .cq-btn { margin-top: auto; }
+.cq-card-sub { color: var(--cq-resultsCardTitleColor, #181212); font-size: 13px; line-height: 1.35; opacity: .7; }
+.cq-bundle { display: flex; justify-content: center; margin: 24px 0 8px; }
+.cq-bundle-btn { width: 100%; max-width: 420px; min-height: 48px; }
+/* .cq-root button resets color to inherit, which beats .cq-primary on a <button> */
+.cq-bundle .cq-bundle-btn { color: var(--cq-navigationBackgroundColor, #f7eedd); }
+.cq-bundle .cq-bundle-btn:hover, .cq-bundle .cq-bundle-btn:focus-visible { color: var(--cq-buttonTextColorHover, #8f1e00); }
 
 @media (max-width: 600px) {
   .cq-body { padding-top: 52px; }

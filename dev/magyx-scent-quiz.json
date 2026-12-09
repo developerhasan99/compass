@@ -1,0 +1,4891 @@
+{
+ "name": "Find your scent (from magyx.co)",
+ "preferences": {
+  "saveQuizProgress": true
+ },
+ "design": {},
+ "content": {},
+ "variables": [],
+ "questions": [
+  {
+   "ref": "q-gender",
+   "name": "Who are we finding a scent for?",
+   "blocks": [
+    {
+     "ref": "qbh-gender",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>Who are we finding a scent for?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-gender",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-gender-female",
+        "label": "Feminine",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-gender-female.jpg?v=142957881924917550071794004288",
+        "imageAltText": "Feminine",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-gender-male",
+        "label": "Masculine",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-gender-male.jpg?v=47327036525294039371794004289",
+        "imageAltText": "Masculine",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-gender",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [
+     {
+      "conditions": [
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-gender",
+        "operator": "is",
+        "value": "c-gender-male"
+       }
+      ],
+      "destinationRef": "q-unisex-m"
+     }
+    ],
+    "skipLogic": [],
+    "defaultDestinationRef": "q-unisex-f"
+   }
+  },
+  {
+   "ref": "q-unisex-f",
+   "name": "Are you open to unisex scents?",
+   "blocks": [
+    {
+     "ref": "qbh-unisex-f",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>Are you open to unisex scents?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-unisex-f",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-unisex-f-yes",
+        "label": "Yes, include unisex",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-unisex-yes.jpg?v=35079816746888082411794004299",
+        "imageAltText": "Yes, include unisex",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-unisex-f-no",
+        "label": "Feminine only",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-female-unisex-no.jpg?v=25916275664799083051794004288",
+        "imageAltText": "Feminine only",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-unisex-f",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "q-notes"
+   }
+  },
+  {
+   "ref": "q-unisex-m",
+   "name": "Are you open to unisex scents?",
+   "blocks": [
+    {
+     "ref": "qbh-unisex-m",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>Are you open to unisex scents?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-unisex-m",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-unisex-m-yes",
+        "label": "Yes, include unisex",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-unisex-yes.jpg?v=35079816746888082411794004299",
+        "imageAltText": "Yes, include unisex",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-unisex-m-no",
+        "label": "Masculine only",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-male-unisex-no.jpg?v=21094093674310922011794004297",
+        "imageAltText": "Masculine only",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-unisex-m",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "q-notes"
+   }
+  },
+  {
+   "ref": "q-scents-f",
+   "name": "Which scents do you usually reach for?",
+   "blocks": [
+    {
+     "ref": "qbh-scents-f",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>Which scents do you usually reach for?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-scents-f",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-scents-f-warm",
+        "label": "Warm",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-warm.jpg?v=31417705744302554891794004286",
+        "imageAltText": "Warm",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-scents-f-fresh",
+        "label": "Fresh",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-fresh.jpg?v=83206565462397675661794004286",
+        "imageAltText": "Fresh",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-scents-f",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "q-mood-f"
+   }
+  },
+  {
+   "ref": "q-scents-m",
+   "name": "Which scents do you usually reach for?",
+   "blocks": [
+    {
+     "ref": "qbh-scents-m",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>Which scents do you usually reach for?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-scents-m",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-scents-m-sophisticated",
+        "label": "Refined",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-refined.jpg?v=64953824630889027561794004295",
+        "imageAltText": "Refined",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-scents-m-sporty",
+        "label": "Fresh",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-fresh.jpg?v=143707751310212649141794004295",
+        "imageAltText": "Fresh",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-scents-m",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [
+     {
+      "conditions": [
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-scents-m",
+        "operator": "is",
+        "value": "c-scents-m-sporty"
+       }
+      ],
+      "destinationRef": "q-energy-m"
+     }
+    ],
+    "skipLogic": [],
+    "defaultDestinationRef": "q-mood-m"
+   }
+  },
+  {
+   "ref": "q-mood-f",
+   "name": "What mood do you want to set?",
+   "blocks": [
+    {
+     "ref": "qbh-mood-f",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>What mood do you want to set?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-mood-f",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-mood-f-sophisticated",
+        "label": "Elegant",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-elegant.jpg?v=116264150072598612771794004284",
+        "imageAltText": "Elegant",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-mood-f-playful",
+        "label": "Playful",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-playful.jpg?v=25889082259402687381794004286",
+        "imageAltText": "Playful",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-mood-f",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "q-energy-f"
+   }
+  },
+  {
+   "ref": "q-mood-m",
+   "name": "What mood do you want to set?",
+   "blocks": [
+    {
+     "ref": "qbh-mood-m",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>What mood do you want to set?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-mood-m",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-mood-m-dark",
+        "label": "Dark",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-dark.jpg?v=165001916780468468191794004289",
+        "imageAltText": "Dark",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-mood-m-light",
+        "label": "Light",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-light.jpg?v=21222356693387075591794004295",
+        "imageAltText": "Light",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-mood-m",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "q-habit-m"
+   }
+  },
+  {
+   "ref": "q-energy-f",
+   "name": "How loud should your scent be?",
+   "blocks": [
+    {
+     "ref": "qbh-energy-f",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>How loud should your scent be?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-energy-f",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-energy-f-bold",
+        "label": "Bold",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-bold.jpg?v=161821519630982081061794004283",
+        "imageAltText": "Bold",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-energy-f-soft",
+        "label": "Soft",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-soft.jpg?v=78636148509567652021794004286",
+        "imageAltText": "Soft",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-energy-f",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "q-habit-f"
+   }
+  },
+  {
+   "ref": "q-energy-m",
+   "name": "How loud should your scent be?",
+   "blocks": [
+    {
+     "ref": "qbh-energy-m",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>How loud should your scent be?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-energy-m",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-energy-m-sensual",
+        "label": "Warm",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-warm.jpg?v=110667867797470621171794004296",
+        "imageAltText": "Warm",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-energy-m-clean",
+        "label": "Clean",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-clean.jpg?v=64252463309812779791794004289",
+        "imageAltText": "Clean",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-energy-m",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "q-habit-m"
+   }
+  },
+  {
+   "ref": "q-habit-f",
+   "name": "How do you wear fragrance?",
+   "blocks": [
+    {
+     "ref": "qbh-habit-f",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>How do you wear fragrance?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-habit-f",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-habit-f-shifter",
+        "label": "I switch it up",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-female-shifter.jpg?v=171270957137454083041794004287",
+        "imageAltText": "I switch it up",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-habit-f-spritzer",
+        "label": "One signature scent",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-female-spritzer.jpg?v=46714120630075045471794004287",
+        "imageAltText": "One signature scent",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-habit-f",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "q-age"
+   }
+  },
+  {
+   "ref": "q-habit-m",
+   "name": "How do you wear fragrance?",
+   "blocks": [
+    {
+     "ref": "qbh-habit-m",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>How do you wear fragrance?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-habit-m",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-habit-m-shifter",
+        "label": "I switch it up",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-male-shifter.jpg?v=147844816895636402171794004296",
+        "imageAltText": "I switch it up",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-habit-m-spritzer",
+        "label": "One signature scent",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-male-spritzer.jpg?v=67993908535735808471794004296",
+        "imageAltText": "One signature scent",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-habit-m",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "q-age"
+   }
+  },
+  {
+   "ref": "q-age",
+   "name": "How old are you?",
+   "blocks": [
+    {
+     "ref": "qbh-age",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>How old are you?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbt-age",
+     "type": "text",
+     "preferences": {
+      "type": "text",
+      "content": "<p>It helps us tune your recommendations.</p>",
+      "textAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-age",
+     "type": "choice",
+     "preferences": {
+      "type": "multiple_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-age-0",
+        "label": "Under 25",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-age-1",
+        "label": "25-34",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-age-2",
+        "label": "35-44",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-age-3",
+        "label": "45-54",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-age-4",
+        "label": "55+",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-age-5",
+        "label": "Prefer not to say",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-age",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [
+     {
+      "conditions": [
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-gender",
+        "operator": "is",
+        "value": "c-gender-female"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-scents-f",
+        "operator": "is",
+        "value": "c-scents-f-warm"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-mood-f",
+        "operator": "is",
+        "value": "c-mood-f-sophisticated"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-energy-f",
+        "operator": "is",
+        "value": "c-energy-f-bold"
+       }
+      ],
+      "destinationRef": "q-feel-f-warm-sophisticated-bold"
+     },
+     {
+      "conditions": [
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-gender",
+        "operator": "is",
+        "value": "c-gender-female"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-scents-f",
+        "operator": "is",
+        "value": "c-scents-f-warm"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-mood-f",
+        "operator": "is",
+        "value": "c-mood-f-sophisticated"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-energy-f",
+        "operator": "is",
+        "value": "c-energy-f-soft"
+       }
+      ],
+      "destinationRef": "q-feel-f-warm-sophisticated-soft"
+     },
+     {
+      "conditions": [
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-gender",
+        "operator": "is",
+        "value": "c-gender-female"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-scents-f",
+        "operator": "is",
+        "value": "c-scents-f-warm"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-mood-f",
+        "operator": "is",
+        "value": "c-mood-f-playful"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-energy-f",
+        "operator": "is",
+        "value": "c-energy-f-bold"
+       }
+      ],
+      "destinationRef": "q-feel-f-warm-playful-bold"
+     },
+     {
+      "conditions": [
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-gender",
+        "operator": "is",
+        "value": "c-gender-female"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-scents-f",
+        "operator": "is",
+        "value": "c-scents-f-warm"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-mood-f",
+        "operator": "is",
+        "value": "c-mood-f-playful"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-energy-f",
+        "operator": "is",
+        "value": "c-energy-f-soft"
+       }
+      ],
+      "destinationRef": "q-feel-f-warm-playful-soft"
+     },
+     {
+      "conditions": [
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-gender",
+        "operator": "is",
+        "value": "c-gender-female"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-scents-f",
+        "operator": "is",
+        "value": "c-scents-f-fresh"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-mood-f",
+        "operator": "is",
+        "value": "c-mood-f-sophisticated"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-energy-f",
+        "operator": "is",
+        "value": "c-energy-f-bold"
+       }
+      ],
+      "destinationRef": "q-feel-f-fresh-sophisticated-bold"
+     },
+     {
+      "conditions": [
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-gender",
+        "operator": "is",
+        "value": "c-gender-female"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-scents-f",
+        "operator": "is",
+        "value": "c-scents-f-fresh"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-mood-f",
+        "operator": "is",
+        "value": "c-mood-f-sophisticated"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-energy-f",
+        "operator": "is",
+        "value": "c-energy-f-soft"
+       }
+      ],
+      "destinationRef": "q-feel-f-fresh-sophisticated-soft"
+     },
+     {
+      "conditions": [
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-gender",
+        "operator": "is",
+        "value": "c-gender-female"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-scents-f",
+        "operator": "is",
+        "value": "c-scents-f-fresh"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-mood-f",
+        "operator": "is",
+        "value": "c-mood-f-playful"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-energy-f",
+        "operator": "is",
+        "value": "c-energy-f-bold"
+       }
+      ],
+      "destinationRef": "q-feel-f-fresh-playful-bold"
+     },
+     {
+      "conditions": [
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-gender",
+        "operator": "is",
+        "value": "c-gender-female"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-scents-f",
+        "operator": "is",
+        "value": "c-scents-f-fresh"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-mood-f",
+        "operator": "is",
+        "value": "c-mood-f-playful"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-energy-f",
+        "operator": "is",
+        "value": "c-energy-f-soft"
+       }
+      ],
+      "destinationRef": "q-feel-f-fresh-playful-soft"
+     },
+     {
+      "conditions": [
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-gender",
+        "operator": "is",
+        "value": "c-gender-male"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-scents-m",
+        "operator": "is",
+        "value": "c-scents-m-sophisticated"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-mood-m",
+        "operator": "is",
+        "value": "c-mood-m-dark"
+       }
+      ],
+      "destinationRef": "q-feel-m-sophisticated-dark"
+     },
+     {
+      "conditions": [
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-gender",
+        "operator": "is",
+        "value": "c-gender-male"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-scents-m",
+        "operator": "is",
+        "value": "c-scents-m-sophisticated"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-mood-m",
+        "operator": "is",
+        "value": "c-mood-m-light"
+       }
+      ],
+      "destinationRef": "q-feel-m-sophisticated-light"
+     },
+     {
+      "conditions": [
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-gender",
+        "operator": "is",
+        "value": "c-gender-male"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-scents-m",
+        "operator": "is",
+        "value": "c-scents-m-sporty"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-energy-m",
+        "operator": "is",
+        "value": "c-energy-m-sensual"
+       }
+      ],
+      "destinationRef": "q-feel-m-sporty-sensual"
+     },
+     {
+      "conditions": [
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-gender",
+        "operator": "is",
+        "value": "c-gender-male"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-scents-m",
+        "operator": "is",
+        "value": "c-scents-m-sporty"
+       },
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-energy-m",
+        "operator": "is",
+        "value": "c-energy-m-clean"
+       }
+      ],
+      "destinationRef": "q-feel-m-sporty-clean"
+     }
+    ],
+    "skipLogic": [],
+    "defaultDestinationRef": "results"
+   }
+  },
+  {
+   "ref": "q-feel-f-warm-sophisticated-bold",
+   "name": "How do you want your scent to make you feel?",
+   "blocks": [
+    {
+     "ref": "qbh-feel-f-warm-sophisticated-bold",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>How do you want your scent to make you feel?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-feel-f-warm-sophisticated-bold",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-feel-f-warm-sophisticated-bold-adventurous",
+        "label": "Outgoing & adventurous",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-adventurous.jpg?v=40649374596362829231794004284",
+        "imageAltText": "Outgoing & adventurous",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8529099194438",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/7892876918854",
+         "gid://shopify/Product/8546897068102",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8546891923526",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8546899394630"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-warm-sophisticated-bold-chic",
+        "label": "Sensual & chic",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-chic.jpg?v=38463887113918973701794004284",
+        "imageAltText": "Sensual & chic",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8529099194438",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8546897068102",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/7892876918854",
+         "gid://shopify/Product/8546891923526",
+         "gid://shopify/Product/8546897887302",
+         "gid://shopify/Product/8546899394630"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-warm-sophisticated-bold-flirty",
+        "label": "Playful & flirty",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-flirty.jpg?v=8634487893227354281794004285",
+        "imageAltText": "Playful & flirty",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/8529099194438",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8546897068102",
+         "gid://shopify/Product/7892876918854",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8546891923526",
+         "gid://shopify/Product/8546897887302"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-warm-sophisticated-bold-mysterious",
+        "label": "Sexy & mysterious",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-mysterious.jpg?v=68512820479628384111794004285",
+        "imageAltText": "Sexy & mysterious",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8529099194438",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/7892876918854",
+         "gid://shopify/Product/8546897068102",
+         "gid://shopify/Product/8546891923526",
+         "gid://shopify/Product/8546897887302",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8546899394630"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-warm-sophisticated-bold-relaxed",
+        "label": "Relaxed & easy",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-relaxed.jpg?v=81883389323018494971794004285",
+        "imageAltText": "Relaxed & easy",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/7892876918854",
+         "gid://shopify/Product/8546897887302",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8529099194438",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/8546898673734",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8407767810118",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8315510751302"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-feel-f-warm-sophisticated-bold",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "results"
+   }
+  },
+  {
+   "ref": "q-feel-f-warm-sophisticated-soft",
+   "name": "How do you want your scent to make you feel?",
+   "blocks": [
+    {
+     "ref": "qbh-feel-f-warm-sophisticated-soft",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>How do you want your scent to make you feel?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-feel-f-warm-sophisticated-soft",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-feel-f-warm-sophisticated-soft-adventurous",
+        "label": "Outgoing & adventurous",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-adventurous.jpg?v=40649374596362829231794004284",
+        "imageAltText": "Outgoing & adventurous",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/8407767515206",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8245970501702"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-warm-sophisticated-soft-chic",
+        "label": "Sensual & chic",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-chic.jpg?v=38463887113918973701794004284",
+        "imageAltText": "Sensual & chic",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8407767515206",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8407767810118"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-warm-sophisticated-soft-flirty",
+        "label": "Playful & flirty",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-flirty.jpg?v=8634487893227354281794004285",
+        "imageAltText": "Playful & flirty",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8407767515206",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/10346933092422"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-warm-sophisticated-soft-mysterious",
+        "label": "Sexy & mysterious",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-mysterious.jpg?v=68512820479628384111794004285",
+        "imageAltText": "Sexy & mysterious",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/8407767515206",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8245970567238"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-warm-sophisticated-soft-relaxed",
+        "label": "Relaxed & easy",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-relaxed.jpg?v=81883389323018494971794004285",
+        "imageAltText": "Relaxed & easy",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8407767810118",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8546895102022",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/10346933354566"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-feel-f-warm-sophisticated-soft",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "results"
+   }
+  },
+  {
+   "ref": "q-feel-f-warm-playful-bold",
+   "name": "How do you want your scent to make you feel?",
+   "blocks": [
+    {
+     "ref": "qbh-feel-f-warm-playful-bold",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>How do you want your scent to make you feel?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-feel-f-warm-playful-bold",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-feel-f-warm-playful-bold-adventurous",
+        "label": "Outgoing & adventurous",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-adventurous.jpg?v=40649374596362829231794004284",
+        "imageAltText": "Outgoing & adventurous",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/10346933256262",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/8546897068102"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-warm-playful-bold-chic",
+        "label": "Sensual & chic",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-chic.jpg?v=38463887113918973701794004284",
+        "imageAltText": "Sensual & chic",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/8546897068102",
+         "gid://shopify/Product/10346933256262"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-warm-playful-bold-flirty",
+        "label": "Playful & flirty",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-flirty.jpg?v=8634487893227354281794004285",
+        "imageAltText": "Playful & flirty",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8546895102022",
+         "gid://shopify/Product/10346933256262",
+         "gid://shopify/Product/8546897068102"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-warm-playful-bold-mysterious",
+        "label": "Sexy & mysterious",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-mysterious.jpg?v=68512820479628384111794004285",
+        "imageAltText": "Sexy & mysterious",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/8546897068102",
+         "gid://shopify/Product/10346933256262",
+         "gid://shopify/Product/8245970272326"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-warm-playful-bold-relaxed",
+        "label": "Relaxed & easy",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-relaxed.jpg?v=81883389323018494971794004285",
+        "imageAltText": "Relaxed & easy",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/8546895102022",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8245970501702"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-feel-f-warm-playful-bold",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "results"
+   }
+  },
+  {
+   "ref": "q-feel-f-warm-playful-soft",
+   "name": "How do you want your scent to make you feel?",
+   "blocks": [
+    {
+     "ref": "qbh-feel-f-warm-playful-soft",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>How do you want your scent to make you feel?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-feel-f-warm-playful-soft",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-feel-f-warm-playful-soft-adventurous",
+        "label": "Outgoing & adventurous",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-adventurous.jpg?v=40649374596362829231794004284",
+        "imageAltText": "Outgoing & adventurous",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/10346933256262",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8546895102022",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8555398168646"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-warm-playful-soft-chic",
+        "label": "Sensual & chic",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-chic.jpg?v=38463887113918973701794004284",
+        "imageAltText": "Sensual & chic",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8546895102022",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/10346933256262",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/10220676677702"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-warm-playful-soft-flirty",
+        "label": "Playful & flirty",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-flirty.jpg?v=8634487893227354281794004285",
+        "imageAltText": "Playful & flirty",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8546895102022",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/10346933256262",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8555398168646"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-warm-playful-soft-mysterious",
+        "label": "Sexy & mysterious",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-mysterious.jpg?v=68512820479628384111794004285",
+        "imageAltText": "Sexy & mysterious",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/10346933256262",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8546895102022",
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8546897068102"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-warm-playful-soft-relaxed",
+        "label": "Relaxed & easy",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-relaxed.jpg?v=81883389323018494971794004285",
+        "imageAltText": "Relaxed & easy",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8546895102022",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245967978566"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-feel-f-warm-playful-soft",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "results"
+   }
+  },
+  {
+   "ref": "q-feel-f-fresh-sophisticated-bold",
+   "name": "How do you want your scent to make you feel?",
+   "blocks": [
+    {
+     "ref": "qbh-feel-f-fresh-sophisticated-bold",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>How do you want your scent to make you feel?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-feel-f-fresh-sophisticated-bold",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-feel-f-fresh-sophisticated-bold-adventurous",
+        "label": "Outgoing & adventurous",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-adventurous.jpg?v=40649374596362829231794004284",
+        "imageAltText": "Outgoing & adventurous",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/8407767154758",
+         "gid://shopify/Product/8245967814726"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-fresh-sophisticated-bold-chic",
+        "label": "Sensual & chic",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-chic.jpg?v=38463887113918973701794004284",
+        "imageAltText": "Sensual & chic",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8407767515206",
+         "gid://shopify/Product/8407767154758",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/8432714448966",
+         "gid://shopify/Product/8407767810118"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-fresh-sophisticated-bold-flirty",
+        "label": "Playful & flirty",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-flirty.jpg?v=8634487893227354281794004285",
+        "imageAltText": "Playful & flirty",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/8407767154758",
+         "gid://shopify/Product/8245967814726",
+         "gid://shopify/Product/8407767515206"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-fresh-sophisticated-bold-mysterious",
+        "label": "Sexy & mysterious",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-mysterious.jpg?v=68512820479628384111794004285",
+        "imageAltText": "Sexy & mysterious",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8407767515206",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8407767810118",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/8245967814726"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-fresh-sophisticated-bold-relaxed",
+        "label": "Relaxed & easy",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-relaxed.jpg?v=81883389323018494971794004285",
+        "imageAltText": "Relaxed & easy",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8407767154758",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8432714448966",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/8245967814726"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-feel-f-fresh-sophisticated-bold",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "results"
+   }
+  },
+  {
+   "ref": "q-feel-f-fresh-sophisticated-soft",
+   "name": "How do you want your scent to make you feel?",
+   "blocks": [
+    {
+     "ref": "qbh-feel-f-fresh-sophisticated-soft",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>How do you want your scent to make you feel?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-feel-f-fresh-sophisticated-soft",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-feel-f-fresh-sophisticated-soft-adventurous",
+        "label": "Outgoing & adventurous",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-adventurous.jpg?v=40649374596362829231794004284",
+        "imageAltText": "Outgoing & adventurous",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/8555398168646",
+         "gid://shopify/Product/8407767154758",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8432714448966",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8245967814726",
+         "gid://shopify/Product/8245970272326"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-fresh-sophisticated-soft-chic",
+        "label": "Sensual & chic",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-chic.jpg?v=38463887113918973701794004284",
+        "imageAltText": "Sensual & chic",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/8407767154758",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8407767515206",
+         "gid://shopify/Product/8432714448966",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8546895102022",
+         "gid://shopify/Product/8245967814726"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-fresh-sophisticated-soft-flirty",
+        "label": "Playful & flirty",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-flirty.jpg?v=8634487893227354281794004285",
+        "imageAltText": "Playful & flirty",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8546895102022",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/8555398168646",
+         "gid://shopify/Product/8407767154758",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8432714448966",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/8245967814726"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-fresh-sophisticated-soft-mysterious",
+        "label": "Sexy & mysterious",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-mysterious.jpg?v=68512820479628384111794004285",
+        "imageAltText": "Sexy & mysterious",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/8407767515206",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8407767154758",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/8555398168646",
+         "gid://shopify/Product/8546895102022"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-fresh-sophisticated-soft-relaxed",
+        "label": "Relaxed & easy",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-relaxed.jpg?v=81883389323018494971794004285",
+        "imageAltText": "Relaxed & easy",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8407767154758",
+         "gid://shopify/Product/8432714448966",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8546895102022",
+         "gid://shopify/Product/8555398168646",
+         "gid://shopify/Product/8245967814726",
+         "gid://shopify/Product/8245969551430"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-feel-f-fresh-sophisticated-soft",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "results"
+   }
+  },
+  {
+   "ref": "q-feel-f-fresh-playful-bold",
+   "name": "How do you want your scent to make you feel?",
+   "blocks": [
+    {
+     "ref": "qbh-feel-f-fresh-playful-bold",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>How do you want your scent to make you feel?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-feel-f-fresh-playful-bold",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-feel-f-fresh-playful-bold-adventurous",
+        "label": "Outgoing & adventurous",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-adventurous.jpg?v=40649374596362829231794004284",
+        "imageAltText": "Outgoing & adventurous",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8555398168646",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/8245967814726",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8245970567238"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-fresh-playful-bold-chic",
+        "label": "Sensual & chic",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-chic.jpg?v=38463887113918973701794004284",
+        "imageAltText": "Sensual & chic",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/8555398168646",
+         "gid://shopify/Product/8245967814726",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/8315510751302"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-fresh-playful-bold-flirty",
+        "label": "Playful & flirty",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-flirty.jpg?v=8634487893227354281794004285",
+        "imageAltText": "Playful & flirty",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8555398168646",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/8245967814726",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8245970567238"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-fresh-playful-bold-mysterious",
+        "label": "Sexy & mysterious",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-mysterious.jpg?v=68512820479628384111794004285",
+        "imageAltText": "Sexy & mysterious",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8555398168646",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8245967814726",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/10346933092422"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-fresh-playful-bold-relaxed",
+        "label": "Relaxed & easy",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-relaxed.jpg?v=81883389323018494971794004285",
+        "imageAltText": "Relaxed & easy",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8555398168646",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8407767154758",
+         "gid://shopify/Product/8245967814726",
+         "gid://shopify/Product/8432714448966",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8245970272326"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-feel-f-fresh-playful-bold",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "results"
+   }
+  },
+  {
+   "ref": "q-feel-f-fresh-playful-soft",
+   "name": "How do you want your scent to make you feel?",
+   "blocks": [
+    {
+     "ref": "qbh-feel-f-fresh-playful-soft",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>How do you want your scent to make you feel?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-feel-f-fresh-playful-soft",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-feel-f-fresh-playful-soft-adventurous",
+        "label": "Outgoing & adventurous",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-adventurous.jpg?v=40649374596362829231794004284",
+        "imageAltText": "Outgoing & adventurous",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8407767154758",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/8555398168646",
+         "gid://shopify/Product/8245967814726",
+         "gid://shopify/Product/10346933092422"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-fresh-playful-soft-chic",
+        "label": "Sensual & chic",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-chic.jpg?v=38463887113918973701794004284",
+        "imageAltText": "Sensual & chic",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8407767154758",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8432714448966",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8245967814726",
+         "gid://shopify/Product/8407767515206",
+         "gid://shopify/Product/10346933420102"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-fresh-playful-soft-flirty",
+        "label": "Playful & flirty",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-flirty.jpg?v=8634487893227354281794004285",
+        "imageAltText": "Playful & flirty",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8407767154758",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/8555398168646",
+         "gid://shopify/Product/8245967814726",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/8432714448966"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-fresh-playful-soft-mysterious",
+        "label": "Sexy & mysterious",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-mysterious.jpg?v=68512820479628384111794004285",
+        "imageAltText": "Sexy & mysterious",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8407767154758",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8245967814726",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8407767515206"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-f-fresh-playful-soft-relaxed",
+        "label": "Relaxed & easy",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-f-feel-relaxed.jpg?v=81883389323018494971794004285",
+        "imageAltText": "Relaxed & easy",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8407767154758",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8432714448966",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/8245967814726",
+         "gid://shopify/Product/8245970272326"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-feel-f-fresh-playful-soft",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "results"
+   }
+  },
+  {
+   "ref": "q-feel-m-sophisticated-dark",
+   "name": "How do you want your scent to make you feel?",
+   "blocks": [
+    {
+     "ref": "qbh-feel-m-sophisticated-dark",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>How do you want your scent to make you feel?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-feel-m-sophisticated-dark",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-feel-m-sophisticated-dark-casual",
+        "label": "Easy-going & casual",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-casual.jpg?v=53991967701729197281794004290",
+        "imageAltText": "Easy-going & casual",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8546897887302",
+         "gid://shopify/Product/8432856891462",
+         "gid://shopify/Product/8546891923526",
+         "gid://shopify/Product/8529099194438",
+         "gid://shopify/Product/8245968732230",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8546898673734",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245970174022",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8546896412742",
+         "gid://shopify/Product/8546899984454"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-m-sophisticated-dark-sensual",
+        "label": "Confident & sensual",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-sensual.jpg?v=55792331599527500271794004291",
+        "imageAltText": "Confident & sensual",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8546891923526",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8245968732230",
+         "gid://shopify/Product/8529099194438",
+         "gid://shopify/Product/8546899984454",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8546899394630",
+         "gid://shopify/Product/8245970174022",
+         "gid://shopify/Product/8546897887302",
+         "gid://shopify/Product/10346933223494"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-m-sophisticated-dark-adventurous",
+        "label": "Outgoing & adventurous",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-adventurous.jpg?v=169909449902195253791794004290",
+        "imageAltText": "Outgoing & adventurous",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8546891923526",
+         "gid://shopify/Product/8529099194438",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8245968732230",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245970174022",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8546899984454",
+         "gid://shopify/Product/10346933223494",
+         "gid://shopify/Product/8245969420358",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8546899394630"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-m-sophisticated-dark-clean",
+        "label": "Fresh & clean",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-clean.jpg?v=113364004439098629381794004291",
+        "imageAltText": "Fresh & clean",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8546897887302",
+         "gid://shopify/Product/8432856891462",
+         "gid://shopify/Product/8546891923526",
+         "gid://shopify/Product/8529099194438",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8546898673734",
+         "gid://shopify/Product/8245968732230",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8245970174022",
+         "gid://shopify/Product/8546896412742",
+         "gid://shopify/Product/8546899984454"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-m-sophisticated-dark-classic",
+        "label": "Classic & timeless",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-classic.jpg?v=161850707363910212851794004291",
+        "imageAltText": "Classic & timeless",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8529099194438",
+         "gid://shopify/Product/8546891923526",
+         "gid://shopify/Product/8245970174022",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8432856891462",
+         "gid://shopify/Product/8546899984454",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8546891432006",
+         "gid://shopify/Product/8245968732230",
+         "gid://shopify/Product/8546897887302",
+         "gid://shopify/Product/8245969420358"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-feel-m-sophisticated-dark",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "results"
+   }
+  },
+  {
+   "ref": "q-feel-m-sophisticated-light",
+   "name": "How do you want your scent to make you feel?",
+   "blocks": [
+    {
+     "ref": "qbh-feel-m-sophisticated-light",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>How do you want your scent to make you feel?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-feel-m-sophisticated-light",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-feel-m-sophisticated-light-casual",
+        "label": "Easy-going & casual",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-casual.jpg?v=53991967701729197281794004290",
+        "imageAltText": "Easy-going & casual",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8432855220294",
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8245968928838",
+         "gid://shopify/Product/8546904866886",
+         "gid://shopify/Product/8245969748038",
+         "gid://shopify/Product/7892873478214",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245969059910",
+         "gid://shopify/Product/7892877410374",
+         "gid://shopify/Product/8546886254662",
+         "gid://shopify/Product/8245969616966",
+         "gid://shopify/Product/8245969420358"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-m-sophisticated-light-sensual",
+        "label": "Confident & sensual",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-sensual.jpg?v=55792331599527500271794004291",
+        "imageAltText": "Confident & sensual",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245969420358",
+         "gid://shopify/Product/8245969322054",
+         "gid://shopify/Product/8245968928838",
+         "gid://shopify/Product/7892873478214",
+         "gid://shopify/Product/8245969190982",
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8546904866886",
+         "gid://shopify/Product/8559031451718",
+         "gid://shopify/Product/8432855220294",
+         "gid://shopify/Product/8245968994374",
+         "gid://shopify/Product/7892877410374",
+         "gid://shopify/Product/8245970600006"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-m-sophisticated-light-adventurous",
+        "label": "Outgoing & adventurous",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-adventurous.jpg?v=169909449902195253791794004290",
+        "imageAltText": "Outgoing & adventurous",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8432855220294",
+         "gid://shopify/Product/8245969420358",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245968928838",
+         "gid://shopify/Product/8245969059910",
+         "gid://shopify/Product/8245969616966",
+         "gid://shopify/Product/8245969190982",
+         "gid://shopify/Product/8245969748038",
+         "gid://shopify/Product/8546904866886",
+         "gid://shopify/Product/8245969322054",
+         "gid://shopify/Product/7892873478214"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-m-sophisticated-light-clean",
+        "label": "Fresh & clean",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-clean.jpg?v=113364004439098629381794004291",
+        "imageAltText": "Fresh & clean",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8432855220294",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245969059910",
+         "gid://shopify/Product/8245969616966",
+         "gid://shopify/Product/8245968928838",
+         "gid://shopify/Product/8245969748038",
+         "gid://shopify/Product/8546904866886",
+         "gid://shopify/Product/8245969190982",
+         "gid://shopify/Product/8546886254662",
+         "gid://shopify/Product/7892873478214",
+         "gid://shopify/Product/7892877410374"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-m-sophisticated-light-classic",
+        "label": "Classic & timeless",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-classic.jpg?v=161850707363910212851794004291",
+        "imageAltText": "Classic & timeless",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8432855220294",
+         "gid://shopify/Product/8245968928838",
+         "gid://shopify/Product/8245969190982",
+         "gid://shopify/Product/7892873478214",
+         "gid://shopify/Product/8245969748038",
+         "gid://shopify/Product/7892877410374",
+         "gid://shopify/Product/8245969420358",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245969616966",
+         "gid://shopify/Product/8245969879110",
+         "gid://shopify/Product/8245969059910"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-feel-m-sophisticated-light",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "results"
+   }
+  },
+  {
+   "ref": "q-feel-m-sporty-sensual",
+   "name": "How do you want your scent to make you feel?",
+   "blocks": [
+    {
+     "ref": "qbh-feel-m-sporty-sensual",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>How do you want your scent to make you feel?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-feel-m-sporty-sensual",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-feel-m-sporty-sensual-casual",
+        "label": "Easy-going & casual",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-casual.jpg?v=53991967701729197281794004290",
+        "imageAltText": "Easy-going & casual",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8432856891462",
+         "gid://shopify/Product/10346933190726",
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8245969125446",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8245968928838",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8245969322054",
+         "gid://shopify/Product/8245968994374",
+         "gid://shopify/Product/8245969780806"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-m-sporty-sensual-sensual",
+        "label": "Confident & sensual",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-sensual.jpg?v=55792331599527500271794004291",
+        "imageAltText": "Confident & sensual",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10346933190726",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8245969125446",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8245968994374",
+         "gid://shopify/Product/8407768629318",
+         "gid://shopify/Product/8546897068102",
+         "gid://shopify/Product/8245969780806",
+         "gid://shopify/Product/8245969322054",
+         "gid://shopify/Product/8245968732230"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-m-sporty-sensual-adventurous",
+        "label": "Outgoing & adventurous",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-adventurous.jpg?v=169909449902195253791794004290",
+        "imageAltText": "Outgoing & adventurous",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10346933190726",
+         "gid://shopify/Product/8245969125446",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8245968994374",
+         "gid://shopify/Product/8245969322054",
+         "gid://shopify/Product/8407768629318",
+         "gid://shopify/Product/8245969780806",
+         "gid://shopify/Product/8546897068102",
+         "gid://shopify/Product/8245968732230"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-m-sporty-sensual-clean",
+        "label": "Fresh & clean",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-clean.jpg?v=113364004439098629381794004291",
+        "imageAltText": "Fresh & clean",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8432856891462",
+         "gid://shopify/Product/10346933190726",
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8245969125446",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8245968928838",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8245968994374",
+         "gid://shopify/Product/8546904866886",
+         "gid://shopify/Product/8245969748038"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-m-sporty-sensual-classic",
+        "label": "Classic & timeless",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-classic.jpg?v=161850707363910212851794004291",
+        "imageAltText": "Classic & timeless",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8315511341126",
+         "gid://shopify/Product/8432856891462",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/10346933190726",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8245969125446",
+         "gid://shopify/Product/8245970174022",
+         "gid://shopify/Product/8245968928838",
+         "gid://shopify/Product/8546891923526",
+         "gid://shopify/Product/8546891432006",
+         "gid://shopify/Product/8245968994374"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-feel-m-sporty-sensual",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "results"
+   }
+  },
+  {
+   "ref": "q-feel-m-sporty-clean",
+   "name": "How do you want your scent to make you feel?",
+   "blocks": [
+    {
+     "ref": "qbh-feel-m-sporty-clean",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>How do you want your scent to make you feel?</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-feel-m-sporty-clean",
+     "type": "choice",
+     "preferences": {
+      "type": "picture_choice",
+      "multipleSelection": false,
+      "choices": [
+       {
+        "ref": "c-feel-m-sporty-clean-casual",
+        "label": "Easy-going & casual",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-casual.jpg?v=53991967701729197281794004290",
+        "imageAltText": "Easy-going & casual",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245969616966",
+         "gid://shopify/Product/8432855220294",
+         "gid://shopify/Product/8245969059910",
+         "gid://shopify/Product/8546904866886",
+         "gid://shopify/Product/8245968928838",
+         "gid://shopify/Product/8546886254662",
+         "gid://shopify/Product/8245969748038",
+         "gid://shopify/Product/10346933551174",
+         "gid://shopify/Product/7892877410374",
+         "gid://shopify/Product/8245969879110"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-m-sporty-clean-sensual",
+        "label": "Confident & sensual",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-sensual.jpg?v=55792331599527500271794004291",
+        "imageAltText": "Confident & sensual",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245969616966",
+         "gid://shopify/Product/8546904866886",
+         "gid://shopify/Product/8245969059910",
+         "gid://shopify/Product/8245968928838",
+         "gid://shopify/Product/8432855220294",
+         "gid://shopify/Product/8245969322054",
+         "gid://shopify/Product/8559031451718",
+         "gid://shopify/Product/10346933551174",
+         "gid://shopify/Product/8546886254662",
+         "gid://shopify/Product/8245969420358"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-m-sporty-clean-adventurous",
+        "label": "Outgoing & adventurous",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-adventurous.jpg?v=169909449902195253791794004290",
+        "imageAltText": "Outgoing & adventurous",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245969616966",
+         "gid://shopify/Product/8245969059910",
+         "gid://shopify/Product/8432855220294",
+         "gid://shopify/Product/8546904866886",
+         "gid://shopify/Product/8546886254662",
+         "gid://shopify/Product/8245968928838",
+         "gid://shopify/Product/8245969748038",
+         "gid://shopify/Product/8245969322054",
+         "gid://shopify/Product/8559031451718",
+         "gid://shopify/Product/8245969190982"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-m-sporty-clean-clean",
+        "label": "Fresh & clean",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-clean.jpg?v=113364004439098629381794004291",
+        "imageAltText": "Fresh & clean",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245969616966",
+         "gid://shopify/Product/8245969059910",
+         "gid://shopify/Product/8432855220294",
+         "gid://shopify/Product/8546904866886",
+         "gid://shopify/Product/8546886254662",
+         "gid://shopify/Product/8245968928838",
+         "gid://shopify/Product/8245969748038",
+         "gid://shopify/Product/10346933551174",
+         "gid://shopify/Product/8245969190982",
+         "gid://shopify/Product/7892877410374"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-feel-m-sporty-clean-classic",
+        "label": "Classic & timeless",
+        "weight": 3,
+        "include": "regular",
+        "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-m-feel-classic.jpg?v=161850707363910212851794004291",
+        "imageAltText": "Classic & timeless",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245969616966",
+         "gid://shopify/Product/8432855220294",
+         "gid://shopify/Product/8245969059910",
+         "gid://shopify/Product/8245968928838",
+         "gid://shopify/Product/8245969748038",
+         "gid://shopify/Product/10346933551174",
+         "gid://shopify/Product/8245969190982",
+         "gid://shopify/Product/7892877410374",
+         "gid://shopify/Product/8546904866886",
+         "gid://shopify/Product/8245969879110"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ]
+     }
+    },
+    {
+     "ref": "qbb-feel-m-sporty-clean",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": ""
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [],
+    "skipLogic": [],
+    "defaultDestinationRef": "results"
+   }
+  },
+  {
+   "ref": "q-notes",
+   "name": "Pick up to 3 notes you love",
+   "blocks": [
+    {
+     "ref": "qbh-notes",
+     "type": "heading",
+     "preferences": {
+      "type": "heading",
+      "content": "<p>Pick up to 3 notes you love</p>",
+      "headingSize": "medium",
+      "headingAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbt-notes",
+     "type": "text",
+     "preferences": {
+      "type": "text",
+      "content": "<p>Not sure? Skip it. We'll still find your match.</p>",
+      "textAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbc-notes",
+     "type": "choice",
+     "preferences": {
+      "type": "multiple_choice",
+      "multipleSelection": true,
+      "choices": [
+       {
+        "ref": "c-notes-vanilla",
+        "label": "Vanilla",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8546891923526",
+         "gid://shopify/Product/8546891432006",
+         "gid://shopify/Product/8546897068102",
+         "gid://shopify/Product/8546895102022",
+         "gid://shopify/Product/8546899394630",
+         "gid://shopify/Product/8546898673734",
+         "gid://shopify/Product/8555398168646",
+         "gid://shopify/Product/8245968994374",
+         "gid://shopify/Product/8245969780806",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8432856891462",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/8245968928838",
+         "gid://shopify/Product/8245969682502",
+         "gid://shopify/Product/7892873478214",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8407767515206",
+         "gid://shopify/Product/8407768629318"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-amber",
+        "label": "Amber",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10346933551174",
+         "gid://shopify/Product/8546891923526",
+         "gid://shopify/Product/8546891432006",
+         "gid://shopify/Product/8546897887302",
+         "gid://shopify/Product/8546899394630",
+         "gid://shopify/Product/8546898673734",
+         "gid://shopify/Product/8245969780806",
+         "gid://shopify/Product/10346933223494",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/7892876918854",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/8315511341126"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-musk",
+        "label": "Musk",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8546886254662",
+         "gid://shopify/Product/8546891432006",
+         "gid://shopify/Product/8555398168646",
+         "gid://shopify/Product/8245968994374",
+         "gid://shopify/Product/8245969059910",
+         "gid://shopify/Product/8245969879110",
+         "gid://shopify/Product/10346933223494",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8407767154758"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-tonka",
+        "label": "Tonka",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8546887565382",
+         "gid://shopify/Product/8546891432006",
+         "gid://shopify/Product/8546897068102",
+         "gid://shopify/Product/8555398168646",
+         "gid://shopify/Product/8245968994374",
+         "gid://shopify/Product/8245969125446",
+         "gid://shopify/Product/8245970501702",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8407768629318"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-spices",
+        "label": "Spices",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8546886254662",
+         "gid://shopify/Product/8546904866886",
+         "gid://shopify/Product/8546897068102",
+         "gid://shopify/Product/8546899984454",
+         "gid://shopify/Product/8555398103110",
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8245968994374",
+         "gid://shopify/Product/8245969125446",
+         "gid://shopify/Product/8245969322054",
+         "gid://shopify/Product/8245969420358",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245969780806",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8432856891462",
+         "gid://shopify/Product/10346933223494",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/8245970600006",
+         "gid://shopify/Product/7892876918854",
+         "gid://shopify/Product/7892877410374",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/10346933190726",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8315511341126"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-smoky-incense",
+        "label": "Smoky / Incense",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8546886254662",
+         "gid://shopify/Product/8546904866886",
+         "gid://shopify/Product/8546897068102",
+         "gid://shopify/Product/8546896412742",
+         "gid://shopify/Product/8546899984454",
+         "gid://shopify/Product/8546898673734",
+         "gid://shopify/Product/8559031451718",
+         "gid://shopify/Product/8432855220294",
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8407768629318",
+         "gid://shopify/Product/8529099194438"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-oud-wood",
+        "label": "Oud",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8546891923526",
+         "gid://shopify/Product/8245970174022"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-sandalwood",
+        "label": "Sandalwood",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/10346933551174",
+         "gid://shopify/Product/8546896412742",
+         "gid://shopify/Product/8546898673734",
+         "gid://shopify/Product/8555398168646",
+         "gid://shopify/Product/8555398103110",
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8245969125446",
+         "gid://shopify/Product/8245969748038",
+         "gid://shopify/Product/8245969879110",
+         "gid://shopify/Product/8432856891462",
+         "gid://shopify/Product/8245970174022",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/8245968928838",
+         "gid://shopify/Product/8245969682502",
+         "gid://shopify/Product/8245970600006",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/10346933190726",
+         "gid://shopify/Product/8407767810118",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8407767515206",
+         "gid://shopify/Product/8315511341126"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-cedar-wood",
+        "label": "Cedar",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8546886254662",
+         "gid://shopify/Product/8546904866886",
+         "gid://shopify/Product/8546891923526",
+         "gid://shopify/Product/8546891432006",
+         "gid://shopify/Product/8546896412742",
+         "gid://shopify/Product/8546900475974",
+         "gid://shopify/Product/8546899984454",
+         "gid://shopify/Product/8546899394630",
+         "gid://shopify/Product/8546898673734",
+         "gid://shopify/Product/8555398103110",
+         "gid://shopify/Product/8432855220294",
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8245968732230",
+         "gid://shopify/Product/8245968994374",
+         "gid://shopify/Product/8245969059910",
+         "gid://shopify/Product/8245969190982",
+         "gid://shopify/Product/8245969322054",
+         "gid://shopify/Product/8245969420358",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245969616966",
+         "gid://shopify/Product/8245969748038",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/7892873478214",
+         "gid://shopify/Product/7892876918854",
+         "gid://shopify/Product/7892877410374",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8245967814726",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/10346933420102"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-vetiver",
+        "label": "Vetiver",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8555398103110",
+         "gid://shopify/Product/8245969190982",
+         "gid://shopify/Product/8245969420358",
+         "gid://shopify/Product/8245969748038",
+         "gid://shopify/Product/8245969879110",
+         "gid://shopify/Product/8245970174022",
+         "gid://shopify/Product/10346933256262",
+         "gid://shopify/Product/8245970600006",
+         "gid://shopify/Product/7892873478214",
+         "gid://shopify/Product/7892877410374",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8315511341126"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-patchouli",
+        "label": "Patchouli",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8546886254662",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/8546895102022",
+         "gid://shopify/Product/8555398168646",
+         "gid://shopify/Product/8432855220294",
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8245968732230",
+         "gid://shopify/Product/8245969125446",
+         "gid://shopify/Product/8245969322054",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245969616966",
+         "gid://shopify/Product/8245969748038",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/8245970600006",
+         "gid://shopify/Product/7892873478214",
+         "gid://shopify/Product/7892877410374",
+         "gid://shopify/Product/8245967814726",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8529099194438",
+         "gid://shopify/Product/8315511341126"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-white-florals",
+        "label": "White florals (jasmine, tuberose)",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10220676677702",
+         "gid://shopify/Product/8546818687046",
+         "gid://shopify/Product/8546897068102",
+         "gid://shopify/Product/8546895102022",
+         "gid://shopify/Product/8546899984454",
+         "gid://shopify/Product/8432855220294",
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8245968994374",
+         "gid://shopify/Product/8245969125446",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245969616966",
+         "gid://shopify/Product/8245969748038",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/7892876918854",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/8245968011334",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/10346933190726",
+         "gid://shopify/Product/8432714448966",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8407767515206",
+         "gid://shopify/Product/8529099194438",
+         "gid://shopify/Product/8315511341126"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-classic-florals",
+        "label": "Rose & iris",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8546891923526",
+         "gid://shopify/Product/8546899984454",
+         "gid://shopify/Product/8546898673734",
+         "gid://shopify/Product/8555398168646",
+         "gid://shopify/Product/8555398103110",
+         "gid://shopify/Product/8245968732230",
+         "gid://shopify/Product/8245969190982",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245969748038",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/8245969682502",
+         "gid://shopify/Product/8245967814726",
+         "gid://shopify/Product/8245968076870",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/10346933420102",
+         "gid://shopify/Product/8315510751302",
+         "gid://shopify/Product/8407767154758"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-watery-florals",
+        "label": "Watery florals (lotus, lily)",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245969125446",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8315510751302"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-citrus",
+        "label": "Citrus",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8546904866886",
+         "gid://shopify/Product/8245968994374",
+         "gid://shopify/Product/8245969059910",
+         "gid://shopify/Product/8245969125446",
+         "gid://shopify/Product/8245969322054",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245969616966",
+         "gid://shopify/Product/8245969748038",
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/10346933256262",
+         "gid://shopify/Product/8245970567238",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/8245968928838",
+         "gid://shopify/Product/7892873478214",
+         "gid://shopify/Product/7892877410374",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/10346933026886",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/10346933190726"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-marine-aquatic",
+        "label": "Sea / Aquatic",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8245969420358",
+         "gid://shopify/Product/8407767810118"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-green",
+        "label": "Green (fig, tea, leaves)",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/10346933551174",
+         "gid://shopify/Product/8546904866886",
+         "gid://shopify/Product/8546895102022",
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8245969420358",
+         "gid://shopify/Product/8245969616966",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/8407767154758"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-aromatic",
+        "label": "Lavender & herbs",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8546886254662",
+         "gid://shopify/Product/8546891432006",
+         "gid://shopify/Product/8559031451718",
+         "gid://shopify/Product/8555398103110",
+         "gid://shopify/Product/8432855220294",
+         "gid://shopify/Product/8245968699462",
+         "gid://shopify/Product/8245969190982",
+         "gid://shopify/Product/8245969322054",
+         "gid://shopify/Product/8245969420358",
+         "gid://shopify/Product/8245969551430",
+         "gid://shopify/Product/8245969748038",
+         "gid://shopify/Product/10346933256262",
+         "gid://shopify/Product/7892873478214",
+         "gid://shopify/Product/7892877410374",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/10346933190726"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-berries",
+        "label": "Berries",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245970272326",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/8245967814726",
+         "gid://shopify/Product/8245967978566",
+         "gid://shopify/Product/10346933092422",
+         "gid://shopify/Product/8315510751302"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-stone-fruit",
+        "label": "Peach & plum",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245968732230",
+         "gid://shopify/Product/8245969846342",
+         "gid://shopify/Product/8245970337862",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/10346933059654",
+         "gid://shopify/Product/8315511341126"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-orchard-fruit",
+        "label": "Apple & pear",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8245968732230",
+         "gid://shopify/Product/8245969322054",
+         "gid://shopify/Product/7892873478214",
+         "gid://shopify/Product/8245967781958",
+         "gid://shopify/Product/8245968011334"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       },
+       {
+        "ref": "c-notes-tropical-fruit",
+        "label": "Tropical fruit",
+        "weight": 1,
+        "include": "regular",
+        "imageUrl": "",
+        "imageAltText": "",
+        "calculations": [],
+        "customerTags": [],
+        "upvotedProductsIds": [
+         "gid://shopify/Product/8546887565382",
+         "gid://shopify/Product/10346933354566",
+         "gid://shopify/Product/8245967781958"
+        ],
+        "upvotedCollectionsIds": [],
+        "excludedProductsIds": []
+       }
+      ],
+      "optional": true,
+      "maxSelected": 3,
+      "errorMessage": "Pick up to 3."
+     }
+    },
+    {
+     "ref": "qbb-notes",
+     "type": "button",
+     "preferences": {
+      "type": "button",
+      "content": "Continue"
+     }
+    }
+   ],
+   "logic": {
+    "jumpLogic": [
+     {
+      "conditions": [
+       {
+        "sourceType": "questionChoice",
+        "blockRef": "qbc-gender",
+        "operator": "is",
+        "value": "c-gender-male"
+       }
+      ],
+      "destinationRef": "q-scents-m"
+     }
+    ],
+    "skipLogic": [],
+    "defaultDestinationRef": "q-scents-f"
+   }
+  }
+ ],
+ "results": [
+  {
+   "ref": "r-main",
+   "preferences": {
+    "name": "Results",
+    "showBar": true,
+    "proceedTo": "cart",
+    "retakeQuiz": true,
+    "allowDuplicatedRecommendations": false
+   },
+   "sections": [
+    {
+     "ref": "rs-f-warm-sophisticated-bold",
+     "logic": {
+      "showLogic": [
+       {
+        "conditions": [
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-gender",
+          "operator": "is",
+          "value": "c-gender-female"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-scents-f",
+          "operator": "is",
+          "value": "c-scents-f-warm"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-mood-f",
+          "operator": "is",
+          "value": "c-mood-f-sophisticated"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-energy-f",
+          "operator": "is",
+          "value": "c-energy-f-bold"
+         }
+        ]
+       }
+      ],
+      "defaultShow": false
+     },
+     "blocks": [
+      {
+       "ref": "rbh-f-warm-sophisticated-bold",
+       "type": "heading",
+       "preferences": {
+        "type": "heading",
+        "content": "<p>Scent profile: Midnight Velvet</p>",
+        "headingSize": "large",
+        "headingAlignment": "center"
+       }
+      },
+      {
+       "ref": "rbt-f-warm-sophisticated-bold",
+       "type": "text",
+       "preferences": {
+        "type": "text",
+        "content": "<p>Warm, deep &amp; daring</p><p>You wear scent like a statement. Smoky woods, dark spice and rich florals that linger in a room long after you've left it.</p><p>Evening · Statement · Long-lasting</p>",
+        "textAlignment": "center"
+       }
+      }
+     ]
+    },
+    {
+     "ref": "rs-f-warm-sophisticated-soft",
+     "logic": {
+      "showLogic": [
+       {
+        "conditions": [
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-gender",
+          "operator": "is",
+          "value": "c-gender-female"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-scents-f",
+          "operator": "is",
+          "value": "c-scents-f-warm"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-mood-f",
+          "operator": "is",
+          "value": "c-mood-f-sophisticated"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-energy-f",
+          "operator": "is",
+          "value": "c-energy-f-soft"
+         }
+        ]
+       }
+      ],
+      "defaultShow": false
+     },
+     "blocks": [
+      {
+       "ref": "rbh-f-warm-sophisticated-soft",
+       "type": "heading",
+       "preferences": {
+        "type": "heading",
+        "content": "<p>Scent profile: Amber Silk</p>",
+        "headingSize": "large",
+        "headingAlignment": "center"
+       }
+      },
+      {
+       "ref": "rbt-f-warm-sophisticated-soft",
+       "type": "text",
+       "preferences": {
+        "type": "text",
+        "content": "<p>Sweet, polished &amp; sensual</p><p>Elegant but never loud. Soft amber, creamy florals and a warm vanilla finish that people notice when they lean in.</p><p>Date night · Elegant · Skin-close</p>",
+        "textAlignment": "center"
+       }
+      }
+     ]
+    },
+    {
+     "ref": "rs-f-warm-playful-bold",
+     "logic": {
+      "showLogic": [
+       {
+        "conditions": [
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-gender",
+          "operator": "is",
+          "value": "c-gender-female"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-scents-f",
+          "operator": "is",
+          "value": "c-scents-f-warm"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-mood-f",
+          "operator": "is",
+          "value": "c-mood-f-playful"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-energy-f",
+          "operator": "is",
+          "value": "c-energy-f-bold"
+         }
+        ]
+       }
+      ],
+      "defaultShow": false
+     },
+     "blocks": [
+      {
+       "ref": "rbh-f-warm-playful-bold",
+       "type": "heading",
+       "preferences": {
+        "type": "heading",
+        "content": "<p>Scent profile: Sugar Flame</p>",
+        "headingSize": "large",
+        "headingAlignment": "center"
+       }
+      },
+      {
+       "ref": "rbt-f-warm-playful-bold",
+       "type": "text",
+       "preferences": {
+        "type": "text",
+        "content": "<p>Warm, sweet &amp; addictive</p><p>Fun with a bite. Caramel, vanilla and juicy fruit wrapped in warm spice, the kind of scent people keep asking about.</p><p>Night out · Sweet · Compliment magnet</p>",
+        "textAlignment": "center"
+       }
+      }
+     ]
+    },
+    {
+     "ref": "rs-f-warm-playful-soft",
+     "logic": {
+      "showLogic": [
+       {
+        "conditions": [
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-gender",
+          "operator": "is",
+          "value": "c-gender-female"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-scents-f",
+          "operator": "is",
+          "value": "c-scents-f-warm"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-mood-f",
+          "operator": "is",
+          "value": "c-mood-f-playful"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-energy-f",
+          "operator": "is",
+          "value": "c-energy-f-soft"
+         }
+        ]
+       }
+      ],
+      "defaultShow": false
+     },
+     "blocks": [
+      {
+       "ref": "rbh-f-warm-playful-soft",
+       "type": "heading",
+       "preferences": {
+        "type": "heading",
+        "content": "<p>Scent profile: Cashmere Crush</p>",
+        "headingSize": "large",
+        "headingAlignment": "center"
+       }
+      },
+      {
+       "ref": "rbt-f-warm-playful-soft",
+       "type": "text",
+       "preferences": {
+        "type": "text",
+        "content": "<p>Creamy, cozy &amp; comforting</p><p>Your scent is a soft sweater. Vanilla, tonka and musk with a touch of fruit, sweet but never sticky.</p><p>Everyday · Cozy · Sweet</p>",
+        "textAlignment": "center"
+       }
+      }
+     ]
+    },
+    {
+     "ref": "rs-f-fresh-sophisticated-bold",
+     "logic": {
+      "showLogic": [
+       {
+        "conditions": [
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-gender",
+          "operator": "is",
+          "value": "c-gender-female"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-scents-f",
+          "operator": "is",
+          "value": "c-scents-f-fresh"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-mood-f",
+          "operator": "is",
+          "value": "c-mood-f-sophisticated"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-energy-f",
+          "operator": "is",
+          "value": "c-energy-f-bold"
+         }
+        ]
+       }
+      ],
+      "defaultShow": false
+     },
+     "blocks": [
+      {
+       "ref": "rbh-f-fresh-sophisticated-bold",
+       "type": "heading",
+       "preferences": {
+        "type": "heading",
+        "content": "<p>Scent profile: White Garden</p>",
+        "headingSize": "large",
+        "headingAlignment": "center"
+       }
+      },
+      {
+       "ref": "rbt-f-fresh-sophisticated-bold",
+       "type": "text",
+       "preferences": {
+        "type": "text",
+        "content": "<p>Fresh, elegant &amp; floral</p><p>Clean and confident. Jasmine, orange blossom and sparkling citrus that feel expensive from the first spray.</p><p>Office · Elegant · Floral</p>",
+        "textAlignment": "center"
+       }
+      }
+     ]
+    },
+    {
+     "ref": "rs-f-fresh-sophisticated-soft",
+     "logic": {
+      "showLogic": [
+       {
+        "conditions": [
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-gender",
+          "operator": "is",
+          "value": "c-gender-female"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-scents-f",
+          "operator": "is",
+          "value": "c-scents-f-fresh"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-mood-f",
+          "operator": "is",
+          "value": "c-mood-f-sophisticated"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-energy-f",
+          "operator": "is",
+          "value": "c-energy-f-soft"
+         }
+        ]
+       }
+      ],
+      "defaultShow": false
+     },
+     "blocks": [
+      {
+       "ref": "rbh-f-fresh-sophisticated-soft",
+       "type": "heading",
+       "preferences": {
+        "type": "heading",
+        "content": "<p>Scent profile: Petal Haze</p>",
+        "headingSize": "large",
+        "headingAlignment": "center"
+       }
+      },
+      {
+       "ref": "rbt-f-fresh-sophisticated-soft",
+       "type": "text",
+       "preferences": {
+        "type": "text",
+        "content": "<p>Soft, creamy &amp; floral</p><p>Quietly beautiful. Rose, iris and soft musk with a creamy base, the scent of clean skin and fresh flowers.</p><p>Daytime · Soft · Floral</p>",
+        "textAlignment": "center"
+       }
+      }
+     ]
+    },
+    {
+     "ref": "rs-f-fresh-playful-bold",
+     "logic": {
+      "showLogic": [
+       {
+        "conditions": [
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-gender",
+          "operator": "is",
+          "value": "c-gender-female"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-scents-f",
+          "operator": "is",
+          "value": "c-scents-f-fresh"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-mood-f",
+          "operator": "is",
+          "value": "c-mood-f-playful"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-energy-f",
+          "operator": "is",
+          "value": "c-energy-f-bold"
+         }
+        ]
+       }
+      ],
+      "defaultShow": false
+     },
+     "blocks": [
+      {
+       "ref": "rbh-f-fresh-playful-bold",
+       "type": "heading",
+       "preferences": {
+        "type": "heading",
+        "content": "<p>Scent profile: Citrus Spark</p>",
+        "headingSize": "large",
+        "headingAlignment": "center"
+       }
+      },
+      {
+       "ref": "rbt-f-fresh-playful-bold",
+       "type": "text",
+       "preferences": {
+        "type": "text",
+        "content": "<p>Juicy, bright &amp; vibrant</p><p>Pure energy in a bottle. Juicy fruit, zesty citrus and bright florals that make every day feel like summer.</p><p>Summer · Vibrant · Fun</p>",
+        "textAlignment": "center"
+       }
+      }
+     ]
+    },
+    {
+     "ref": "rs-f-fresh-playful-soft",
+     "logic": {
+      "showLogic": [
+       {
+        "conditions": [
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-gender",
+          "operator": "is",
+          "value": "c-gender-female"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-scents-f",
+          "operator": "is",
+          "value": "c-scents-f-fresh"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-mood-f",
+          "operator": "is",
+          "value": "c-mood-f-playful"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-energy-f",
+          "operator": "is",
+          "value": "c-energy-f-soft"
+         }
+        ]
+       }
+      ],
+      "defaultShow": false
+     },
+     "blocks": [
+      {
+       "ref": "rbh-f-fresh-playful-soft",
+       "type": "heading",
+       "preferences": {
+        "type": "heading",
+        "content": "<p>Scent profile: Sunday Bloom</p>",
+        "headingSize": "large",
+        "headingAlignment": "center"
+       }
+      },
+      {
+       "ref": "rbt-f-fresh-playful-soft",
+       "type": "text",
+       "preferences": {
+        "type": "text",
+        "content": "<p>Fresh, lush &amp; easy-going</p><p>Easy to wear, easy to love. Soft petals, green leaves and a squeeze of citrus for slow mornings and sunny afternoons.</p><p>Everyday · Light · Fresh</p>",
+        "textAlignment": "center"
+       }
+      }
+     ]
+    },
+    {
+     "ref": "rs-m-sophisticated-dark",
+     "logic": {
+      "showLogic": [
+       {
+        "conditions": [
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-gender",
+          "operator": "is",
+          "value": "c-gender-male"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-scents-m",
+          "operator": "is",
+          "value": "c-scents-m-sophisticated"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-mood-m",
+          "operator": "is",
+          "value": "c-mood-m-dark"
+         }
+        ]
+       }
+      ],
+      "defaultShow": false
+     },
+     "blocks": [
+      {
+       "ref": "rbh-m-sophisticated-dark",
+       "type": "heading",
+       "preferences": {
+        "type": "heading",
+        "content": "<p>Scent profile: Black Ember</p>",
+        "headingSize": "large",
+        "headingAlignment": "center"
+       }
+      },
+      {
+       "ref": "rbt-m-sophisticated-dark",
+       "type": "text",
+       "preferences": {
+        "type": "text",
+        "content": "<p>Dark, smoky &amp; assertive</p><p>You don't follow the room, you set its tone. Smoky woods, leather and dark spice with real presence.</p><p>Evening · Statement · Long-lasting</p>",
+        "textAlignment": "center"
+       }
+      }
+     ]
+    },
+    {
+     "ref": "rs-m-sophisticated-light",
+     "logic": {
+      "showLogic": [
+       {
+        "conditions": [
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-gender",
+          "operator": "is",
+          "value": "c-gender-male"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-scents-m",
+          "operator": "is",
+          "value": "c-scents-m-sophisticated"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-mood-m",
+          "operator": "is",
+          "value": "c-mood-m-light"
+         }
+        ]
+       }
+      ],
+      "defaultShow": false
+     },
+     "blocks": [
+      {
+       "ref": "rbh-m-sophisticated-light",
+       "type": "heading",
+       "preferences": {
+        "type": "heading",
+        "content": "<p>Scent profile: Silver Tailor</p>",
+        "headingSize": "large",
+        "headingAlignment": "center"
+       }
+      },
+      {
+       "ref": "rbt-m-sophisticated-light",
+       "type": "text",
+       "preferences": {
+        "type": "text",
+        "content": "<p>Fresh, refined &amp; sharp</p><p>Clean lines and quiet confidence. Aromatic herbs, cool woods and a hint of sea air that work from the office to dinner.</p><p>Office · Refined · Versatile</p>",
+        "textAlignment": "center"
+       }
+      }
+     ]
+    },
+    {
+     "ref": "rs-m-sporty-sensual",
+     "logic": {
+      "showLogic": [
+       {
+        "conditions": [
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-gender",
+          "operator": "is",
+          "value": "c-gender-male"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-scents-m",
+          "operator": "is",
+          "value": "c-scents-m-sporty"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-energy-m",
+          "operator": "is",
+          "value": "c-energy-m-sensual"
+         }
+        ]
+       }
+      ],
+      "defaultShow": false
+     },
+     "blocks": [
+      {
+       "ref": "rbh-m-sporty-sensual",
+       "type": "heading",
+       "preferences": {
+        "type": "heading",
+        "content": "<p>Scent profile: Night Drive</p>",
+        "headingSize": "large",
+        "headingAlignment": "center"
+       }
+      },
+      {
+       "ref": "rbt-m-sporty-sensual",
+       "type": "text",
+       "preferences": {
+        "type": "text",
+        "content": "<p>Sweet, warm &amp; magnetic</p><p>Easy charm with a warm finish. Tonka, spice and creamy woods that pull people in a little closer.</p><p>Date night · Warm · Magnetic</p>",
+        "textAlignment": "center"
+       }
+      }
+     ]
+    },
+    {
+     "ref": "rs-m-sporty-clean",
+     "logic": {
+      "showLogic": [
+       {
+        "conditions": [
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-gender",
+          "operator": "is",
+          "value": "c-gender-male"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-scents-m",
+          "operator": "is",
+          "value": "c-scents-m-sporty"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-energy-m",
+          "operator": "is",
+          "value": "c-energy-m-clean"
+         }
+        ]
+       }
+      ],
+      "defaultShow": false
+     },
+     "blocks": [
+      {
+       "ref": "rbh-m-sporty-clean",
+       "type": "heading",
+       "preferences": {
+        "type": "heading",
+        "content": "<p>Scent profile: Open Water</p>",
+        "headingSize": "large",
+        "headingAlignment": "center"
+       }
+      },
+      {
+       "ref": "rbt-m-sporty-clean",
+       "type": "text",
+       "preferences": {
+        "type": "text",
+        "content": "<p>Crisp, clean &amp; effortless</p><p>Fresh out of the shower, every time. Citrus, sea air and lavender for the gym, the office and everything in between.</p><p>Everyday · Fresh · Sporty</p>",
+        "textAlignment": "center"
+       }
+      }
+     ]
+    },
+    {
+     "ref": "rs-picks-f-yes",
+     "logic": {
+      "showLogic": [
+       {
+        "conditions": [
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-gender",
+          "operator": "is",
+          "value": "c-gender-female"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-unisex-f",
+          "operator": "is",
+          "value": "c-unisex-f-yes"
+         }
+        ]
+       }
+      ],
+      "defaultShow": false
+     },
+     "blocks": [
+      {
+       "ref": "rb-picks-f-yes",
+       "type": "slots",
+       "preferences": {
+        "type": "slots",
+        "recommendationSystem": "upvotes",
+        "minUpvotes": 1,
+        "slots": [
+         {
+          "maxRecommendedItems": 6,
+          "heading": "<p>Your 6 scents</p>",
+          "description": "<p>Six scents in your profile, with room to switch it up.</p>",
+          "includedProductsIds": [],
+          "excludedProductsIds": [
+           "gid://shopify/Product/8546886254662",
+           "gid://shopify/Product/8546887565382",
+           "gid://shopify/Product/10346933551174",
+           "gid://shopify/Product/8546904866886",
+           "gid://shopify/Product/8546899984454",
+           "gid://shopify/Product/8559031451718",
+           "gid://shopify/Product/8555398103110",
+           "gid://shopify/Product/8432855220294",
+           "gid://shopify/Product/8245968699462",
+           "gid://shopify/Product/8245968732230",
+           "gid://shopify/Product/8245968994374",
+           "gid://shopify/Product/8245969059910",
+           "gid://shopify/Product/8245969125446",
+           "gid://shopify/Product/8245969190982",
+           "gid://shopify/Product/8245969322054",
+           "gid://shopify/Product/8245969420358",
+           "gid://shopify/Product/8245969616966",
+           "gid://shopify/Product/8245969748038",
+           "gid://shopify/Product/8245969780806",
+           "gid://shopify/Product/8245969879110",
+           "gid://shopify/Product/8432856891462",
+           "gid://shopify/Product/10346933223494",
+           "gid://shopify/Product/8245968928838",
+           "gid://shopify/Product/8245970600006",
+           "gid://shopify/Product/7892873478214",
+           "gid://shopify/Product/7892877410374",
+           "gid://shopify/Product/10346933190726",
+           "gid://shopify/Product/8407768629318"
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "ref": "rs-picks-f-no",
+     "logic": {
+      "showLogic": [
+       {
+        "conditions": [
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-gender",
+          "operator": "is",
+          "value": "c-gender-female"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-unisex-f",
+          "operator": "is",
+          "value": "c-unisex-f-no"
+         }
+        ]
+       }
+      ],
+      "defaultShow": false
+     },
+     "blocks": [
+      {
+       "ref": "rb-picks-f-no",
+       "type": "slots",
+       "preferences": {
+        "type": "slots",
+        "recommendationSystem": "upvotes",
+        "minUpvotes": 1,
+        "slots": [
+         {
+          "maxRecommendedItems": 6,
+          "heading": "<p>Your 6 scents</p>",
+          "description": "<p>Six scents in your profile, with room to switch it up.</p>",
+          "includedProductsIds": [],
+          "excludedProductsIds": [
+           "gid://shopify/Product/10220676677702",
+           "gid://shopify/Product/8546886254662",
+           "gid://shopify/Product/8546887565382",
+           "gid://shopify/Product/10346933551174",
+           "gid://shopify/Product/8546904866886",
+           "gid://shopify/Product/8546891432006",
+           "gid://shopify/Product/8546897068102",
+           "gid://shopify/Product/8546899984454",
+           "gid://shopify/Product/8559031451718",
+           "gid://shopify/Product/8555398103110",
+           "gid://shopify/Product/8432855220294",
+           "gid://shopify/Product/8245968699462",
+           "gid://shopify/Product/8245968732230",
+           "gid://shopify/Product/8245968994374",
+           "gid://shopify/Product/8245969059910",
+           "gid://shopify/Product/8245969125446",
+           "gid://shopify/Product/8245969190982",
+           "gid://shopify/Product/8245969322054",
+           "gid://shopify/Product/8245969420358",
+           "gid://shopify/Product/8245969551430",
+           "gid://shopify/Product/8245969616966",
+           "gid://shopify/Product/8245969748038",
+           "gid://shopify/Product/8245969780806",
+           "gid://shopify/Product/8245969879110",
+           "gid://shopify/Product/8432856891462",
+           "gid://shopify/Product/8245970174022",
+           "gid://shopify/Product/10346933223494",
+           "gid://shopify/Product/8245970501702",
+           "gid://shopify/Product/8245968928838",
+           "gid://shopify/Product/8245970600006",
+           "gid://shopify/Product/7892873478214",
+           "gid://shopify/Product/7892877410374",
+           "gid://shopify/Product/10346933190726",
+           "gid://shopify/Product/8407768629318",
+           "gid://shopify/Product/8529099194438",
+           "gid://shopify/Product/8315511341126"
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "ref": "rs-picks-m-yes",
+     "logic": {
+      "showLogic": [
+       {
+        "conditions": [
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-gender",
+          "operator": "is",
+          "value": "c-gender-male"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-unisex-m",
+          "operator": "is",
+          "value": "c-unisex-m-yes"
+         }
+        ]
+       }
+      ],
+      "defaultShow": false
+     },
+     "blocks": [
+      {
+       "ref": "rb-picks-m-yes",
+       "type": "slots",
+       "preferences": {
+        "type": "slots",
+        "recommendationSystem": "upvotes",
+        "minUpvotes": 1,
+        "slots": [
+         {
+          "maxRecommendedItems": 6,
+          "heading": "<p>Your 6 scents</p>",
+          "description": "<p>Six scents in your profile, with room to switch it up.</p>",
+          "includedProductsIds": [],
+          "excludedProductsIds": [
+           "gid://shopify/Product/8546818687046",
+           "gid://shopify/Product/8546895102022",
+           "gid://shopify/Product/8245970272326",
+           "gid://shopify/Product/10346933256262",
+           "gid://shopify/Product/8245970567238",
+           "gid://shopify/Product/10346933354566",
+           "gid://shopify/Product/8245969682502",
+           "gid://shopify/Product/7892876918854",
+           "gid://shopify/Product/8245967781958",
+           "gid://shopify/Product/8245967814726",
+           "gid://shopify/Product/8245967978566",
+           "gid://shopify/Product/8245968011334",
+           "gid://shopify/Product/8245968076870",
+           "gid://shopify/Product/10346933026886",
+           "gid://shopify/Product/10346933092422",
+           "gid://shopify/Product/8407767810118",
+           "gid://shopify/Product/8432714448966",
+           "gid://shopify/Product/10346933420102",
+           "gid://shopify/Product/8315510751302",
+           "gid://shopify/Product/8407767154758",
+           "gid://shopify/Product/8407767515206"
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "ref": "rs-picks-m-no",
+     "logic": {
+      "showLogic": [
+       {
+        "conditions": [
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-gender",
+          "operator": "is",
+          "value": "c-gender-male"
+         },
+         {
+          "sourceType": "questionChoice",
+          "blockRef": "qbc-unisex-m",
+          "operator": "is",
+          "value": "c-unisex-m-no"
+         }
+        ]
+       }
+      ],
+      "defaultShow": false
+     },
+     "blocks": [
+      {
+       "ref": "rb-picks-m-no",
+       "type": "slots",
+       "preferences": {
+        "type": "slots",
+        "recommendationSystem": "upvotes",
+        "minUpvotes": 1,
+        "slots": [
+         {
+          "maxRecommendedItems": 6,
+          "heading": "<p>Your 6 scents</p>",
+          "description": "<p>Six scents in your profile, with room to switch it up.</p>",
+          "includedProductsIds": [],
+          "excludedProductsIds": [
+           "gid://shopify/Product/10220676677702",
+           "gid://shopify/Product/8546818687046",
+           "gid://shopify/Product/8546891432006",
+           "gid://shopify/Product/8546897068102",
+           "gid://shopify/Product/8546895102022",
+           "gid://shopify/Product/8245969846342",
+           "gid://shopify/Product/8245970272326",
+           "gid://shopify/Product/8245970337862",
+           "gid://shopify/Product/10346933256262",
+           "gid://shopify/Product/8245970567238",
+           "gid://shopify/Product/10346933354566",
+           "gid://shopify/Product/8245969682502",
+           "gid://shopify/Product/7892876918854",
+           "gid://shopify/Product/8245967781958",
+           "gid://shopify/Product/8245967814726",
+           "gid://shopify/Product/8245967978566",
+           "gid://shopify/Product/8245968011334",
+           "gid://shopify/Product/8245968076870",
+           "gid://shopify/Product/10346933059654",
+           "gid://shopify/Product/10346933026886",
+           "gid://shopify/Product/10346933092422",
+           "gid://shopify/Product/8407767810118",
+           "gid://shopify/Product/8432714448966",
+           "gid://shopify/Product/10346933420102",
+           "gid://shopify/Product/8315510751302",
+           "gid://shopify/Product/8407767154758",
+           "gid://shopify/Product/8407767515206",
+           "gid://shopify/Product/8529099194438",
+           "gid://shopify/Product/8315511341126"
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

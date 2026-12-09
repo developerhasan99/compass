@@ -82,3 +82,50 @@ export function applyRemap(def, remap) {
   const map = new Map(pairs);
   return JSON.parse(JSON.stringify(def), (_k, v) => (typeof v === "string" && map.has(v) ? map.get(v) : v));
 }
+
+// ---- result cards (Quiz.cards) ----
+export const FIELD_RE = /^[A-Za-z0-9_-]{1,64}\.[A-Za-z0-9_-]{1,64}$/; // "namespace.key"
+const TEXT_TYPES = /^(list\.)?(single_line_text_field|multi_line_text_field|number_integer|number_decimal)$|^rich_text_field$/;
+export const isTextField = (type) => TEXT_TYPES.test(String(type || ""));
+const SUB_MAX = 140;
+
+// A metafield value → one short line of plain text ("" when the type isn't text).
+export function metafieldText(type, value) {
+  if (value == null || !isTextField(type)) return "";
+  let s = String(value);
+  try {
+    if (type === "rich_text_field") {
+      const parts = [];
+      (function walk(n) {
+        if (!n || typeof n !== "object") return;
+        if (typeof n.value === "string") parts.push(n.value);
+        (n.children || []).forEach(walk);
+      })(JSON.parse(s));
+      s = parts.join(" ");
+    } else if (type.startsWith("list.")) s = JSON.parse(s).join(", ");
+  } catch {
+    return "";
+  }
+  s = s.replace(/\s+/g, " ").trim();
+  return s.length > SUB_MAX ? s.slice(0, SUB_MAX - 1).trimEnd() + "…" : s;
+}
+
+// Quiz.cards → def.cards, the part the storefront reads: { subtitles: {productGid: text}, bundle: {handle, productId, max, label} }.
+// fieldText = {productGid: {"ns.key": text}} for every product the quiz can show (resolveCatalog). A typed subtitle wins over
+// the metafields; products the quiz can't show are dropped so the metafield stays small.
+export function applyCards(def, cards, fieldText) {
+  const fields = Array.isArray(cards?.fields) ? cards.fields : [];
+  const own = cards?.subtitles || {};
+  const subtitles = {};
+  for (const id of Object.keys(fieldText || {})) {
+    const typed = String(own[id] || "").trim();
+    const auto = fields.map((f) => fieldText[id]?.[f]).filter(Boolean).join(" · ");
+    if (typed || auto) subtitles[id] = typed || auto;
+  }
+  const b = cards?.bundle;
+  const bundle = b?.handle && b?.productId
+    ? { handle: b.handle, productId: String(b.productId).split("/").pop(), max: Math.min(Math.max(Number(b.max) || 6, 1), 12), label: String(b.label || "").slice(0, 80) }
+    : null;
+  if (!Object.keys(subtitles).length && !bundle) return def;
+  return { ...def, cards: { subtitles, bundle } };
+}

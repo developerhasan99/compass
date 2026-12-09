@@ -18,7 +18,7 @@
 
   function eachChoice(quiz, fn) {
     quiz.questions.forEach(function (q) {
-      q.blocks.forEach(function (b) {
+      (q.blocks || []).forEach(function (b) {
         var choices = (b.preferences && b.preferences.choices) || [];
         choices.forEach(function (c) { fn(q, b, c); });
       });
@@ -29,12 +29,37 @@
     return (answers && answers[blockRef]) || [];
   }
 
-  function conditionMet(c, answers) {
-    if (c.sourceType !== "questionChoice") return false; // only kind RevenueHunt quizzes here use
-    var has = picked(answers, c.blockRef).indexOf(c.value) !== -1;
-    if (c.operator === "is") return has;
-    if (c.operator === "is_not") return !has;
+  // c.sourceType: "questionChoice" (RevenueHunt) | "variable" (score compare) | "winner" (top archetype). Compass adds the last two.
+  function conditionMet(c, answers, s) {
+    if (!c) return false;
+    if (c.sourceType === "questionChoice") {
+      var has = picked(answers, c.blockRef).indexOf(c.value) !== -1;
+      if (c.operator === "is") return has;
+      if (c.operator === "is_not") return !has;
+      return false;
+    }
+    if (c.sourceType === "variable") {
+      var v = (s.scores[c.variableRef] || 0), n = Number(c.value) || 0;
+      switch (c.operator) {
+        case "gt": return v > n;
+        case "gte": return v >= n;
+        case "lt": return v < n;
+        case "lte": return v <= n;
+        case "eq": return v === n;
+        case "neq": return v !== n;
+      }
+      return false;
+    }
+    if (c.sourceType === "winner") return s.winner !== null && s.winner === c.value;
     return false;
+  }
+
+  // A rule = conditions joined by ALL (default, RevenueHunt) or ANY (rule.match === "any").
+  function ruleMet(rule, answers, s) {
+    var conds = (rule && rule.conditions) || [];
+    if (!conds.length) return false;
+    var test = function (c) { return conditionMet(c, answers, s); };
+    return rule.match === "any" ? conds.some(test) : conds.every(test);
   }
 
   // Where to go after question `ref`, given the answers so far. Returns a question ref or RESULTS.
@@ -44,9 +69,9 @@
     var logic = quiz.questions[i].logic || {};
     var rules = logic.jumpLogic || [];
     var dest = logic.defaultDestinationRef || "next";
+    var s = rules.length ? score(quiz, answers) : null;
     for (var r = 0; r < rules.length; r++) {
-      var conds = rules[r].conditions || [];
-      if (conds.length && conds.every(function (c) { return conditionMet(c, answers); })) {
+      if (ruleMet(rules[r], answers, s)) {
         dest = rules[r].destinationRef;
         break;
       }
@@ -89,11 +114,13 @@
     return { scores: scores, tags: tags, votes: votes, winner: winner };
   }
 
-  function slotsBlocks(quiz) {
+  // Slots blocks of the first results page, in order, with their section's visibility for these answers.
+  function slotsBlocks(quiz, answers) {
     var out = [];
     (quiz.results || []).slice(0, 1).forEach(function (r) {
-      r.sections.forEach(function (s) {
-        s.blocks.forEach(function (b) { if (b.type === "slots") out.push(b.preferences); });
+      (r.sections || []).forEach(function (s) {
+        var shown = showSection(quiz, s, answers);
+        (s.blocks || []).forEach(function (b) { if (b.type === "slots") out.push({ prefs: b.preferences || {}, shown: shown }); });
       });
     });
     return out;
@@ -107,9 +134,11 @@
     var cols = (catalog && catalog.collections) || {};
     var used = {};
     var out = [];
-    slotsBlocks(quiz).forEach(function (prefs) {
+    slotsBlocks(quiz, answers).forEach(function (sb) {
+      var prefs = sb.prefs;
       var allowDup = quiz.results[0].preferences && quiz.results[0].preferences.allowDuplicatedRecommendations;
       (prefs.slots || []).forEach(function (slot) {
+        if (!sb.shown) return out.push([]); // hidden section: keeps its position, takes no products
         var max = slot.maxRecommendedItems || 1;
         var excluded = slot.excludedProductsIds || [];
         var list;
@@ -140,6 +169,17 @@
     return { slots: out, scores: s.scores, tags: s.tags, winner: s.winner };
   }
 
-  var api = { RESULTS: RESULTS, next: next, progress: progress, score: score, recommend: recommend };
+  // Results section visibility (RevenueHunt's section.logic): shown when any showLogic rule is met, else defaultShow.
+  function showSection(quiz, section, answers) {
+    var logic = (section && section.logic) || {};
+    var rules = logic.showLogic || [];
+    if (rules.length) {
+      var s = score(quiz, answers);
+      for (var r = 0; r < rules.length; r++) if (ruleMet(rules[r], answers, s)) return true;
+    }
+    return logic.defaultShow !== false;
+  }
+
+  var api = { RESULTS: RESULTS, next: next, progress: progress, score: score, recommend: recommend, showSection: showSection, ruleMet: ruleMet };
   root.CompassEngine = api;
 })(typeof window !== "undefined" ? window : globalThis);
