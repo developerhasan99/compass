@@ -1,6 +1,6 @@
 import prisma from "../db.server";
 import { gql } from "./gql.server";
-import { applyRemap, referencedIds } from "./remap";
+import { applyArchetypes, applyRemap, quizVariables, referencedIds } from "./remap";
 
 export const listQuizzes = (shop) => prisma.quiz.findMany({ where: { shop }, orderBy: { createdAt: "asc" } });
 
@@ -40,11 +40,27 @@ export async function setRemap(shop, id, from, to) {
   return prisma.quiz.update({ where: { id }, data: { remap } });
 }
 
+export async function setLeads(shop, id, pushLeads, subscribeLeads) {
+  return prisma.quiz.updateMany({ where: { shop, id }, data: { pushLeads, subscribeLeads: pushLeads && subscribeLeads } });
+}
+
+// ids = this store's collection gids for one quiz variable (archetype); empty = remove.
+export async function setArchetype(shop, id, variableRef, ids) {
+  const q = await prisma.quiz.findFirst({ where: { shop, id } });
+  if (!q) throw new Error("Quiz not found");
+  if (!quizVariables(q.definition).has(variableRef)) throw new Error("Unknown archetype");
+  const archetypes = { ...(q.archetypes || {}) };
+  const clean = (Array.isArray(ids) ? [...new Set(ids)] : []).filter((x) => /^gid:\/\/shopify\/Collection\/\d+$/.test(x)).slice(0, 20);
+  if (clean.length) archetypes[variableRef] = clean;
+  else delete archetypes[variableRef];
+  return prisma.quiz.update({ where: { id: q.id }, data: { archetypes } });
+}
+
 // Writes shop metafield compass.quizzes: everything the storefront needs, no app-server call to render.
 // Collections are resolved to product ids here (collection sort order = tie-break order).
 // ponytail: first 250 products per collection, page through if a collection grows past that.
 export async function publish(admin, shop) {
-  const quizzes = (await listQuizzes(shop)).map((q) => ({ ...q, definition: applyRemap(q.definition, q.remap) }));
+  const quizzes = (await listQuizzes(shop)).map((q) => ({ ...q, definition: applyArchetypes(applyRemap(q.definition, q.remap), q.archetypes) }));
   const ids = [...new Set(quizzes.flatMap((q) => [...referencedIds(q.definition).keys()]))];
   // products: gid → handle, so the storefront can fetch /products/<handle>.js (market price, availability).
   const collections = {}, products = {};

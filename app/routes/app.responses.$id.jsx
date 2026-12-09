@@ -18,7 +18,7 @@ export const loader = async ({ request, params }) => {
     productTitles(admin, r.recommended).catch(() => ({})),
   ]);
   return {
-    r: { id: r.id, createdAt: r.createdAt, completedAt: r.completedAt, email: r.email, tags: r.tags, scores: r.scores },
+    r: { id: r.id, createdAt: r.createdAt, completedAt: r.completedAt, email: r.email, tags: r.tags, scores: r.scores, leadSyncedAt: r.leadSyncedAt },
     quizName: quiz?.name ?? "Deleted quiz",
     answers: quiz ? readableAnswers(quiz.definition, r) : [],
     products: r.recommended.map((id) => titles[id] || id.split("/").pop()),
@@ -51,6 +51,7 @@ export default function ResponseDetail() {
               <BlockStack gap="200">
                 <Text as="h2" variant="headingSm">Customer</Text>
                 <Text as="p">{d.r.email || "No email given"}</Text>
+                {d.r.leadSyncedAt && <Badge tone="success">Sent to Shopify customers</Badge>}
                 <InlineStack gap="100">{d.r.tags.map((t) => <Badge key={t}>{t}</Badge>)}</InlineStack>
               </BlockStack>
             </Card>

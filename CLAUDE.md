@@ -8,9 +8,11 @@ Sister app of `~/Desktop/ribbon` — same stack, same patterns, same hosting (Ra
 - Nothing of RevenueHunt's business side (plans, ROI calculator, demos, checklists, newsletter, integrations we don't use).
 - Simple and rock solid beats features. One app for every store in the owner's org.
 
-## Decisions (2026-12-08, Claude's recommendations — owner hasn't confirmed yet)
+## Decisions (2026-12-08; 1–2 confirmed by the owner 2026-12-09)
 1. Results **use the archetype**: winning variable's items get +1 via `variableUpvotes` on the slots block (Compass extension).
-2. Push emails + archetype tags to Shopify Customers (roadmap M3).
+   Set per quiz on the Quizzes page (`Quiz.archetypes`, merged at publish by `applyArchetypes`, like `remap`).
+2. Push emails + answer tags + `quiz-lead` to Shopify Customers, per-quiz toggle (`Quiz.pushLeads`); marketing consent is a
+   separate toggle (`subscribeLeads`), never re-subscribes UNSUBSCRIBED/PENDING customers (`app/services/leads.server.js`).
 3. One quiz per market (as today) + one default.
 4. Analytics start fresh at cutover; export RevenueHunt CSV once as archive.
 
@@ -23,6 +25,7 @@ Sister app of `~/Desktop/ribbon` — same stack, same patterns, same hosting (Ra
 - `app/services/quizzes.server.js` — import from RevenueHunt, market assignment, **publish** (writes the metafield, resolves collections → product ids).
 - `app/routes/proxy.event.jsx` — App Proxy `/apps/compass/event`: storefront upserts the run state (Response row).
 - `app/routes/webhooks.orders.create.jsx` + `app/services/attribution.js` — orders with cart attribute `_compass` → QuizOrder.
+- `app/services/leads.server.js` — completed run with email → Shopify customer (called once per run from the proxy, claim on `Response.leadSyncedAt`).
 - `prisma/schema.prisma` — Quiz (definition JSON), Response, QuizOrder.
 
 ## Invariants

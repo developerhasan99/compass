@@ -21,7 +21,8 @@ Per quiz, date range + previous-period compare: responses, completion/drop-off f
 choice distribution per question, orders / revenue / conversion (QuizOrder), top recommended products.
 Responses table + detail (answers, tags, scores, recommended + why) + CSV export.
 
-## M3 — leads
+## M3 — leads ✅ code + unit tests (2026-12-09); live check after deploy
+Plus archetype → collections (owner decision 1), set on the Quizzes page.
 On completion with email: create/update Shopify customer, email consent (single opt-in), archetype tags. Per-quiz toggle.
 
 ## M4 — editor

@@ -66,3 +66,12 @@ test("broken references never throw", () => {
   assert.equal(E.next(sweden, "nope", {}), E.RESULTS);
   assert.deepEqual([...E.recommend(sweden, {}, null).slots[0]], []);
 });
+
+test("archetype collections (via applyArchetypes): overlap with the gender list ranks first, other gender stays out", async () => {
+  const { applyArchetypes } = await import("../services/remap.js");
+  const SENSUAL = "gid://shopify/Collection/77"; // mixed: two men's (3, 7) + one women's (8) perfume
+  const quiz = applyArchetypes(sweden, { "v-archetype-b": [SENSUAL] });
+  const cat = { collections: { ...catalog.collections, [SENSUAL]: [3, 7, 8].map(p) } };
+  const r = E.recommend(quiz, { "qbc-8d5abb9a": ["qbcc-male"], "qbc-116be493": ["qbcc-c54a597b"] }, cat);
+  assert.deepEqual([...r.slots[0]], [3, 7, 1, 2, 4].map(p));
+});

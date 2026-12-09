@@ -3,6 +3,11 @@
 // Public endpoint: validate everything, store nothing we can't bound.
 import { authenticate } from "../shopify.server";
 import prisma from "../db.server";
+import { pushLead } from "../services/leads.server";
+import { answerTags, emailConsent } from "../services/remap";
+
+// Leads come from a public endpoint: cap how many one store can push per minute, so a script can't flood Customers.
+const LEADS_PER_MINUTE = 30;
 
 const ID = /^[A-Za-z0-9_-]{8,64}$/;
 const REF = /^[A-Za-z0-9_:\/.-]{1,128}$/;
@@ -10,7 +15,7 @@ const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,255}$/;
 const refs = (a, max) => (Array.isArray(a) ? a.filter((x) => typeof x === "string" && REF.test(x)).slice(0, max) : []);
 
 export const action = async ({ request }) => {
-  const { session } = await authenticate.public.appProxy(request);
+  const { session, admin } = await authenticate.public.appProxy(request);
   if (!session) return new Response(null, { status: 401 });
   const shop = session.shop;
 
@@ -22,7 +27,7 @@ export const action = async ({ request }) => {
   }
   if (!ID.test(body?.id ?? "") || typeof body.quizId !== "string") return new Response(null, { status: 400 });
 
-  const quiz = await prisma.quiz.findFirst({ where: { id: body.quizId, shop }, select: { id: true } });
+  const quiz = await prisma.quiz.findFirst({ where: { id: body.quizId, shop }, select: { id: true, pushLeads: true, subscribeLeads: true } });
   if (!quiz) return new Response(null, { status: 404 });
 
   const answers = {};
@@ -43,5 +48,26 @@ export const action = async ({ request }) => {
     completedAt: body.completed ? new Date() : null,
   };
   await prisma.response.upsert({ where: { id: body.id }, update: row, create: { id: body.id, ...row } });
+
+  // Lead → Shopify customer, once per run: the claim (leadSyncedAt null → now) wins for exactly one event.
+  // Tags are recomputed from the stored quiz (never the browser's list); consent follows the quiz's email step.
+  if (quiz.pushLeads && row.email && row.completedAt && admin) {
+    const recent = await prisma.response.count({ where: { shop, leadSyncedAt: { gt: new Date(Date.now() - 60_000) } } });
+    if (recent >= LEADS_PER_MINUTE) {
+      console.error(`[compass] lead push skipped for ${shop} response ${body.id}: over ${LEADS_PER_MINUTE}/min`);
+      return new Response(null, { status: 204 });
+    }
+    const claim = await prisma.response.updateMany({ where: { id: body.id, shop, leadSyncedAt: null }, data: { leadSyncedAt: new Date() } });
+    if (claim.count === 1) {
+      try {
+        const { definition } = await prisma.quiz.findUnique({ where: { id: quiz.id }, select: { definition: true } });
+        const subscribe = quiz.subscribeLeads ? emailConsent(definition) : null;
+        await pushLead(admin, { email: row.email, tags: answerTags(definition, row.answers), subscribe });
+      } catch (e) {
+        await prisma.response.updateMany({ where: { id: body.id, shop }, data: { leadSyncedAt: null } });
+        console.error(`[compass] lead push failed for ${shop} response ${body.id}: ${e.message}`);
+      }
+    }
+  }
   return new Response(null, { status: 204 });
 };

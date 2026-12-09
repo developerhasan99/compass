@@ -30,34 +30,38 @@ model Session {
 /// A quiz. `definition` is the RevenueHunt-shaped JSON the storefront engine runs.
 /// Published to the shop metafield compass.quizzes keyed by market (null market = default quiz).
 model Quiz {
-  id         String   @id @default(cuid())
-  shop       String
-  name       String
-  marketId   String? // gid://shopify/Market/…; one quiz per market
-  isDefault  Boolean  @default(false) // shown when the visitor's market has no quiz
-  definition Json
-  remap      Json     @default("{}") // {fromGid: toGid}: ids from the source store → this store's, applied at publish
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+  id             String   @id @default(cuid())
+  shop           String
+  name           String
+  marketId       String? // gid://shopify/Market/…; one quiz per market
+  isDefault      Boolean  @default(false) // shown when the visitor's market has no quiz
+  definition     Json
+  remap          Json     @default("{}") // {fromGid: toGid}: ids from the source store → this store's, applied at publish
+  archetypes     Json     @default("{}") // {variableRef: [collectionGid]}: the winning archetype's collections get +1, applied at publish
+  pushLeads      Boolean  @default(false) // completed runs with an email → Shopify customer + tags
+  subscribeLeads Boolean  @default(false) // …and email marketing SUBSCRIBED (single opt-in)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 
   @@index([shop])
 }
 
 /// One quiz run. Id is generated in the browser; every event overwrites the row (idempotent).
 model Response {
-  id          String    @id
-  shop        String
-  quizId      String
-  marketId    String?
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
-  completedAt DateTime?
-  email       String?
-  path        String[] // question refs shown, in order — drives the drop-off funnel
-  answers     Json // { choiceBlockRef: [choiceRef] }
-  scores      Json      @default("{}")
-  tags        String[]
-  recommended String[] // product gids shown on results
+  id           String    @id
+  shop         String
+  quizId       String
+  marketId     String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  completedAt  DateTime?
+  email        String?
+  path         String[] // question refs shown, in order — drives the drop-off funnel
+  answers      Json // { choiceBlockRef: [choiceRef] }
+  scores       Json      @default("{}")
+  tags         String[]
+  recommended  String[] // product gids shown on results
+  leadSyncedAt DateTime? // set when the email was pushed to Shopify Customers
 
   @@index([shop, quizId, createdAt])
 }

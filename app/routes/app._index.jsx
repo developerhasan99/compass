@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { useFetcher, useLoaderData } from "react-router";
-import { Badge, BlockStack, Button, Card, EmptyState, IndexTable, InlineStack, Page, Select, Text, TextField } from "@shopify/polaris";
+import { Badge, BlockStack, Button, Card, Checkbox, Divider, EmptyState, IndexTable, InlineStack, Page, Select, Text, TextField } from "@shopify/polaris";
 import { TitleBar, useAppBridge } from "@shopify/app-bridge-react";
 import { authenticate } from "../shopify.server";
 import { gql } from "../services/gql.server";
-import { assignMarket, deleteQuiz, importRevenueHunt, listQuizzes, publish, setRemap } from "../services/quizzes.server";
-import { referencedIds } from "../services/remap";
+import { assignMarket, deleteQuiz, importRevenueHunt, listQuizzes, publish, setArchetype, setLeads, setRemap } from "../services/quizzes.server";
+import { quizVariables, referencedIds } from "../services/remap";
 
 export const loader = async ({ request }) => {
   const { admin, session } = await authenticate.admin(request);
@@ -15,7 +15,8 @@ export const loader = async ({ request }) => {
   ]);
   // Every gid a quiz points at, plus what it's mapped to: look them all up in this store.
   const refs = quizzes.map((q) => [...referencedIds(q.definition)].map(([id, labels]) => ({ id, labels: [...labels], to: q.remap?.[id] || null })));
-  const gids = [...new Set(refs.flat().flatMap((r) => [r.id, r.to]).filter(Boolean))];
+  const archetypeIds = quizzes.flatMap((q) => Object.values(q.archetypes || {}).flat());
+  const gids = [...new Set(refs.flat().flatMap((r) => [r.id, r.to]).concat(archetypeIds).filter(Boolean))];
   const titles = {};
   for (let i = 0; i < gids.length; i += 100) {
     const d = await gql(admin, `query($ids:[ID!]!){ nodes(ids:$ids){ ... on Collection { id title } ... on Product { id title } } }`, { ids: gids.slice(i, i + 100) });
@@ -31,6 +32,15 @@ export const loader = async ({ request }) => {
       updatedAt: q.updatedAt,
       // Unmapped + not in this store = the quiz recommends nothing for that answer.
       refs: refs[i].map((r) => ({ ...r, type: r.id.includes("/Product/") ? "product" : "collection", title: titles[r.to || r.id] || null })),
+      pushLeads: q.pushLeads,
+      subscribeLeads: q.subscribeLeads,
+      // Archetypes only change upvote-based results; a "fixed" results page shows the same products to everyone.
+      upvotes: (q.definition.results?.[0]?.sections || []).some((s) => s.blocks.some((b) => b.type === "slots" && b.preferences?.recommendationSystem !== "fixed")),
+      archetypes: [...quizVariables(q.definition)].map(([ref, tags]) => ({
+        ref,
+        tags: [...tags],
+        collections: (q.archetypes?.[ref] || []).map((id) => ({ id, title: titles[id] || null })),
+      })),
     })),
   };
 };
@@ -46,6 +56,8 @@ export const action = async ({ request }) => {
     }
     else if (intent === "market") await assignMarket(session.shop, form.get("id"), form.get("market"));
     else if (intent === "delete") await deleteQuiz(session.shop, form.get("id"));
+    else if (intent === "leads") await setLeads(session.shop, form.get("id"), form.get("push") === "true", form.get("subscribe") === "true");
+    else if (intent === "archetype") await setArchetype(session.shop, form.get("id"), String(form.get("ref")), JSON.parse(String(form.get("ids") || "[]")));
     else if (intent === "remap") await setRemap(session.shop, form.get("id"), String(form.get("from")), String(form.get("to") || ""));
     // Any change reaches the storefront only through publish, so always republish.
     const r = await publish(admin, session.shop);
@@ -66,6 +78,11 @@ export default function Quizzes() {
   const pick = async (q, r) => {
     const sel = await shopify.resourcePicker({ type: r.type, multiple: false, action: "select", filter: { variants: false } });
     if (sel?.[0]) submit({ intent: "remap", id: q.id, from: r.id, to: sel[0].id });
+  };
+
+  const pickArchetype = async (q, a) => {
+    const sel = await shopify.resourcePicker({ type: "collection", multiple: true, action: "select", selectionIds: a.collections.map((c) => ({ id: c.id })) });
+    if (sel) submit({ intent: "archetype", id: q.id, ref: a.ref, ids: JSON.stringify(sel.map((c) => c.id)) });
   };
 
   useEffect(() => {
@@ -149,6 +166,54 @@ export default function Quizzes() {
             </IndexTable>
           )}
         </Card>
+        {quizzes.map((q) => (
+          <Card key={`${q.id}-leads`}>
+            <BlockStack gap="300">
+              <Text as="h2" variant="headingMd">{q.name}: leads and archetypes</Text>
+              <Checkbox
+                label="Send quiz emails to Shopify customers"
+                helpText="On the results page, the email becomes a customer (or an existing one is found) with the answer tags and quiz-lead."
+                checked={q.pushLeads}
+                disabled={busy}
+                onChange={(v) => submit({ intent: "leads", id: q.id, push: String(v), subscribe: String(q.subscribeLeads) })}
+              />
+              <Checkbox
+                label="Also subscribe them to email marketing"
+                helpText="Uses the email step's consent setting (from RevenueHunt); if the step doesn't ask for consent, nobody is subscribed. Customers who unsubscribed are never changed."
+                checked={q.subscribeLeads}
+                disabled={busy || !q.pushLeads}
+                onChange={(v) => submit({ intent: "leads", id: q.id, push: "true", subscribe: String(v) })}
+              />
+              {q.upvotes && q.archetypes.length > 0 && (
+                <>
+                  <Divider />
+                  <BlockStack gap="100">
+                    <Text as="h3" variant="headingSm">Archetype collections</Text>
+                    <Text as="p" tone="subdued">
+                      Products in the winning archetype&apos;s collections get one extra point on the results page, so they rank above the rest. Pick a collection for each gender if both tracks use the same archetype.
+                    </Text>
+                  </BlockStack>
+                  {q.archetypes.map((a) => (
+                    <InlineStack key={a.ref} align="space-between" blockAlign="center" gap="200">
+                      <BlockStack gap="050">
+                        <Text as="span" fontWeight="semibold">{a.tags.join(" / ") || a.ref}</Text>
+                        <InlineStack gap="100">
+                          {a.collections.length
+                            ? a.collections.map((c) => c.title ? <Badge key={c.id}>{c.title}</Badge> : <Badge key={c.id} tone="critical">Not in this store</Badge>)
+                            : <Text as="span" tone="subdued">No collection: this answer doesn&apos;t change the products</Text>}
+                        </InlineStack>
+                      </BlockStack>
+                      <InlineStack gap="200">
+                        {a.collections.length > 0 && <Button variant="plain" disabled={busy} onClick={() => submit({ intent: "archetype", id: q.id, ref: a.ref, ids: "[]" })}>Reset</Button>}
+                        <Button disabled={busy} onClick={() => pickArchetype(q, a)}>Choose collections</Button>
+                      </InlineStack>
+                    </InlineStack>
+                  ))}
+                </>
+              )}
+            </BlockStack>
+          </Card>
+        ))}
         {quizzes.filter((q) => q.refs.length).map((q) => (
           <Card key={q.id}>
             <BlockStack gap="300">
