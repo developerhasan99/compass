@@ -5,8 +5,9 @@
  * Quiz JSON = RevenueHunt's shape (questions[].blocks[].preferences.choices[], logic.jumpLogic,
  * results[].sections[].blocks[type=slots]) so their quizzes import 1:1.
  * Answers = { [choiceBlockRef]: [choiceRef, ...] }.
- * Catalog = { collections: { [collectionGid]: [productGid, ...] } } — resolved at publish time,
- * in collection sort order (that order breaks ties).
+ * Catalog = { collections: { [collectionGid]: [productGid, ...] }, products: { [productGid]: handle } } — resolved at
+ * publish time, in collection sort order (that order breaks ties). With `products` given, a product this store doesn't
+ * sell is never recommended: the next best one takes its place (a quiz made on another store keeps working).
  */
 (function (root) {
   var RESULTS = "results";
@@ -132,6 +133,7 @@
   function recommend(quiz, answers, catalog) {
     var s = score(quiz, answers);
     var cols = (catalog && catalog.collections) || {};
+    var known = catalog && catalog.products;
     var used = {};
     var out = [];
     slotsBlocks(quiz, answers).forEach(function (sb) {
@@ -161,7 +163,7 @@
             .filter(function (p) { return points[p] >= min; })
             .sort(function (a, b) { return points[b] - points[a] || order.indexOf(a) - order.indexOf(b); });
         }
-        list = list.filter(function (p) { return excluded.indexOf(p) === -1 && (allowDup || !used[p]); }).slice(0, max);
+        list = list.filter(function (p) { return excluded.indexOf(p) === -1 && (allowDup || !used[p]) && (!known || known[p]); }).slice(0, max);
         list.forEach(function (p) { used[p] = true; });
         out.push(list);
       });

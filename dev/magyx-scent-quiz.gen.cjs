@@ -1,9 +1,11 @@
-// One-off: magyx.co /pages/scent-quiz (custom app) -> Compass quiz definition for tryscent.co (globisoft).
+// One-off: magyx.co /pages/scent-quiz (custom app) -> Compass quiz definition that runs on any of the owner's stores.
 // Scoring is magyx.co's own (scent-quiz-score.js), precomputed per profile x feel into upvotes.
-// usage: node dev/magyx-scent-quiz.gen.cjs <scent-quiz-data.js> <scent-quiz-score.js> <page.html> <tryscent products.json> <out.json>
-//   inputs: the three files + HTML of https://www.magyx.co/pages/scent-quiz, and tryscent.co /products.json pages merged into one array
+// Products are magyx.co's ids plus def.sources (scent number per id): on another store Compass finds the same scent by that
+// number at publish (app/services/remap.js linkSources) and skips the scents the store doesn't sell.
+// usage: node dev/magyx-scent-quiz.gen.cjs <scent-quiz-data.js> <scent-quiz-score.js> <page.html> <out.json>
+//   inputs: the two data files + HTML of https://www.magyx.co/pages/scent-quiz
 const fs = require("fs");
-const [dataF, scoreF, htmlF, catF, outF] = process.argv.slice(2);
+const [dataF, scoreF, htmlF, outF] = process.argv.slice(2);
 global.window = {};
 eval(fs.readFileSync(dataF, "utf8"));
 eval(fs.readFileSync(scoreF, "utf8"));
@@ -18,16 +20,14 @@ const img = (path, g) => {
   return "https:" + m[1].replace(/\\\//g, "/");
 };
 
-// ---- magyx product -> tryscent.co product gid, by fragrance number (057 == 57) ----
+// ---- products: magyx.co gids; sources = how another store recognises each one (fragrance number, 057 == 57) ----
 const norm = (n) => String(Number(String(n).replace(/\D/g, "")));
-const byNum = {};
-for (const p of JSON.parse(fs.readFileSync(catF, "utf8"))) {
-  const m = p.title.match(/No\.?\s*(\d+)/i);
-  if (m) byNum[norm(m[1])] = `gid://shopify/Product/${p.id}`;
-}
-const gidOf = (p) => byNum[norm(p.number)] || null;
-const products = D.catalog.products.filter(gidOf);
-const dropped = D.catalog.products.filter((p) => !gidOf(p)).map((p) => `${p.number} ${p.title} (${p.inspiredBy?.name})`);
+const gidOf = (p) => `gid://shopify/Product/${p.id}`;
+const products = D.catalog.products;
+const sources = Object.fromEntries(products.map((p) => [gidOf(p), {
+  type: "product", code: norm(p.number), handle: p.handle,
+  title: `${p.title} – No. ${p.number}` + (p.inspiredBy?.name ? ` (inspired by ${p.inspiredBy.name})` : ""),
+}]));
 
 // ---- builders (Compass/RevenueHunt shape, deterministic refs) ----
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -162,6 +162,7 @@ const def = {
   name: "Find your scent (from magyx.co)",
   preferences: { saveQuizProgress: true },
   design: {}, content: {}, variables: [],
+  sources,
   questions: qs,
   results: [{
     ref: "r-main",
@@ -171,4 +172,3 @@ const def = {
 };
 fs.writeFileSync(outF, JSON.stringify(def, null, 1) + "\n");
 console.log(`questions ${qs.length}, products ${products.length}, bytes ${JSON.stringify(def).length}`);
-console.log("dropped (not on tryscent.co):\n  " + dropped.join("\n  "));

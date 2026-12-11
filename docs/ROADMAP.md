@@ -2,7 +2,7 @@
 
 ## M0 — scaffold ✅ (2026-12-08)
 App shell (copied from Ribbon), Prisma schema + init migration, quiz engine + tests on real fixtures,
-RevenueHunt import, market assignment, per-store collection/product mapping (picker), publish to metafield, app proxy event endpoint, order attribution webhook, app embed (data only).
+RevenueHunt import, market assignment, per-store collection/product mapping (automatic by scent number for quiz files with `sources`, picker to override), publish to metafield, app proxy event endpoint, order attribution webhook, app embed (data only).
 
 ## M1 — storefront renderer ✅ code + fake-DOM tests (2026-12-08); browser QA pending
 `compass.js` + `compass.css`: full-screen overlay on any `…#quiz` link / hash, single choice auto-advance, picture grid,

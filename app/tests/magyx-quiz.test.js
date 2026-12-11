@@ -1,4 +1,4 @@
-// dev/magyx-scent-quiz.json: magyx.co /pages/scent-quiz rebuilt for tryscent.co (generated 2026-12-09).
+// dev/magyx-scent-quiz.json: magyx.co /pages/scent-quiz rebuilt for Compass, one file for every store (dev/magyx-scent-quiz.gen.cjs).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -46,3 +46,36 @@ for (const lang of ["sv", "da", "fi"]) {
     for (const k of ["next", "add_to_cart", "bundle_cta", "proceed_to_cart"]) assert.ok(t.content[k].value);
   });
 }
+
+// One file for every store: def.sources carries each scent's number, linkSources finds the store's own product.
+import { applyRemap, linkSources } from "../services/remap.js";
+test("on another store: scents are found by number, the ones it doesn't sell are skipped, still 6 picks", () => {
+  const codes = Object.values(quiz.sources).map((s) => s.code);
+  assert.equal(new Set(codes).size, 71);
+  const gone = new Set(["487", "139", "484", "699", "55"]);
+  const products = codes.filter((c) => !gone.has(c)).flatMap((c, i) => [
+    { id: `gid://shopify/Product/${9000 + i}`, title: `Doftar som X – No. ${c.padStart(3, "0")}`, handle: `no-${c}`, skus: [`${c.padStart(3, "0")}w05`] },
+    { id: `gid://shopify/Product/${8000 + i}`, title: `3-pack: X – No. ${c.padStart(3, "0")}, 3 x 50 ml`, handle: `no-${c}-3`, skus: [`${c.padStart(3, "0")}w05-3PK`] },
+  ]);
+  const { map, report } = linkSources(quiz, { products, collections: [] });
+  assert.equal(Object.keys(map).length, 66);
+  assert.ok(Object.values(map).every((id) => id.startsWith("gid://shopify/Product/9")), "single bottles, never the 3-pack");
+  assert.deepEqual(Object.entries(report).filter(([, s]) => s === "missing").map(([id]) => quiz.sources[id].code).sort(), [...gone].sort());
+  const live = applyRemap(quiz, map);
+  const catalog = { collections: {}, products: Object.fromEntries(products.map((p) => [p.id, p.handle])) };
+  // every answer path (no notes, first age option)
+  let n = 0;
+  (function walk(ref, a) {
+    if (ref === E.RESULTS) {
+      const picks = E.recommend(live, a, catalog).slots.flat();
+      n++;
+      assert.equal(picks.length, 6);
+      assert.ok(picks.every((p) => catalog.products[p]), "only products this store sells");
+      return;
+    }
+    const b = live.questions.find((q) => q.ref === ref).blocks.find((x) => x.type === "choice");
+    const cs = b.preferences.multipleSelection ? [null] : ref === "q-age" ? [b.preferences.choices[0]] : b.preferences.choices;
+    for (const c of cs) { const next = { ...a, [b.ref]: c ? [c.ref] : [] }; walk(E.next(live, ref, next), next); }
+  })(live.questions[0].ref, {});
+  assert.equal(n, 240);
+});

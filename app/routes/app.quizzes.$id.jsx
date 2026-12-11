@@ -4,7 +4,7 @@ import { Badge, Banner, BlockStack, Card, List, Page, Tabs, Text } from "@shopif
 import { SaveBar, TitleBar, useAppBridge } from "@shopify/app-bridge-react";
 import { authenticate } from "../shopify.server";
 import { gql } from "../services/gql.server";
-import { discardDraft, getQuiz, publishDraft, resolveCatalog, saveDraft } from "../services/quizzes.server";
+import { discardDraft, getQuiz, linkQuiz, publishDraft, resolveCatalog, saveDraft, storeReader } from "../services/quizzes.server";
 import { applyArchetypes, applyRemap, referencedIds } from "../services/remap";
 import { RESULTS, choiceBlock, validate } from "../services/quiz-builder";
 import { Builder, findQuestion } from "../components/builder/shared";
@@ -32,13 +32,19 @@ export const loader = async ({ request, params }) => {
   const { admin, session } = await authenticate.admin(request);
   const q = await getQuiz(session.shop, params.id);
   const def = q.draft ?? q.definition;
+  // remap = what the quiz runs with here: this store's products found for a quiz made elsewhere + the admin's own picks.
+  const { remap } = await linkQuiz(q, def, storeReader(admin)).catch(() => ({ remap: q.remap || {} }));
+  const run = { remap, archetypes: q.archetypes || {} };
+  const ids = [...referencedIds(def).keys()];
   const [titles, catalog, facts] = await Promise.all([
-    titlesFor(admin, [...referencedIds(def).keys()]).catch(() => ({})),
-    resolveCatalog(admin, [live(def, q)]).catch(() => ({ collections: {}, products: {} })),
+    titlesFor(admin, [...new Set(ids.flatMap((id) => [id, remap[id]]).filter(Boolean))]).catch(() => ({})),
+    resolveCatalog(admin, [live(def, run)]).catch(() => ({ collections: {}, products: {} })),
     gql(admin, `{ shop { currencyCode } }`).catch(() => ({ shop: { currencyCode: "USD" } })),
   ]);
+  // A product from the quiz's source store shows under the name of its match here, or its own name when not sold here.
+  for (const id of ids) if (!titles[id]) titles[id] = titles[remap[id]] || (def.sources?.[id]?.title ? `${def.sources[id].title} (not sold here)` : undefined);
   return {
-    quiz: { id: q.id, name: q.name, hasDraft: !!q.draft, published: !!q.publishedAt, remap: q.remap || {}, archetypes: q.archetypes || {}, updatedAt: q.updatedAt },
+    quiz: { id: q.id, name: q.name, hasDraft: !!q.draft, published: !!q.publishedAt, ...run, updatedAt: q.updatedAt },
     def, titles, catalog, currency: facts.shop.currencyCode,
   };
 };
@@ -55,7 +61,8 @@ export const action = async ({ request, params }) => {
     if (intent === "catalog") {
       const q = await getQuiz(session.shop, params.id);
       const def = JSON.parse(String(form.get("def")));
-      return { catalog: await resolveCatalog(admin, [live(def, q)]) };
+      const { remap } = await linkQuiz(q, def, storeReader(admin)).catch(() => ({ remap: q.remap || {} }));
+      return { catalog: await resolveCatalog(admin, [live(def, { remap, archetypes: q.archetypes })]) };
     }
     const def = JSON.parse(String(form.get("def") || "null"));
     const saved = await saveDraft(session.shop, params.id, def, form.get("name"));
