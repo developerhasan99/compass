@@ -159,19 +159,21 @@
   // Product ids per slot: [[gid, ...], ...] across all slots blocks of the first results page.
   // Compass extension: prefs.variableUpvotes = { [variableRef]: [collection/product gid, ...] }
   // gives the winning archetype's items +1 (plain upvotes otherwise, exactly like RevenueHunt).
-  function recommend(quiz, answers, catalog) {
+  // uncut: every eligible product per slot, best first (the results' swap picker); excluded = ids the shown slots exclude.
+  function recommend(quiz, answers, catalog, uncut) {
     var s = score(quiz, answers);
     var cols = (catalog && catalog.collections) || {};
     var known = catalog && catalog.products;
     var used = {};
-    var out = [];
+    var out = [], excludedAll = [];
     slotsBlocks(quiz, answers).forEach(function (sb) {
       var prefs = sb.prefs;
       var allowDup = quiz.results[0].preferences && quiz.results[0].preferences.allowDuplicatedRecommendations;
       (prefs.slots || []).forEach(function (slot) {
         if (!sb.shown) return out.push([]); // hidden section: keeps its position, takes no products
-        var max = slot.maxRecommendedItems || 1;
+        var max = uncut ? Infinity : slot.maxRecommendedItems || 1;
         var excluded = slot.excludedProductsIds || [];
+        excludedAll = excludedAll.concat(excluded);
         var list;
         if (prefs.recommendationSystem === "fixed") {
           list = (slot.includedProductsIds || []).slice();
@@ -197,7 +199,21 @@
         out.push(list);
       });
     });
-    return { slots: out, scores: s.scores, tags: s.tags, winner: s.winner };
+    return { slots: out, scores: s.scores, tags: s.tags, winner: s.winner, excluded: excludedAll };
+  }
+
+  // Compass extension: choice.matches = [{ id: productGid, match: 0..100 }] (a match % the quiz file brings, e.g. from the
+  // store's own scorer). Picked choices on these answers → { gid: highest % }. Nothing is computed here.
+  function matches(quiz, answers) {
+    var out = {};
+    eachChoice(quiz, function (q, b, c) {
+      if (picked(answers, b.ref).indexOf(c.ref) === -1) return;
+      (c.matches || []).forEach(function (m) {
+        var n = Number(m && m.match);
+        if (m && typeof m.id === "string" && n > 0 && !(out[m.id] >= n)) out[m.id] = Math.min(100, Math.round(n));
+      });
+    });
+    return out;
   }
 
   // Results section visibility (RevenueHunt's section.logic): shown when any showLogic rule is met, else defaultShow.
@@ -211,6 +227,6 @@
     return logic.defaultShow !== false;
   }
 
-  var api = { RESULTS: RESULTS, next: next, progress: progress, remaining: remaining, score: score, recommend: recommend, showSection: showSection, ruleMet: ruleMet };
+  var api = { RESULTS: RESULTS, next: next, progress: progress, remaining: remaining, score: score, recommend: recommend, matches: matches, showSection: showSection, ruleMet: ruleMet };
   root.CompassEngine = api;
 })(typeof window !== "undefined" ? window : globalThis);

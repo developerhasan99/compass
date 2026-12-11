@@ -34,7 +34,7 @@ test("feminine, feminine-only path: profile copy + 6 picks, no unisex or men's s
 });
 
 // dev/magyx-scent-quiz.{sv,da,fi}.json (dev/magyx-scent-quiz.translate.cjs): same quiz, native copy per market.
-const strip = (def) => JSON.stringify(def, (k, v) => (["name", "content", "label", "imageAltText", "errorMessage", "heading", "description"].includes(k) ? undefined : v));
+const strip = (def) => JSON.stringify(def, (k, v) => (["name", "content", "label", "imageAltText", "errorMessage", "heading", "description", "body"].includes(k) ? undefined : v));
 const englishLines = new Set(JSON.stringify(quiz).match(/<p>[^<]{12,}<\/p>/g));
 for (const lang of ["sv", "da", "fi"]) {
   const t = JSON.parse(readFileSync(new URL(`../../dev/magyx-scent-quiz.${lang}.json`, import.meta.url), "utf8"));

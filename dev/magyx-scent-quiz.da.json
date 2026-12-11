@@ -3,7 +3,11 @@
  "preferences": {
   "saveQuizProgress": true
  },
- "design": {},
+ "design": {
+  "skin": "magyx",
+  "logoText": "MAGYX",
+  "fontUrl": "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+ },
  "content": {
   "next": {
    "value": "Næste",
@@ -51,6 +55,146 @@
   },
   "select_variant": {
    "value": "Vælg variant",
+   "category": "general"
+  },
+  "x_of_y": {
+   "value": "{{current}} af {{total}}",
+   "category": "general"
+  },
+  "picked_count": {
+   "value": "{{count}} af {{max}} valgt",
+   "category": "general"
+  },
+  "skip_question": {
+   "value": "Spring spørgsmålet over",
+   "category": "general"
+  },
+  "analyzing_title": {
+   "value": "Vi finder dit perfekte match",
+   "category": "general"
+  },
+  "analyzing_body": {
+   "value": "Vi sammenligner dine svar med hver eneste duft i vores sortiment.",
+   "category": "general"
+  },
+  "analyzing_done_title": {
+   "value": "Vi har fundet dit perfekte match",
+   "category": "general"
+  },
+  "analyzing_done_body": {
+   "value": "Dit match og en garderobe med 6 dufte er klar, med et tilbud reserveret til dig.",
+   "category": "general"
+  },
+  "analyzing_cta": {
+   "value": "Vis mit match",
+   "category": "general"
+  },
+  "match_eyebrow": {
+   "value": "Dit perfekte match",
+   "category": "general"
+  },
+  "best_match": {
+   "value": "Bedste match",
+   "category": "general"
+  },
+  "match_pct": {
+   "value": "{{percent}}% match",
+   "category": "general"
+  },
+  "offer_label": {
+   "value": "Din duftgarderobe",
+   "category": "general"
+  },
+  "offer_value": {
+   "value": "{{count}} × 50 ml flasker udvalgt til dig",
+   "category": "general"
+  },
+  "perk_shipping": {
+   "value": "Fri fragt",
+   "category": "general"
+  },
+  "perk_guarantee": {
+   "value": "60 dages pengene tilbage",
+   "category": "general"
+  },
+  "perk_guarantee_note": {
+   "value": "garanti",
+   "category": "general"
+  },
+  "perk_gift": {
+   "value": "Gratis mysteriegave",
+   "category": "general"
+  },
+  "perk_gift_note": {
+   "value": "i din ordre",
+   "category": "general"
+  },
+  "reserved_for": {
+   "value": "Reserveret i",
+   "category": "general"
+  },
+  "checkout_now": {
+   "value": "Gå til kassen nu",
+   "category": "general"
+  },
+  "timer_note": {
+   "value": "Dit sæt er reserveret, mens tiden tæller ned.",
+   "category": "general"
+  },
+  "timer_note_gift": {
+   "value": "Dit sæt og din gratis mysteriegave er reserveret, mens tiden tæller ned.",
+   "category": "general"
+  },
+  "timer_done": {
+   "value": "Gå til kassen nu for at sikre dit sæt.",
+   "category": "general"
+  },
+  "timer_done_gift": {
+   "value": "Gå til kassen nu for at sikre dit sæt og din gratis mysteriegave.",
+   "category": "general"
+  },
+  "pack_title": {
+   "value": "Dine {{count}} dufte",
+   "category": "general"
+  },
+  "pack_title_signature": {
+   "value": "Dit signatursæt",
+   "category": "general"
+  },
+  "pack_sub": {
+   "value": "Tryk på Skift på en flaske for at vælge en anden duft.",
+   "category": "general"
+  },
+  "swap": {
+   "value": "Skift",
+   "category": "general"
+  },
+  "picker_title": {
+   "value": "Skift {{title}} ud",
+   "category": "general"
+  },
+  "picker_sub": {
+   "value": "Vælg en anden duft til dit sæt.",
+   "category": "general"
+  },
+  "picker_search": {
+   "value": "Søg efter duft eller parfume",
+   "category": "general"
+  },
+  "picker_matches": {
+   "value": "Dine matches",
+   "category": "general"
+  },
+  "picker_empty": {
+   "value": "Ingen dufte fundet.",
+   "category": "general"
+  },
+  "in_set": {
+   "value": "{{title}} er nu i dit sæt",
+   "category": "general"
+  },
+  "close": {
+   "value": "Luk",
    "category": "general"
   }
  },
@@ -516,7 +660,8 @@
         "customerTags": [],
         "upvotedProductsIds": [],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "description": "Blomster, sød varme, blød moskus"
        },
        {
         "ref": "c-gender-male",
@@ -529,7 +674,8 @@
         "customerTags": [],
         "upvotedProductsIds": [],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "description": "Træsorter, krydderier, frisk citrus og havluft"
        }
       ]
      }
@@ -593,7 +739,8 @@
         "customerTags": [],
         "upvotedProductsIds": [],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "description": "Flere dufte at vælge imellem, også dem, der passer til alle"
        },
        {
         "ref": "c-unisex-f-no",
@@ -606,7 +753,8 @@
         "customerTags": [],
         "upvotedProductsIds": [],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "description": "Kun feminine dufte til mig"
        }
       ]
      }
@@ -658,7 +806,8 @@
         "customerTags": [],
         "upvotedProductsIds": [],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "description": "Flere dufte at vælge imellem, også dem, der passer til alle"
        },
        {
         "ref": "c-unisex-m-no",
@@ -671,7 +820,8 @@
         "customerTags": [],
         "upvotedProductsIds": [],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "description": "Kun maskuline dufte til mig"
        }
       ]
      }
@@ -723,7 +873,9 @@
         "customerTags": [],
         "upvotedProductsIds": [],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "description": "Hyggelige, sensuelle dufte med dybde",
+        "body": "Fyldige blomster, cremede træsorter og blød sødme, der bliver tæt på hele dagen."
        },
        {
         "ref": "c-scents-f-fresh",
@@ -736,7 +888,9 @@
         "customerTags": [],
         "upvotedProductsIds": [],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "description": "Lyse, lette og nemme at elske",
+        "body": "Sprudlende citrus, bløde kronblade og grønne noter, der føles som frisk luft."
        }
       ]
      }
@@ -788,7 +942,9 @@
         "customerTags": [],
         "upvotedProductsIds": [],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "description": "Lagdelte, afbalancerede, voksne",
+        "body": "Varme krydderier, bløde træsorter og et strejf af sødme."
        },
        {
         "ref": "c-scents-m-sporty",
@@ -801,7 +957,9 @@
         "customerTags": [],
         "upvotedProductsIds": [],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "description": "Rene, ubesværede, helt uden anstrengelse",
+        "body": "Klar citrus, kølige urter og havluft til hver dag."
        }
       ]
      }
@@ -865,7 +1023,9 @@
         "customerTags": [],
         "upvotedProductsIds": [],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "description": "Poleret, lagdelt og voksen",
+        "body": "Afbalancerede kompositioner med fyldige noter, der føles eksklusive."
        },
        {
         "ref": "c-mood-f-playful",
@@ -878,7 +1038,9 @@
         "customerTags": [],
         "upvotedProductsIds": [],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "description": "Sjov, let og ubekymret",
+        "body": "Lette, glade dufte, der føles som en god dag."
        }
       ]
      }
@@ -930,7 +1092,9 @@
         "customerTags": [],
         "upvotedProductsIds": [],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "description": "Dyb, mystisk, magnetisk",
+        "body": "Røgede træsorter, krydderier og læder, der bliver bemærket."
        },
        {
         "ref": "c-mood-m-light",
@@ -943,7 +1107,9 @@
         "customerTags": [],
         "upvotedProductsIds": [],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "description": "Diskret, frisk, ubesværet",
+        "body": "Sprøde træsorter og frisk luft, der aldrig bliver for meget."
        }
       ]
      }
@@ -995,7 +1161,9 @@
         "customerTags": [],
         "upvotedProductsIds": [],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "description": "Stærk, mindeværdig, får folk til at vende sig om",
+        "body": "Til når du vil have, at folk spørger, hvilken duft du bærer."
        },
        {
         "ref": "c-energy-f-soft",
@@ -1008,7 +1176,9 @@
         "customerTags": [],
         "upvotedProductsIds": [],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "description": "Tæt, trøstende, sød",
+        "body": "En blid sky, der føles som din egen hud, bare bedre."
        }
       ]
      }
@@ -1060,7 +1230,9 @@
         "customerTags": [],
         "upvotedProductsIds": [],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "description": "Sød, krydret, med dybde",
+        "body": "Tonka, varme krydderier og cremede træsorter til aftener og dates."
        },
        {
         "ref": "c-energy-m-clean",
@@ -1073,7 +1245,9 @@
         "customerTags": [],
         "upvotedProductsIds": [],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "description": "Sprød, kølig, opkvikkende",
+        "body": "Citrus, lavendel og marine noter til kontoret og fitnesscentret."
        }
       ]
      }
@@ -1125,7 +1299,9 @@
         "customerTags": [],
         "upvotedProductsIds": [],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "description": "En ny duft til hvert humør og hver plan",
+        "body": "Vi sammensætter en varieret garderobe med seks dufte."
        },
        {
         "ref": "c-habit-f-spritzer",
@@ -1138,7 +1314,9 @@
         "customerTags": [],
         "upvotedProductsIds": [],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "description": "Én favorit, hver eneste dag",
+        "body": "Vi finder din signaturduft og fem nære slægtninge."
        }
       ]
      }
@@ -1190,7 +1368,9 @@
         "customerTags": [],
         "upvotedProductsIds": [],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "description": "En ny duft til hvert humør og hver plan",
+        "body": "Vi sammensætter en varieret garderobe med seks dufte."
        },
        {
         "ref": "c-habit-m-spritzer",
@@ -1203,7 +1383,9 @@
         "customerTags": [],
         "upvotedProductsIds": [],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "description": "Én favorit, hver eneste dag",
+        "body": "Vi finder din signaturduft og fem nære slægtninge."
        }
       ]
      }
@@ -1719,7 +1901,57 @@
          "gid://shopify/Product/9388370886808"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224413905048",
+          "match": 97
+         },
+         {
+          "id": "gid://shopify/Product/9602684092568",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9224499626136",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9224413675672",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224489566360",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9388369969304",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9602682683544",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9388368789656",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224413544600",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9388370886808",
+          "match": 90
+         }
+        ]
        },
        {
         "ref": "c-feel-f-warm-sophisticated-bold-chic",
@@ -1745,7 +1977,57 @@
          "gid://shopify/Product/9388370886808"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224413905048",
+          "match": 96
+         },
+         {
+          "id": "gid://shopify/Product/9602684092568",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9602682683544",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9224499626136",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9388369969304",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9224413675672",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224489566360",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9388368789656",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9388370296984",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9388370886808",
+          "match": 91
+         }
+        ]
        },
        {
         "ref": "c-feel-f-warm-sophisticated-bold-flirty",
@@ -1771,7 +2053,57 @@
          "gid://shopify/Product/9388370296984"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224413905048",
+          "match": 97
+         },
+         {
+          "id": "gid://shopify/Product/9224499626136",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224413675672",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9602684092568",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224413544600",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9388369969304",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224489566360",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9602682683544",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9388368789656",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9388370296984",
+          "match": 89
+         }
+        ]
        },
        {
         "ref": "c-feel-f-warm-sophisticated-bold-mysterious",
@@ -1797,7 +2129,57 @@
          "gid://shopify/Product/9388370886808"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224413905048",
+          "match": 96
+         },
+         {
+          "id": "gid://shopify/Product/9602684092568",
+          "match": 96
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9224499626136",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9224489566360",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9388369969304",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9388368789656",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9388370296984",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224413675672",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9602682683544",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9388370886808",
+          "match": 91
+         }
+        ]
        },
        {
         "ref": "c-feel-f-warm-sophisticated-bold-relaxed",
@@ -1823,7 +2205,57 @@
          "gid://shopify/Product/9224499626136"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224489566360",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9388370296984",
+          "match": 97
+         },
+         {
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 97
+         },
+         {
+          "id": "gid://shopify/Product/9602683338904",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9224413905048",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9602684092568",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224412889240",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9388370526360",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224414068888",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9602682028184",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224499626136",
+          "match": 91
+         }
+        ]
        }
       ]
      }
@@ -1888,7 +2320,57 @@
          "gid://shopify/Product/9224498577560"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224413905048",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224413675672",
+          "match": 98
+         },
+         {
+          "id": "gid://shopify/Product/9224413544600",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9224491335832",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9224413216920",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9602682683544",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224498512024",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9602683076760",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224412889240",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9601703674008",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 90
+         }
+        ]
        },
        {
         "ref": "c-feel-f-warm-sophisticated-soft-chic",
@@ -1914,7 +2396,57 @@
          "gid://shopify/Product/9602682028184"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224413905048",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224413675672",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9224413544600",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9602682683544",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9602683076760",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9224491335832",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224498512024",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224499003544",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9601703674008",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9602682028184",
+          "match": 90
+         }
+        ]
        },
        {
         "ref": "c-feel-f-warm-sophisticated-soft-flirty",
@@ -1940,7 +2472,57 @@
          "gid://shopify/Product/9224412889240"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224413905048",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224413675672",
+          "match": 98
+         },
+         {
+          "id": "gid://shopify/Product/9224413544600",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9224491335832",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9224498512024",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9601703674008",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9602682683544",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224413216920",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9602683076760",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224412889240",
+          "match": 89
+         }
+        ]
        },
        {
         "ref": "c-feel-f-warm-sophisticated-soft-mysterious",
@@ -1966,7 +2548,57 @@
          "gid://shopify/Product/9224498512024"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224413905048",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224413675672",
+          "match": 98
+         },
+         {
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 96
+         },
+         {
+          "id": "gid://shopify/Product/9224413544600",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9602682683544",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224491335832",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9602683076760",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224413216920",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224412889240",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9601703674008",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224498512024",
+          "match": 90
+         }
+        ]
        },
        {
         "ref": "c-feel-f-warm-sophisticated-soft-relaxed",
@@ -1992,7 +2624,57 @@
          "gid://shopify/Product/9602682683544"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224413216920",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224412889240",
+          "match": 97
+         },
+         {
+          "id": "gid://shopify/Product/9224413675672",
+          "match": 97
+         },
+         {
+          "id": "gid://shopify/Product/9224413905048",
+          "match": 97
+         },
+         {
+          "id": "gid://shopify/Product/9602683338904",
+          "match": 96
+         },
+         {
+          "id": "gid://shopify/Product/9601703674008",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9602682028184",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224414068888",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224413544600",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9388369445016",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9602682683544",
+          "match": 90
+         }
+        ]
        }
       ]
      }
@@ -2057,7 +2739,57 @@
          "gid://shopify/Product/9388369969304"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224491335832",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224413544600",
+          "match": 98
+         },
+         {
+          "id": "gid://shopify/Product/9224413675672",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9224413905048",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9224499626136",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224498512024",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9601703674008",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224498675864",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9224499003544",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9388369969304",
+          "match": 87
+         }
+        ]
        },
        {
         "ref": "c-feel-f-warm-playful-bold-chic",
@@ -2083,7 +2815,57 @@
          "gid://shopify/Product/9224498675864"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224413544600",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224491335832",
+          "match": 98
+         },
+         {
+          "id": "gid://shopify/Product/9224413675672",
+          "match": 97
+         },
+         {
+          "id": "gid://shopify/Product/9224413905048",
+          "match": 96
+         },
+         {
+          "id": "gid://shopify/Product/9224499626136",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9224498512024",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9601703674008",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224499003544",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9388369969304",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224498675864",
+          "match": 89
+         }
+        ]
        },
        {
         "ref": "c-feel-f-warm-playful-bold-flirty",
@@ -2109,7 +2891,57 @@
          "gid://shopify/Product/9388369969304"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224491335832",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224413544600",
+          "match": 98
+         },
+         {
+          "id": "gid://shopify/Product/9224413905048",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9224413675672",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9224499626136",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224498512024",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9601703674008",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9388369445016",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224498675864",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9388369969304",
+          "match": 86
+         }
+        ]
        },
        {
         "ref": "c-feel-f-warm-playful-bold-mysterious",
@@ -2135,7 +2967,57 @@
          "gid://shopify/Product/9224499003544"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224413544600",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224491335832",
+          "match": 97
+         },
+         {
+          "id": "gid://shopify/Product/9224413905048",
+          "match": 96
+         },
+         {
+          "id": "gid://shopify/Product/9224413675672",
+          "match": 96
+         },
+         {
+          "id": "gid://shopify/Product/9224499626136",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9601703674008",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224498512024",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9388369969304",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224498675864",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224499003544",
+          "match": 88
+         }
+        ]
        },
        {
         "ref": "c-feel-f-warm-playful-bold-relaxed",
@@ -2161,7 +3043,57 @@
          "gid://shopify/Product/9224498577560"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9601703674008",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224491335832",
+          "match": 98
+         },
+         {
+          "id": "gid://shopify/Product/9224413544600",
+          "match": 97
+         },
+         {
+          "id": "gid://shopify/Product/9224413675672",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9388369445016",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9224413905048",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9224499626136",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224498512024",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224412889240",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224413216920",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 90
+         }
+        ]
        }
       ]
      }
@@ -2226,7 +3158,57 @@
          "gid://shopify/Product/9388369445016"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224491335832",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224413544600",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9224498512024",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224413675672",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224413905048",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9388366856344",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9224499626136",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9224498675864",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9401665454232",
+          "match": 85
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 85
+         },
+         {
+          "id": "gid://shopify/Product/9388369445016",
+          "match": 84
+         }
+        ]
        },
        {
         "ref": "c-feel-f-warm-playful-soft-chic",
@@ -2252,7 +3234,57 @@
          "gid://shopify/Product/9224499003544"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224491335832",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224413544600",
+          "match": 96
+         },
+         {
+          "id": "gid://shopify/Product/9224498512024",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224413675672",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224413905048",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9388369445016",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224499626136",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224498675864",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9401665454232",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9224499003544",
+          "match": 87
+         }
+        ]
        },
        {
         "ref": "c-feel-f-warm-playful-soft-flirty",
@@ -2278,7 +3310,57 @@
          "gid://shopify/Product/9401665454232"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224491335832",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224413544600",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9388369445016",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224498512024",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224413675672",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224413905048",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224499626136",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9224498675864",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 85
+         },
+         {
+          "id": "gid://shopify/Product/9601703674008",
+          "match": 85
+         },
+         {
+          "id": "gid://shopify/Product/9401665454232",
+          "match": 85
+         }
+        ]
        },
        {
         "ref": "c-feel-f-warm-playful-soft-mysterious",
@@ -2304,7 +3386,57 @@
          "gid://shopify/Product/9388369969304"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224491335832",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224413544600",
+          "match": 97
+         },
+         {
+          "id": "gid://shopify/Product/9224413675672",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224413905048",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224498512024",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224499626136",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224498675864",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9388369445016",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9601703674008",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9388369969304",
+          "match": 86
+         }
+        ]
        },
        {
         "ref": "c-feel-f-warm-playful-soft-relaxed",
@@ -2330,7 +3462,57 @@
          "gid://shopify/Product/9602684256408"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9388369445016",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224491335832",
+          "match": 98
+         },
+         {
+          "id": "gid://shopify/Product/9224413544600",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224413216920",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224498512024",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9601703674008",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224413675672",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9602683338904",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224413905048",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9224412889240",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9224498872472",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 87
+         }
+        ]
        }
       ]
      }
@@ -2395,7 +3577,57 @@
          "gid://shopify/Product/9388365414552"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224499003544",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224413216920",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224414068888",
+          "match": 98
+         },
+         {
+          "id": "gid://shopify/Product/9224499953816",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9602683338904",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9224412889240",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9602682454168",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224489435288",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9602682683544",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224498872472",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9401665454232",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9388365414552",
+          "match": 88
+         }
+        ]
        },
        {
         "ref": "c-feel-f-fresh-sophisticated-bold-chic",
@@ -2421,7 +3653,57 @@
          "gid://shopify/Product/9224412889240"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224499003544",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224498872472",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9602682683544",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224413216920",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9401665454232",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9602683338904",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224414068888",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9602683076760",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9602682847384",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9388365414552",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9224489435288",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9224412889240",
+          "match": 87
+         }
+        ]
        },
        {
         "ref": "c-feel-f-fresh-sophisticated-bold-flirty",
@@ -2447,7 +3729,57 @@
          "gid://shopify/Product/9602682847384"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224499003544",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224413216920",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224414068888",
+          "match": 98
+         },
+         {
+          "id": "gid://shopify/Product/9602683338904",
+          "match": 96
+         },
+         {
+          "id": "gid://shopify/Product/9224412889240",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9602682454168",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224489435288",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9602682683544",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9401665454232",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224498872472",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9388365414552",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9602682847384",
+          "match": 87
+         }
+        ]
        },
        {
         "ref": "c-feel-f-fresh-sophisticated-bold-mysterious",
@@ -2473,7 +3805,57 @@
          "gid://shopify/Product/9602682028184"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224499003544",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224413216920",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224414068888",
+          "match": 97
+         },
+         {
+          "id": "gid://shopify/Product/9602683338904",
+          "match": 96
+         },
+         {
+          "id": "gid://shopify/Product/9224412889240",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9602682683544",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9602682454168",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9602683076760",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9401665454232",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9224489435288",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9224498872472",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9602682028184",
+          "match": 86
+         }
+        ]
        },
        {
         "ref": "c-feel-f-fresh-sophisticated-bold-relaxed",
@@ -2499,7 +3881,57 @@
          "gid://shopify/Product/9388365414552"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224413216920",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224414068888",
+          "match": 98
+         },
+         {
+          "id": "gid://shopify/Product/9224498872472",
+          "match": 97
+         },
+         {
+          "id": "gid://shopify/Product/9602683338904",
+          "match": 96
+         },
+         {
+          "id": "gid://shopify/Product/9602682847384",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9224499953816",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9224412889240",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9602682454168",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9602682224792",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224499003544",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224489435288",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9388365414552",
+          "match": 87
+         }
+        ]
        }
       ]
      }
@@ -2564,7 +3996,57 @@
          "gid://shopify/Product/9224413216920"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9401665454232",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224489435288",
+          "match": 98
+         },
+         {
+          "id": "gid://shopify/Product/9602682454168",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9224414068888",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9224498872472",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9602683338904",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9388365414552",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9401665552536",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9602682847384",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9602682683544",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9602682224792",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9224413216920",
+          "match": 87
+         }
+        ]
        },
        {
         "ref": "c-feel-f-fresh-sophisticated-soft-chic",
@@ -2590,7 +4072,57 @@
          "gid://shopify/Product/9224414068888"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224498872472",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9401665454232",
+          "match": 98
+         },
+         {
+          "id": "gid://shopify/Product/9224489435288",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9388365414552",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9602682847384",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9602682683544",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9602683076760",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9602682224792",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9224499003544",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9602682454168",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9602683338904",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9224414068888",
+          "match": 86
+         }
+        ]
        },
        {
         "ref": "c-feel-f-fresh-sophisticated-soft-flirty",
@@ -2616,7 +4148,57 @@
          "gid://shopify/Product/9602682224792"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9401665454232",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224489435288",
+          "match": 97
+         },
+         {
+          "id": "gid://shopify/Product/9602682454168",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224414068888",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224498872472",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9388369445016",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9602683338904",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9388365414552",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9401665552536",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9602682847384",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9602682683544",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9602682224792",
+          "match": 86
+         }
+        ]
        },
        {
         "ref": "c-feel-f-fresh-sophisticated-soft-mysterious",
@@ -2642,7 +4224,57 @@
          "gid://shopify/Product/9224499003544"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9401665454232",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9602682454168",
+          "match": 96
+         },
+         {
+          "id": "gid://shopify/Product/9224414068888",
+          "match": 96
+         },
+         {
+          "id": "gid://shopify/Product/9602683338904",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9224489435288",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9602682683544",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224498872472",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9388365414552",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9602683076760",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224413216920",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9602682847384",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224499003544",
+          "match": 89
+         }
+        ]
        },
        {
         "ref": "c-feel-f-fresh-sophisticated-soft-relaxed",
@@ -2668,7 +4300,57 @@
          "gid://shopify/Product/9401665552536"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224498872472",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9602682847384",
+          "match": 97
+         },
+         {
+          "id": "gid://shopify/Product/9602682224792",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9602682454168",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224489435288",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224414068888",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9602683338904",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9401665454232",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9388365414552",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224413216920",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9388369445016",
+          "match": 85
+         },
+         {
+          "id": "gid://shopify/Product/9401665552536",
+          "match": 84
+         }
+        ]
        }
       ]
      }
@@ -2733,7 +4415,57 @@
          "gid://shopify/Product/9602682454168"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224489435288",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224499953816",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9388366856344",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9224414068888",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9401665552536",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224498872472",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9224499003544",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9224414789784",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9224413216920",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9224491335832",
+          "match": 85
+         },
+         {
+          "id": "gid://shopify/Product/9388365414552",
+          "match": 82
+         },
+         {
+          "id": "gid://shopify/Product/9602682454168",
+          "match": 82
+         }
+        ]
        },
        {
         "ref": "c-feel-f-fresh-playful-bold-chic",
@@ -2759,7 +4491,57 @@
          "gid://shopify/Product/9224413216920"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224498872472",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224489435288",
+          "match": 96
+         },
+         {
+          "id": "gid://shopify/Product/9224499003544",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9401665552536",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9224414789784",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9224491335832",
+          "match": 84
+         },
+         {
+          "id": "gid://shopify/Product/9388365414552",
+          "match": 84
+         },
+         {
+          "id": "gid://shopify/Product/9224414068888",
+          "match": 84
+         },
+         {
+          "id": "gid://shopify/Product/9224499953816",
+          "match": 82
+         },
+         {
+          "id": "gid://shopify/Product/9401665454232",
+          "match": 82
+         },
+         {
+          "id": "gid://shopify/Product/9388366856344",
+          "match": 82
+         },
+         {
+          "id": "gid://shopify/Product/9224413216920",
+          "match": 81
+         }
+        ]
        },
        {
         "ref": "c-feel-f-fresh-playful-bold-flirty",
@@ -2785,7 +4567,57 @@
          "gid://shopify/Product/9602682454168"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224489435288",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9401665552536",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224414068888",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224498872472",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9224491335832",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9224414789784",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9224499003544",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9224413216920",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9388365414552",
+          "match": 82
+         },
+         {
+          "id": "gid://shopify/Product/9388366856344",
+          "match": 82
+         },
+         {
+          "id": "gid://shopify/Product/9224499953816",
+          "match": 82
+         },
+         {
+          "id": "gid://shopify/Product/9602682454168",
+          "match": 82
+         }
+        ]
        },
        {
         "ref": "c-feel-f-fresh-playful-bold-mysterious",
@@ -2811,7 +4643,57 @@
          "gid://shopify/Product/9388365414552"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224489435288",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224414068888",
+          "match": 96
+         },
+         {
+          "id": "gid://shopify/Product/9401665552536",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224499003544",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224413216920",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224414789784",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224491335832",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9224498872472",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9388366856344",
+          "match": 85
+         },
+         {
+          "id": "gid://shopify/Product/9224499953816",
+          "match": 84
+         },
+         {
+          "id": "gid://shopify/Product/9602682454168",
+          "match": 84
+         },
+         {
+          "id": "gid://shopify/Product/9388365414552",
+          "match": 83
+         }
+        ]
        },
        {
         "ref": "c-feel-f-fresh-playful-bold-relaxed",
@@ -2837,7 +4719,57 @@
          "gid://shopify/Product/9602682454168"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224498872472",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224489435288",
+          "match": 96
+         },
+         {
+          "id": "gid://shopify/Product/9224499953816",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9224414068888",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9401665552536",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9224413216920",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9602682847384",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9224414789784",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9602682224792",
+          "match": 85
+         },
+         {
+          "id": "gid://shopify/Product/9388366856344",
+          "match": 84
+         },
+         {
+          "id": "gid://shopify/Product/9388365414552",
+          "match": 83
+         },
+         {
+          "id": "gid://shopify/Product/9602682454168",
+          "match": 83
+         }
+        ]
        }
       ]
      }
@@ -2902,7 +4834,57 @@
          "gid://shopify/Product/9401665552536"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224489435288",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224414068888",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9224499953816",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9224413216920",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9602682847384",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224498872472",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9388365414552",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9388366856344",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9602682454168",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224499003544",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9401665454232",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9401665552536",
+          "match": 85
+         }
+        ]
        },
        {
         "ref": "c-feel-f-fresh-playful-soft-chic",
@@ -2928,7 +4910,57 @@
          "gid://shopify/Product/9602683076760"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224498872472",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9602682847384",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224489435288",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224499003544",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9388365414552",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9401665454232",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9224413216920",
+          "match": 85
+         },
+         {
+          "id": "gid://shopify/Product/9602682224792",
+          "match": 85
+         },
+         {
+          "id": "gid://shopify/Product/9224414068888",
+          "match": 85
+         },
+         {
+          "id": "gid://shopify/Product/9602682683544",
+          "match": 84
+         },
+         {
+          "id": "gid://shopify/Product/9224414789784",
+          "match": 83
+         },
+         {
+          "id": "gid://shopify/Product/9602683076760",
+          "match": 83
+         }
+        ]
        },
        {
         "ref": "c-feel-f-fresh-playful-soft-flirty",
@@ -2954,7 +4986,57 @@
          "gid://shopify/Product/9224412889240"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224489435288",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224414068888",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9602682847384",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224413216920",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224498872472",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9388365414552",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9602682454168",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224499003544",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9401665454232",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9401665552536",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9224414789784",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9224412889240",
+          "match": 85
+         }
+        ]
        },
        {
         "ref": "c-feel-f-fresh-playful-soft-mysterious",
@@ -2980,7 +5062,57 @@
          "gid://shopify/Product/9224414789784"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224414068888",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224413216920",
+          "match": 98
+         },
+         {
+          "id": "gid://shopify/Product/9224489435288",
+          "match": 97
+         },
+         {
+          "id": "gid://shopify/Product/9602682847384",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9224499003544",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9602682454168",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9388365414552",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224412889240",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224498872472",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9401665454232",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9602683338904",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9224414789784",
+          "match": 87
+         }
+        ]
        },
        {
         "ref": "c-feel-f-fresh-playful-soft-relaxed",
@@ -3006,7 +5138,57 @@
          "gid://shopify/Product/9224414789784"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9602682847384",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224498872472",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9224414068888",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9602682224792",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224489435288",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224413216920",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224499953816",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9602682454168",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9388365414552",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9224412889240",
+          "match": 82
+         },
+         {
+          "id": "gid://shopify/Product/9602683338904",
+          "match": 81
+         },
+         {
+          "id": "gid://shopify/Product/9224414789784",
+          "match": 81
+         }
+        ]
        }
       ]
      }
@@ -3071,7 +5253,57 @@
          "gid://shopify/Product/9388371181720"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9388370296984",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224499331224",
+          "match": 97
+         },
+         {
+          "id": "gid://shopify/Product/9388368789656",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9602684092568",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224500969624",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9388370526360",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224499134616",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224499626136",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9388369707160",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9388371181720",
+          "match": 89
+         }
+        ]
        },
        {
         "ref": "c-feel-m-sophisticated-dark-sensual",
@@ -3097,7 +5329,57 @@
          "gid://shopify/Product/9388370296984"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9388368789656",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 98
+         },
+         {
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 98
+         },
+         {
+          "id": "gid://shopify/Product/9224499626136",
+          "match": 97
+         },
+         {
+          "id": "gid://shopify/Product/9224500969624",
+          "match": 97
+         },
+         {
+          "id": "gid://shopify/Product/9602684092568",
+          "match": 97
+         },
+         {
+          "id": "gid://shopify/Product/9388365938840",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9388371181720",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9224413544600",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9388370886808",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224499134616",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9388370296984",
+          "match": 93
+         }
+        ]
        },
        {
         "ref": "c-feel-m-sophisticated-dark-adventurous",
@@ -3123,7 +5405,57 @@
          "gid://shopify/Product/9224413544600"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9388368789656",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9602684092568",
+          "match": 98
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 97
+         },
+         {
+          "id": "gid://shopify/Product/9224500969624",
+          "match": 97
+         },
+         {
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 96
+         },
+         {
+          "id": "gid://shopify/Product/9224499134616",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9224499626136",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9388371181720",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9388365938840",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9224498741400",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224500215960",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224413544600",
+          "match": 92
+         }
+        ]
        },
        {
         "ref": "c-feel-m-sophisticated-dark-clean",
@@ -3149,7 +5481,57 @@
          "gid://shopify/Product/9388371181720"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9388370296984",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224499331224",
+          "match": 97
+         },
+         {
+          "id": "gid://shopify/Product/9388368789656",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9602684092568",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9388370526360",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224500969624",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224499626136",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224499134616",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9388369707160",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9388371181720",
+          "match": 89
+         }
+        ]
        },
        {
         "ref": "c-feel-m-sophisticated-dark-classic",
@@ -3176,7 +5558,61 @@
          "gid://shopify/Product/9224500215960"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9602684092568",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9388368789656",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224499134616",
+          "match": 96
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 96
+         },
+         {
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 96
+         },
+         {
+          "id": "gid://shopify/Product/9224499626136",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224499331224",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9388371181720",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224413544600",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9388368461976",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224500969624",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9388370296984",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9224500215960",
+          "match": 87
+         }
+        ]
        }
       ]
      }
@@ -3241,7 +5677,57 @@
          "gid://shopify/Product/9224500215960"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224501199000",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224501002392",
+          "match": 97
+         },
+         {
+          "id": "gid://shopify/Product/9224490025112",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9388369019032",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224499757208",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224489599128",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224499953816",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224500576408",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9224489533592",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9388365676696",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9224499888280",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9224500215960",
+          "match": 86
+         }
+        ]
        },
        {
         "ref": "c-feel-m-sophisticated-light-sensual",
@@ -3267,7 +5753,57 @@
          "gid://shopify/Product/9224489697432"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224500215960",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224500248728",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9224490025112",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224489599128",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224500379800",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224501002392",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9388369019032",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9411404988568",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224501199000",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224500641944",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224489533592",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9224489697432",
+          "match": 88
+         }
+        ]
        },
        {
         "ref": "c-feel-m-sophisticated-light-adventurous",
@@ -3293,7 +5829,57 @@
          "gid://shopify/Product/9224489599128"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224501002392",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224501199000",
+          "match": 96
+         },
+         {
+          "id": "gid://shopify/Product/9224500215960",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224499953816",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224490025112",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224500576408",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224499888280",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224500379800",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224499757208",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9388369019032",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224500248728",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9224489599128",
+          "match": 88
+         }
+        ]
        },
        {
         "ref": "c-feel-m-sophisticated-light-clean",
@@ -3319,7 +5905,57 @@
          "gid://shopify/Product/9224489533592"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224501002392",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224501199000",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9224499953816",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224500576408",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224499888280",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224490025112",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224499757208",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9388369019032",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9224500379800",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9388365676696",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9224489599128",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9224489533592",
+          "match": 86
+         }
+        ]
        },
        {
         "ref": "c-feel-m-sophisticated-light-classic",
@@ -3345,7 +5981,57 @@
          "gid://shopify/Product/9224500576408"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224501002392",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224501199000",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224490025112",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9224500379800",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9224489599128",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224499757208",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224489533592",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224500215960",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224499953816",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224499888280",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9224499560600",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9224500576408",
+          "match": 88
+         }
+        ]
        }
       ]
      }
@@ -3410,7 +6096,57 @@
          "gid://shopify/Product/9224499691672"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224499331224",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224411316376",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9601703674008",
+          "match": 98
+         },
+         {
+          "id": "gid://shopify/Product/9224413544600",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9224500445336",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224490025112",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224499626136",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224500248728",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9224500641944",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9224499691672",
+          "match": 87
+         }
+        ]
        },
        {
         "ref": "c-feel-m-sporty-sensual-sensual",
@@ -3437,7 +6173,61 @@
          "gid://shopify/Product/9224500969624"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224411316376",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224413544600",
+          "match": 96
+         },
+         {
+          "id": "gid://shopify/Product/9224500445336",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9601703674008",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224499626136",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224500641944",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9602683797656",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9388369969304",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9224499691672",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9224500248728",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9224500969624",
+          "match": 86
+         }
+        ]
        },
        {
         "ref": "c-feel-m-sporty-sensual-adventurous",
@@ -3464,7 +6254,61 @@
          "gid://shopify/Product/9224500969624"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224411316376",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224500445336",
+          "match": 96
+         },
+         {
+          "id": "gid://shopify/Product/9224413544600",
+          "match": 96
+         },
+         {
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9601703674008",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224499626136",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224500641944",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224500248728",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9602683797656",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9224499691672",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9388369969304",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9224500969624",
+          "match": 86
+         }
+        ]
        },
        {
         "ref": "c-feel-m-sporty-sensual-clean",
@@ -3490,7 +6334,57 @@
          "gid://shopify/Product/9224499757208"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224499331224",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224411316376",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9601703674008",
+          "match": 98
+         },
+         {
+          "id": "gid://shopify/Product/9224500445336",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9224413544600",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224490025112",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224499626136",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224500641944",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9388369019032",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9224499757208",
+          "match": 86
+         }
+        ]
        },
        {
         "ref": "c-feel-m-sporty-sensual-classic",
@@ -3517,7 +6411,61 @@
          "gid://shopify/Product/9224500641944"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224413544600",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 98
+         },
+         {
+          "id": "gid://shopify/Product/9224499331224",
+          "match": 97
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 96
+         },
+         {
+          "id": "gid://shopify/Product/9601703674008",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9224411316376",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224499626136",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224500445336",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224499134616",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224490025112",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9388368789656",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9388368461976",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9224500641944",
+          "match": 86
+         }
+        ]
        }
       ]
      }
@@ -3582,7 +6530,57 @@
          "gid://shopify/Product/9224499560600"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224501002392",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224499953816",
+          "match": 95
+         },
+         {
+          "id": "gid://shopify/Product/9224499888280",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224501199000",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224500576408",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9388369019032",
+          "match": 84
+         },
+         {
+          "id": "gid://shopify/Product/9224490025112",
+          "match": 83
+         },
+         {
+          "id": "gid://shopify/Product/9388365676696",
+          "match": 83
+         },
+         {
+          "id": "gid://shopify/Product/9224499757208",
+          "match": 81
+         },
+         {
+          "id": "gid://shopify/Product/9388369248408",
+          "match": 79
+         },
+         {
+          "id": "gid://shopify/Product/9224489533592",
+          "match": 77
+         },
+         {
+          "id": "gid://shopify/Product/9224499560600",
+          "match": 76
+         }
+        ]
        },
        {
         "ref": "c-feel-m-sporty-clean-sensual",
@@ -3608,7 +6606,57 @@
          "gid://shopify/Product/9224500215960"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224501002392",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224499953816",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9224499888280",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9388369019032",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224500576408",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224490025112",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9224501199000",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9224500248728",
+          "match": 84
+         },
+         {
+          "id": "gid://shopify/Product/9411404988568",
+          "match": 82
+         },
+         {
+          "id": "gid://shopify/Product/9388369248408",
+          "match": 81
+         },
+         {
+          "id": "gid://shopify/Product/9388365676696",
+          "match": 80
+         },
+         {
+          "id": "gid://shopify/Product/9224500215960",
+          "match": 80
+         }
+        ]
        },
        {
         "ref": "c-feel-m-sporty-clean-adventurous",
@@ -3634,7 +6682,57 @@
          "gid://shopify/Product/9411404988568"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224501002392",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224499953816",
+          "match": 96
+         },
+         {
+          "id": "gid://shopify/Product/9224499888280",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224500576408",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224501199000",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9388369019032",
+          "match": 83
+         },
+         {
+          "id": "gid://shopify/Product/9388365676696",
+          "match": 82
+         },
+         {
+          "id": "gid://shopify/Product/9224490025112",
+          "match": 81
+         },
+         {
+          "id": "gid://shopify/Product/9224499757208",
+          "match": 80
+         },
+         {
+          "id": "gid://shopify/Product/9224500248728",
+          "match": 78
+         },
+         {
+          "id": "gid://shopify/Product/9388366856344",
+          "match": 78
+         },
+         {
+          "id": "gid://shopify/Product/9411404988568",
+          "match": 77
+         }
+        ]
        },
        {
         "ref": "c-feel-m-sporty-clean-clean",
@@ -3660,7 +6758,57 @@
          "gid://shopify/Product/9224489533592"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224501002392",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224499953816",
+          "match": 96
+         },
+         {
+          "id": "gid://shopify/Product/9224499888280",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9224500576408",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224501199000",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9388369019032",
+          "match": 83
+         },
+         {
+          "id": "gid://shopify/Product/9388365676696",
+          "match": 82
+         },
+         {
+          "id": "gid://shopify/Product/9224490025112",
+          "match": 81
+         },
+         {
+          "id": "gid://shopify/Product/9224499757208",
+          "match": 80
+         },
+         {
+          "id": "gid://shopify/Product/9388369248408",
+          "match": 78
+         },
+         {
+          "id": "gid://shopify/Product/9224500379800",
+          "match": 77
+         },
+         {
+          "id": "gid://shopify/Product/9224489533592",
+          "match": 77
+         }
+        ]
        },
        {
         "ref": "c-feel-m-sporty-clean-classic",
@@ -3686,7 +6834,57 @@
          "gid://shopify/Product/9224499560600"
         ],
         "upvotedCollectionsIds": [],
-        "excludedProductsIds": []
+        "excludedProductsIds": [],
+        "matches": [
+         {
+          "id": "gid://shopify/Product/9224501002392",
+          "match": 99
+         },
+         {
+          "id": "gid://shopify/Product/9224499953816",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9224499888280",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224501199000",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224500576408",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9224490025112",
+          "match": 84
+         },
+         {
+          "id": "gid://shopify/Product/9224499757208",
+          "match": 82
+         },
+         {
+          "id": "gid://shopify/Product/9388369248408",
+          "match": 81
+         },
+         {
+          "id": "gid://shopify/Product/9224500379800",
+          "match": 79
+         },
+         {
+          "id": "gid://shopify/Product/9224489533592",
+          "match": 79
+         },
+         {
+          "id": "gid://shopify/Product/9388369019032",
+          "match": 78
+         },
+         {
+          "id": "gid://shopify/Product/9224499560600",
+          "match": 78
+         }
+        ]
        }
       ]
      }
@@ -3727,6 +6925,15 @@
       "type": "text",
       "content": "<p>I tvivl? Spring over. Vi finder stadig dit match.</p>",
       "textAlignment": "center"
+     }
+    },
+    {
+     "ref": "qbi-notes",
+     "type": "image",
+     "preferences": {
+      "type": "image",
+      "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-notes.jpg?v=75096261820044157131794004298",
+      "imageAltText": ""
      }
     },
     {
@@ -4421,7 +7628,11 @@
     "showBar": true,
     "proceedTo": "cart",
     "retakeQuiz": true,
-    "allowDuplicatedRecommendations": false
+    "allowDuplicatedRecommendations": false,
+    "analyzing": {
+     "imageUrl": "https://www.magyx.co/cdn/shop/t/8/assets/scent-quiz-analyzing.jpg?v=68741486128107546271794004283",
+     "ms": 5000
+    }
    },
    "sections": [
     {

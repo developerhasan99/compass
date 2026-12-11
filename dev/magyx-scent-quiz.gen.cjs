@@ -38,9 +38,10 @@ const choice = (ref, label, extra = {}) => ({
   ref, label, weight: 1, include: "regular", imageUrl: "", imageAltText: "", calculations: [], customerTags: [],
   upvotedProductsIds: [], upvotedCollectionsIds: [], excludedProductsIds: [], ...extra,
 });
-function question(key, title, { sub, choices, picture, multi, max, dest, rules = [], button = "" }) {
+function question(key, title, { sub, image, choices, picture, multi, max, dest, rules = [], button = "" }) {
   const blocks = [heading(`qbh-${key}`, title)];
   if (sub) blocks.push(text(`qbt-${key}`, sub));
+  if (image) blocks.push({ ref: `qbi-${key}`, type: "image", preferences: { type: "image", imageUrl: image, imageAltText: "" } });
   blocks.push({
     ref: `qbc-${key}`, type: "choice",
     preferences: {
@@ -53,7 +54,11 @@ function question(key, title, { sub, choices, picture, multi, max, dest, rules =
 }
 const is = (key, id) => ({ sourceType: "questionChoice", blockRef: `qbc-${key}`, operator: "is", value: `c-${key}-${id}` });
 const jump = (to, ...conditions) => ({ conditions, destinationRef: to });
-const pic = (key, a, g) => choice(`c-${key}-${a.id}`, a.title, { imageUrl: img(a.image, g), imageAltText: a.title });
+// description / body: the card's second line and its longer line on wide screens (Compass extensions, design.skin).
+const pic = (key, a, g) => choice(`c-${key}-${a.id}`, a.title, {
+  imageUrl: img(a.image, g), imageAltText: a.title,
+  ...(a.description ? { description: a.description } : {}), ...(a.body ? { body: a.body } : {}),
+});
 const G = { female: "f", male: "m" };
 
 // ---- profiles: female = scents.mood.energy, male = scents.(mood|energy) ----
@@ -72,6 +77,7 @@ const slug = (p) => `${G[p.g]}-${p.k.replace(/\./g, "-")}`;
 
 // Ranked list per profile x feel with magyx's own scorer: top 12 (unisex allowed) + top 8 strictly gendered,
 // so "feminine/masculine only" (results section excludes unisex) still has 6+ to show.
+// Also the scorer's own "% match" per scent (choice.matches, shown on the results' cards).
 const catalog = { ...D.catalog, products };
 const want = { female: "women", male: "men" };
 function ranked(p, feel) {
@@ -79,7 +85,8 @@ function ranked(p, feel) {
   const all = r.all.map((x) => x);
   const top = all.slice(0, 12);
   const strict = all.filter((x) => x.gender.includes(want[p.g])).slice(0, 8);
-  return [...new Set([...top, ...strict].sort((a, b) => all.indexOf(a) - all.indexOf(b)).map(gidOf))];
+  const keep = [...new Set([...top, ...strict])].sort((a, b) => all.indexOf(a) - all.indexOf(b));
+  return { ids: keep.map(gidOf), matches: keep.map((x) => ({ id: gidOf(x), match: x.match })) };
 }
 
 // ---- questions (array order = tie-break order in the engine: feel lists before notes, so rank breaks ties) ----
@@ -122,12 +129,15 @@ for (const p of profiles) {
   const key = `feel-${slug(p)}`;
   qs.push(question(key, Q.feel.title, {
     picture: true, dest: "results",
-    choices: Q.feel.answers[p.g].map((a) => pic(key, a, p.g)).map((c, i) => ({ ...c, weight: 3, upvotedProductsIds: ranked(p, Q.feel.answers[p.g][i].id) })),
+    choices: Q.feel.answers[p.g].map((a) => pic(key, a, p.g)).map((c, i) => {
+      const r = ranked(p, Q.feel.answers[p.g][i].id);
+      return { ...c, weight: 3, upvotedProductsIds: r.ids, matches: r.matches };
+    }),
   }));
 }
 // Notes: picked notes add +1 to every scent where that note group is strong (same 0.3 cut magyx uses for "hits").
 qs.push(question("notes", Q.notes.title, {
-  sub: Q.notes.subtitle, multi: true, max: Q.notes.max, button: "Continue", dest: "q-scents-f",
+  sub: Q.notes.subtitle, image: img(Q.notes.image), multi: true, max: Q.notes.max, button: "Continue", dest: "q-scents-f",
   rules: [jump("q-scents-m", is("gender", "male"))],
   choices: Q.notes.answers.map((a) => choice(`c-notes-${a.id}`, a.title, {
     upvotedProductsIds: products.filter((p) => (p.noteGroups[a.id] || 0) >= 0.3).map(gidOf),
@@ -158,15 +168,29 @@ for (const g of ["female", "male"]) for (const u of ["yes", "no"]) {
   });
 }
 
+// magyx.co's look (design.skin) and its own copy for the skin's screens; the bundle offer itself is per store (cards).
+const UI_EN = {
+  x_of_y: "{{current}} of {{total}}",
+  analyzing_title: D.quiz.analyzingUS.title, analyzing_body: D.quiz.analyzingUS.body,
+  analyzing_done_title: D.quiz.analyzingUS.doneTitle, analyzing_done_body: D.quiz.analyzingUS.doneBody, analyzing_cta: D.quiz.analyzingUS.cta,
+  offer_label: "Your scent wardrobe", offer_value: "{{count}} × 50 ml bottles picked for you",
+  pack_title: "Your {{count}} scents", pack_sub: "Tap Swap on any bottle to choose another scent.",
+  picker_sub: "Pick another scent for your set.", picker_search: "Search a scent or perfume", picker_empty: "No scents found.",
+};
 const def = {
   name: "Find your scent (from magyx.co)",
   preferences: { saveQuizProgress: true },
-  design: {}, content: {}, variables: [],
+  design: { skin: "magyx", logoText: "MAGYX", fontUrl: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" },
+  content: Object.fromEntries(Object.entries(UI_EN).map(([k, value]) => [k, { value, category: "general" }])),
+  variables: [],
   sources,
   questions: qs,
   results: [{
     ref: "r-main",
-    preferences: { name: "Results", showBar: true, proceedTo: "cart", retakeQuiz: true, allowDuplicatedRecommendations: false },
+    preferences: {
+      name: "Results", showBar: true, proceedTo: "cart", retakeQuiz: true, allowDuplicatedRecommendations: false,
+      analyzing: { imageUrl: img("img/analyzing.jpg"), ms: 5000 },
+    },
     sections,
   }],
 };
