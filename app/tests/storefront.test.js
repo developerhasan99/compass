@@ -190,6 +190,53 @@ test("results: a hidden section is skipped and later slots keep their products",
   assert.match(screen.innerHTML, /data-handle="h1"/);
 });
 
+test("top row: visible back button and question count; back from the results reopens the last question", () => {
+  const { C, screen } = boot();
+  C.open();
+  assert.match(screen.innerHTML, /class="cq-step">1 \/ 10</, "first question counts as 1 of the path");
+  assert.doesNotMatch(screen.innerHTML, /data-act="back"/, "nothing to go back to yet");
+  C.choose(choiceBlock("q-start").ref, "qbcc-male");
+  assert.match(screen.innerHTML, /class="cq-step">2 \/ 10</);
+  assert.match(screen.innerHTML, /data-act="back"[^>]*>&#8592; Back</);
+  for (let i = 1; i <= 8; i++) C.choose(choiceBlock(`q-m-${i}`).ref, choiceBlock(`q-m-${i}`).preferences.choices[1].ref);
+  C.next();
+  assert.equal(C.state().completed, true);
+  assert.match(screen.innerHTML, /data-act="back"/, "results page has a back button");
+  C.back();
+  assert.equal(C.state().completed, false);
+  assert.equal(C.state().path.at(-1), "q-a4be2a2e", "last question again, answers kept");
+  assert.equal(C.state().path.length, 10);
+});
+
+// The tryscent.co Swedish copy: every results section has show-logic (one scent profile + one product block per path).
+const magyx = JSON.parse(readFileSync(new URL("../../dev/magyx-scent-quiz.sv.json", import.meta.url), "utf8"));
+for (const pick of ["first", "last"]) {
+  test(`magyx quiz (${pick} answers): steady question count, results page with the profile and products`, () => {
+    const ids = new Set(JSON.stringify(magyx).match(/gid:\/\/shopify\/Product\/\d+/g));
+    const cat = { collections: {}, products: Object.fromEntries([...ids].map((g, i) => [g, `p${i}`])) };
+    const { ctx, screen } = boot({ quiz: magyx });
+    ctx.document.getElementById = (id) => ({ textContent: JSON.stringify(id === "compass-quiz" ? magyx : cat) });
+    vm.runInContext(asset("compass.js"), ctx);
+    const M = ctx.Compass;
+    M.open();
+    M.retake();
+    const steps = [];
+    for (let i = 0; i < 20 && !M.state().completed; i++) {
+      steps.push(screen.innerHTML.match(/class="cq-step">(\d+) \/ (\d+)</).slice(1).map(Number));
+      const q = magyx.questions.find((x) => x.ref === M.state().path.at(-1));
+      const b = q.blocks.find((x) => x.preferences?.choices);
+      if (b.preferences.multipleSelection) M.next();
+      else M.choose(b.ref, b.preferences.choices.at(pick === "first" ? 0 : -1).ref);
+    }
+    assert.equal(M.state().completed, true);
+    assert.deepEqual(steps.map((s) => s[0]), steps.map((_, i) => i + 1), "counts up one per question");
+    assert.equal(steps.at(-1)[0], steps.at(-1)[1], "last question reads N / N");
+    assert.ok(steps.every((s, i) => !i || s[1] <= steps[i - 1][1]), `total never grows: ${JSON.stringify(steps)}`);
+    assert.match(screen.innerHTML, /cq-results"><div class="cq-heading[^"]*">/, "a scent profile heading is shown");
+    assert.match(screen.innerHTML, /data-handle="p\d+"/, "product cards are shown");
+  });
+}
+
 const finishMen = (C) => {
   C.open();
   C.choose(choiceBlock("q-start").ref, "qbcc-male");

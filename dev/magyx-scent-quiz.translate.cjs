@@ -152,13 +152,13 @@ const ROWS = [
 const UI = {
   sv: { next: "Nästa", x_complete: "{{percent}}% klart", add_to_cart: "Lägg i varukorgen", sold_out: "Slutsåld", retake_quiz: "Gör om quizet",
     proceed_to_cart: "Till varukorgen", bundle_cta: "Få alla {{count}} i paketet", proceed_to_checkout: "Till kassan", count_in_cart: "{{count}} i varukorgen",
-    ada_previous_question: "Föregående fråga", select_variant: "Välj variant" },
+    ada_previous_question: "Föregående fråga", back: "Tillbaka", select_variant: "Välj variant" },
   da: { next: "Næste", x_complete: "{{percent}}% færdig", add_to_cart: "Læg i kurv", sold_out: "Udsolgt", retake_quiz: "Tag quizzen igen",
     proceed_to_cart: "Gå til kurven", bundle_cta: "Få alle {{count}} i pakken", proceed_to_checkout: "Gå til kassen", count_in_cart: "{{count}} i kurven",
-    ada_previous_question: "Forrige spørgsmål", select_variant: "Vælg variant" },
+    ada_previous_question: "Forrige spørgsmål", back: "Tilbage", select_variant: "Vælg variant" },
   fi: { next: "Seuraava", x_complete: "{{percent}}% valmis", add_to_cart: "Lisää ostoskoriin", sold_out: "Loppuunmyyty", retake_quiz: "Tee testi uudelleen",
     proceed_to_cart: "Jatka ostoskoriin", bundle_cta: "Kaikki {{count}} pakettiin", proceed_to_checkout: "Jatka kassalle", count_in_cart: "{{count}} korissa",
-    ada_previous_question: "Edellinen kysymys", select_variant: "Valitse vaihtoehto" },
+    ada_previous_question: "Edellinen kysymys", back: "Takaisin", select_variant: "Valitse vaihtoehto" },
 };
 const LANGS = { sv: { col: 1, name: "Hitta din doft (Sverige)", profile: "Doftprofil" }, da: { col: 2, name: "Find din duft (Danmark)", profile: "Duftprofil" }, fi: { col: 3, name: "Löydä tuoksusi (Suomi)", profile: "Tuoksuprofiili" } };
 

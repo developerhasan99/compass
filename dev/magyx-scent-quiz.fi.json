@@ -45,6 +45,10 @@
    "value": "Edellinen kysymys",
    "category": "general"
   },
+  "back": {
+   "value": "Takaisin",
+   "category": "general"
+  },
   "select_variant": {
    "value": "Valitse vaihtoehto",
    "category": "general"

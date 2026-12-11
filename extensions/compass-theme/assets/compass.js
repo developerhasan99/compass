@@ -60,6 +60,7 @@
     next: "Next", x_complete: "{{percent}}% complete", add_to_cart: "Add to cart", sold_out: "Sold out",
     retake_quiz: "Retake quiz", proceed_to_cart: "Continue to cart", bundle_cta: "Get all {{count}} in the bundle", proceed_to_checkout: "Proceed to checkout",
     count_in_cart: "{{count}} in cart", ada_previous_question: "Previous question", select_variant: "Select variant",
+    back: "Back", x_of_y: "{{current}} / {{total}}",
   };
   var PLACEHOLDER = "Type your question text here"; // RevenueHunt's default text block, left in by mistake on live quizzes
   var root, state, prog;
@@ -192,21 +193,33 @@
     return !b || !!b.preferences.multipleSelection || !!emailBlock(q);
   }
 
+  // Top row on every screen: back (changes the last answer, also from the results page) and, on questions, progress.
+  function viewTop(withProgress) {
+    var backBtn = state.completed || state.path.length > 1
+      ? '<button type="button" class="cq-back" data-act="back" aria-label="' + esc(T("ada_previous_question")) + '">&#8592; ' + esc(T("back")) + "</button>"
+      : "<span></span>";
+    var prog = "";
+    if (withProgress) {
+      var done = state.path.length - 1;
+      var total = done + E.remaining(quiz, state.path, pathAnswers());
+      var pct = Math.round((done / total) * 100);
+      prog = '<div class="cq-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="' +
+        esc(T("x_complete", { percent: pct })) + '"><span class="cq-step">' + esc(T("x_of_y", { current: done + 1, total: total })) + "</span>" +
+        '<div class="cq-track"><div class="cq-fill" style="width:' + Math.max(pct, 3) + '%"></div></div></div>';
+    }
+    return '<div class="cq-top">' + backBtn + prog + "</div>";
+  }
+
   function viewQuestion() {
     var ref = state.path[state.path.length - 1];
     var q = question(ref);
     var btn = null;
     q.blocks.forEach(function (b) { if (b.type === "button") btn = b.preferences && b.preferences.content; });
-    var pct = Math.round(E.progress(quiz, state.path, pathAnswers()) * 100);
-    return '<div class="cq-body"><div class="cq-question">' +
+    return viewTop(true) + '<div class="cq-body"><div class="cq-question">' +
       q.blocks.map(function (b) { return viewBlock(q, b); }).join("") +
       '<div class="cq-error" role="alert"></div>' +
       (needsNext(q) ? '<button type="button" class="cq-btn cq-next" data-act="next">' + esc(btn || T("next")) + "</button>" : "") +
-      "</div></div>" +
-      '<div class="cq-bar"><div class="cq-progress"><span>' + esc(T("x_complete", { percent: pct })) + "</span>" +
-      '<div class="cq-track"><div class="cq-fill" style="width:' + pct + '%"></div></div></div>' +
-      (state.path.length > 1 ? '<button type="button" class="cq-btn cq-back" data-act="back" aria-label="' + esc(T("ada_previous_question")) + '">&#8592;</button>' : "") +
-      "</div>";
+      "</div></div>";
   }
 
   function resultsPage() {
@@ -219,7 +232,7 @@
     var slotIdx = 0;
     var slots = recommend().slots;
     shown = [];
-    var html = '<div class="cq-body"><div class="cq-results">';
+    var html = viewTop(false) + '<div class="cq-body"><div class="cq-results">';
     var answers = pathAnswers();
     page.sections.forEach(function (s) {
       if (!E.showSection(quiz, s, answers)) {
@@ -382,9 +395,13 @@
     render();
   }
 
+  // From the results page back reopens the last question (its answer stays picked, so it can be changed).
   function back() {
-    if (state.completed || state.path.length < 2) return;
-    state.path.pop();
+    if (state.completed) {
+      state.completed = false;
+      state.recommended = [];
+    } else if (state.path.length < 2) return;
+    else state.path.pop();
     save();
     report(); // keeps the stored path equal to what the visitor sees
     render();

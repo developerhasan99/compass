@@ -23,7 +23,7 @@ html.compass-open { overflow: hidden; }
 }
 .cq-screen { flex: 1; display: flex; flex-direction: column; min-height: 0; outline: none; }
 .cq-bar .cq-btn { text-align: center; }
-.cq-body { flex: 1; overflow-y: auto; display: flex; padding: 56px 16px 24px; }
+.cq-body { flex: 1; overflow-y: auto; display: flex; padding: 8px 16px 24px; }
 .cq-question, .cq-results { margin: auto; width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 16px; }
 .cq-results { max-width: 960px; }
 
@@ -83,9 +83,19 @@ html.compass-open { overflow: hidden; }
   background: var(--cq-navigationBackgroundColor, #f7eedd); color: var(--cq-navigationTextColor, #2c2c2c);
   border-top: 1px solid var(--cq-navigationBorderColor, #c4bcb0);
 }
-.cq-progress { flex: 1; font-size: 13px; display: flex; flex-direction: column; gap: 6px; }
-.cq-track { height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--cq-navigationProgressBarColor, #fbc4ad) 35%, transparent); }
-.cq-fill { height: 100%; border-radius: 2px; background: var(--cq-navigationProgressBarColor, #fbc4ad); transition: width .3s; }
+/* top row: back + progress (the close button sits absolute on its right end) */
+.cq-top { flex: none; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 12px 64px 12px 12px; }
+.cq-top .cq-back {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 14px; cursor: pointer;
+  border: 1px solid var(--cq-navigationBorderColor, #c4bcb0); border-radius: 999px; background: transparent;
+  color: var(--cq-navigationTextColor, #2c2c2c); font-size: 15px; white-space: nowrap;
+}
+.cq-top .cq-back:hover, .cq-top .cq-back:focus-visible { background: var(--cq-buttonBackgroundColor, #ede4d3); outline: none; }
+.cq-progress { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--cq-navigationTextColor, #2c2c2c); }
+.cq-step { flex: none; white-space: nowrap; }
+.cq-track { flex: 1; height: 8px; border-radius: 4px; overflow: hidden; background: color-mix(in srgb, var(--cq-navigationTextColor, #2c2c2c) 12%, transparent); }
+/* display: themes hide empty divs (Dawn: div:empty { display: none }) and the fill has no content */
+.cq-track .cq-fill { display: block; height: 100%; border-radius: 4px; background: var(--cq-choiceSelectedBackgroundColor, #fb7f50); transition: width .3s; }
 
 /* results */
 .cq-slot { display: flex; flex-direction: column; gap: 12px; }
@@ -113,7 +123,6 @@ html.compass-open { overflow: hidden; }
 .cq-bundle .cq-bundle-btn:hover, .cq-bundle .cq-bundle-btn:focus-visible { color: var(--cq-buttonTextColorHover, #8f1e00); }
 
 @media (max-width: 600px) {
-  .cq-body { padding-top: 52px; }
   .cq-pictures { grid-template-columns: repeat(2, 1fr); }
   .cq-cards { grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .cq-card { padding: 8px; }
