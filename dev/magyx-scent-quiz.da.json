@@ -109,6 +109,10 @@
    "value": "{{count}} × 50 ml flasker udvalgt til dig",
    "category": "general"
   },
+  "you_save": {
+   "value": "Du sparer {{amount}}",
+   "category": "general"
+  },
   "perk_shipping": {
    "value": "Fri fragt",
    "category": "general"

@@ -41,6 +41,10 @@
    "value": "{{count}} × 50 ml bottles picked for you",
    "category": "general"
   },
+  "you_save": {
+   "value": "You save {{amount}}",
+   "category": "general"
+  },
   "pack_title": {
    "value": "Your {{count}} scents",
    "category": "general"

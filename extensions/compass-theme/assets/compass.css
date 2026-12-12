@@ -280,6 +280,9 @@ html.compass-open { overflow: hidden; }
 .cq-skin-magyx .cq-timer-label, .cq-skin-magyx .cq-deal-k { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--mx-accent); }
 .cq-skin-magyx .cq-cta-price { margin: 2px 0 0; display: flex; gap: 10px; justify-content: center; align-items: baseline; min-height: 1.3em; }
 .cq-skin-magyx .cq-cta-price strong { font-size: 28px; }
+.cq-skin-magyx .cq-deal-was { font-size: 18px; font-weight: 600; color: var(--mx-muted); }
+.cq-skin-magyx .cq-deal-save { display: inline-block; margin: 2px 0 4px; padding: 3px 10px; border-radius: 999px; background: var(--mx-accent); color: #fff; font-size: 13px; font-weight: 700; }
+.cq-skin-magyx .cq-deal-save[hidden] { display: none; }
 .cq-skin-magyx .cq-value-note { margin: 0; font-size: 14px; color: var(--mx-ink-2); }
 .cq-skin-magyx .cq-perks { list-style: none; margin: 10px 0 2px; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 8px; }
 .cq-skin-magyx .cq-perks:empty { display: none; }

@@ -109,6 +109,10 @@
    "value": "{{count}} × 50 ml pulloa valittu sinulle",
    "category": "general"
   },
+  "you_save": {
+   "value": "Säästät {{amount}}",
+   "category": "general"
+  },
   "perk_shipping": {
    "value": "Ilmainen toimitus",
    "category": "general"
