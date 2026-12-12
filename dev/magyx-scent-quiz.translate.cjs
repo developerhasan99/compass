@@ -257,13 +257,31 @@ function translator(lang) {
   return { walk, missing };
 }
 
+// quiz.scents (note names) and the "why" phrases on choices / scents: own tables, one form per template slot.
+const SC = require("./magyx-scent-quiz.scents.i18n.cjs");
+function scentsTranslator(col, missing) {
+  const why = new Map(SC.WHY.map((r) => [r[0], r[col]])), notes = new Map(SC.NOTES.map((r) => [r[0], r[col]]));
+  const t = (m) => (s) => (!s ? s : m.has(s) ? m.get(s) : (missing.add(s), s));
+  return (def) => {
+    for (const q of def.questions) for (const b of q.blocks) for (const c of b.preferences?.choices || [])
+      if (c.why) c.why = Object.fromEntries(Object.entries(c.why).map(([k, v]) => [k, t(why)(v)]));
+    for (const s of def.scents || []) {
+      s.notes = Object.fromEntries(Object.entries(s.notes).map(([k, ns]) => [k, ns.map(t(notes))]));
+      s.vibe = t(why)(s.vibe);
+      s.occ = t(why)(s.occ);
+    }
+    return def;
+  };
+}
+
 const src = JSON.parse(fs.readFileSync(path.join(__dirname, "magyx-scent-quiz.json"), "utf8"));
 let bad = 0;
 for (const lang of Object.keys(LANGS)) {
   const { walk, missing } = translator(lang);
-  const def = walk({ ...src, name: "" }); // the admin name is set below
+  // scents carry designer perfume names (proper names): kept out of the generic walk, their notes go through the table.
+  const def = scentsTranslator(LANGS[lang].col, missing)({ ...walk({ ...src, name: "", scents: [] }), scents: JSON.parse(JSON.stringify(src.scents || [])) });
   def.name = LANGS[lang].name;
-  def.content = Object.fromEntries(Object.entries(UI[lang]).map(([k, value]) => [k, { value, category: "general" }]));
+  def.content = Object.fromEntries(Object.entries({ ...UI[lang], ...SC.UI[lang] }).map(([k, value]) => [k, { value, category: "general" }]));
   if (missing.size) { bad++; console.error(`${lang}: no translation for`, [...missing]); continue; }
   fs.writeFileSync(path.join(__dirname, `magyx-scent-quiz.${lang}.json`), JSON.stringify(def, null, 1) + "\n");
   console.log(`${lang}: wrote dev/magyx-scent-quiz.${lang}.json`);

@@ -93,6 +93,10 @@
     pack_title: "Your {{count}} picks", pack_title_signature: "Your signature set", pack_sub: "Tap Swap on any bottle to choose another one.",
     swap: "Swap", picker_title: "Swap {{title}}", picker_sub: "Pick any product to put in its place.", picker_search: "Search",
     picker_matches: "Your matches", picker_empty: "Nothing found.", in_set: "{{title}} is in your set", close: "Close",
+    // quiz.scents (Inspired by box, notes, the best match's "why" line)
+    inspired_by: "Inspired by", notes_top: "Top", notes_heart: "Heart", notes_base: "Base", and: "and",
+    why_feel: "You want to feel {{feel}}, and {{trait}}.", why_proof: "{{title}} gets you there: {{notes}} that keep you {{vibe}}{{occ}}.",
+    why_occ: ", made for {{occ}}", why_picked: "And it carries the {{notes}} you picked.",
   };
   var PLACEHOLDER = "Type your question text here"; // RevenueHunt's default text block, left in by mistake on live quizzes
   var root, state, prog;
@@ -473,21 +477,77 @@
     if (!matchMap) matchMap = E.matches(quiz, pathAnswers());
     return matchMap[gid];
   }
+  // ---- scent extras (quiz.scents = [{ id, no, inspired: {name, house, image}, notes: {top, heart, base}, vibe, occ, groups }],
+  // a Compass extension): the "Inspired by" box, the notes, and the best match's line built from the shopper's own
+  // answers (choice.why.feel / choice.why.trait), the way magyx.co writes it. No scents data = cards as before. ----
+  var SCENTS = {};
+  (Array.isArray(quiz.scents) ? quiz.scents : []).forEach(function (s) { if (s && typeof s.id === "string") SCENTS[s.id] = s; });
+  function answeredChoices() {
+    var out = [];
+    state.path.forEach(function (ref) {
+      var b = choiceBlock(question(ref)), picked = (b && state.answers[b.ref]) || [];
+      if (b) (b.preferences.choices || []).forEach(function (c) { if (picked.indexOf(c.ref) > -1) out.push(c); });
+    });
+    return out;
+  }
+  function andList(xs) {
+    return xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " " + T("and") + " " + xs[xs.length - 1];
+  }
+  var cap1 = function (t) { return t ? t.charAt(0).toUpperCase() + t.slice(1) : ""; };
+  function whyLong(s) {
+    var feel = "", trait = "", picked = [];
+    answeredChoices().forEach(function (c) {
+      var w = c.why || {};
+      if (w.feel) feel = w.feel;
+      if (w.trait) trait = w.trait; // the latest answer leads, like magyx.co
+      if ((s.groups || []).indexOf(c.ref) > -1) picked.push(String(c.label || "").replace(/\s*\(.*\)/, "").toLowerCase());
+    });
+    // One note from each layer (opening, base, heart), skipping the ones the shopper already picked by name.
+    var n = s.notes || {}, seen = {}, skip = picked.map(function (p) { return p.split(/[ /]/)[0]; });
+    var proof = [(n.top || [])[0], (n.base || [])[0], (n.heart || [])[0]].concat((n.base || []).slice(1), (n.heart || []).slice(1)).filter(function (x) {
+      if (!x || seen[x]) return false;
+      seen[x] = 1;
+      return !skip.some(function (k) { return k && x.toLowerCase().indexOf(k) > -1; });
+    }).slice(0, 3);
+    var out = [];
+    if (feel && trait) out.push(T("why_feel", { feel: feel, trait: trait }));
+    else if (trait) out.push(cap1(trait) + ".");
+    if (proof.length && s.vibe) out.push(T("why_proof", { title: "No. " + s.no, notes: andList(proof), vibe: s.vibe, occ: s.occ ? T("why_occ", { occ: s.occ }) : "" }));
+    if (picked.length) out.push(T("why_picked", { notes: andList(picked) }));
+    return out.join(" ");
+  }
+  function viewInspired(s, lg) {
+    var b = s && s.inspired;
+    if (!b || !b.name) return "";
+    return '<span class="cq-ib' + (lg ? " cq-ib--lg" : "") + '">' +
+      (b.image ? '<img src="' + esc(b.image) + '" alt="' + esc(b.name) + '" loading="lazy">' : '<span class="cq-ib-ph" aria-hidden="true"></span>') +
+      '<span class="cq-ib-text"><span class="cq-ib-k">' + esc(T("inspired_by")) + "</span><b>" + esc(b.name) + "</b>" +
+      (b.house ? '<span class="cq-ib-house">' + esc(b.house) + "</span>" : "") + "</span></span>";
+  }
+  function viewNotes(s) {
+    var n = (s && s.notes) || {};
+    var row = function (k, ns) {
+      return ns && ns.length ? '<div class="cq-pyr-row"><span>' + esc(T(k)) + "</span><span>" + esc(ns.slice(0, 5).map(cap1).join(", ")) + "</span></div>" : "";
+    };
+    var rows = row("notes_top", n.top) + row("notes_heart", n.heart) + row("notes_base", n.base);
+    return rows ? '<div class="cq-pyr">' + rows + "</div>" : "";
+  }
   function viewPick(product, gid, i) {
     var sub = quiz.cards && quiz.cards.subtitles && quiz.cards.subtitles[gid];
     var pct = matchOf(gid);
     var label = i === 0 ? T("best_match") : pct ? T("match_pct", { percent: pct }) : "";
     return '<img src="' + esc(productImg(product, 300)) + '" alt="' + esc(product.title) + '" loading="lazy">' +
       '<div class="cq-pick-info">' + (label ? '<span class="cq-pick-match">' + esc(label) + "</span>" : "") +
-      "<strong>" + esc(product.title) + "</strong>" + (sub ? '<span class="cq-pick-sub">' + esc(sub) + "</span>" : "") + "</div>" +
+      "<strong>" + esc(product.title) + "</strong>" + viewInspired(SCENTS[gid]) + (sub ? '<span class="cq-pick-sub">' + esc(sub) + "</span>" : "") + "</div>" +
       (i > 0 ? '<button type="button" class="cq-swap" data-act="swap" data-slot="' + i + '" aria-label="' + esc(T("swap") + " " + product.title) + '">' + esc(T("swap")) + "</button>" : "");
   }
   function viewBest(product, gid) {
     var sub = quiz.cards && quiz.cards.subtitles && quiz.cards.subtitles[gid];
-    var pct = matchOf(gid);
+    var pct = matchOf(gid), s = SCENTS[gid], why = s ? whyLong(s) : "";
     return '<div class="cq-best-media">' + (pct ? '<span class="cq-badge">' + esc(T("match_pct", { percent: pct })) + "</span>" : "") +
       '<img src="' + esc(productImg(product, 600)) + '" alt="' + esc(product.title) + '"></div>' +
-      '<div class="cq-best-info"><h3 class="cq-best-title">' + esc(product.title) + "</h3>" + (sub ? '<p class="cq-pick-sub">' + esc(sub) + "</p>" : "") + "</div>";
+      '<div class="cq-best-info"><h3 class="cq-best-title">' + esc(product.title) + "</h3>" + (sub ? '<p class="cq-pick-sub">' + esc(sub) + "</p>" : "") +
+      (s ? viewInspired(s, true) + (why ? '<p class="cq-why">' + esc(why) + "</p>" : "") + viewNotes(s) : "") + "</div>";
   }
 
   // Deal tile. Price and perks fill in once the bundle's price for this market is known (no claim before that).
@@ -647,7 +707,7 @@
         var it = info[g], pct = matchOf(g);
         return '<button type="button" class="cq-pk-item" data-act="pick-choose" data-gid="' + esc(g) + '">' +
           (it.image ? '<img src="' + esc(it.image) + '" alt="" loading="lazy">' : "<span></span>") + '<span class="cq-pk-info">' +
-          (pct ? '<span class="cq-pick-match">' + esc(T("match_pct", { percent: pct })) + "</span>" : "") + "<strong>" + esc(it.title) + "</strong></span></button>";
+          (pct ? '<span class="cq-pick-match">' + esc(T("match_pct", { percent: pct })) + "</span>" : "") + "<strong>" + esc(it.title) + "</strong>" + viewInspired(SCENTS[g]) + "</span></button>";
       }).join("") : '<p class="cq-sub">' + esc(T("picker_empty")) + "</p>";
     };
     var tab = picker.tab;

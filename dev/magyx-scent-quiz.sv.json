@@ -196,6 +196,42 @@
   "close": {
    "value": "Stäng",
    "category": "general"
+  },
+  "inspired_by": {
+   "value": "Inspirerad av",
+   "category": "general"
+  },
+  "notes_top": {
+   "value": "Toppnoter",
+   "category": "general"
+  },
+  "notes_heart": {
+   "value": "Hjärtnoter",
+   "category": "general"
+  },
+  "notes_base": {
+   "value": "Basnoter",
+   "category": "general"
+  },
+  "and": {
+   "value": "och",
+   "category": "general"
+  },
+  "why_feel": {
+   "value": "Du vill känna dig {{feel}}, och {{trait}}.",
+   "category": "general"
+  },
+  "why_proof": {
+   "value": "{{title}} tar dig dit: {{notes}} som håller dig {{vibe}}{{occ}}.",
+   "category": "general"
+  },
+  "why_occ": {
+   "value": ", gjord för {{occ}}",
+   "category": "general"
+  },
+  "why_picked": {
+   "value": "Och den bär på {{notes}} som du valde.",
+   "category": "general"
   }
  },
  "variables": [],
@@ -874,6 +910,9 @@
         "upvotedProductsIds": [],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "trait": "du älskar dofter med värme och djup"
+        },
         "description": "Mysiga, sensuella dofter med djup",
         "body": "Fylliga blommor, krämiga träslag och mjuk sötma som stannar nära hela dagen."
        },
@@ -889,6 +928,9 @@
         "upvotedProductsIds": [],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "trait": "du väljer ljusa, lätta dofter"
+        },
         "description": "Ljusa, lätta och lätta att älska",
         "body": "Sprudlande citrus, mjuka kronblad och gröna toner som känns som frisk luft."
        }
@@ -943,6 +985,9 @@
         "upvotedProductsIds": [],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "trait": "du väljer förfinade, vuxna dofter"
+        },
         "description": "Mångbottnade, balanserade, vuxna",
         "body": "Varma kryddor, mjuka träslag och en touch av sötma."
        },
@@ -958,6 +1003,9 @@
         "upvotedProductsIds": [],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "trait": "du håller det fräscht och enkelt"
+        },
         "description": "Rena, lättsamma, helt utan ansträngning",
         "body": "Klar citrus, svala örter och havsluft för varje dag."
        }
@@ -1024,6 +1072,9 @@
         "upvotedProductsIds": [],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "trait": "du vill se välvårdad och stilren ut"
+        },
         "description": "Polerad, mångbottnad och vuxen",
         "body": "Balanserade kompositioner med fylliga toner som känns exklusiva."
        },
@@ -1039,6 +1090,9 @@
         "upvotedProductsIds": [],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "trait": "du gillar när livet är roligt och enkelt"
+        },
         "description": "Rolig, lätt och sorglös",
         "body": "Enkla, glada dofter som känns som en bra dag."
        }
@@ -1093,6 +1147,9 @@
         "upvotedProductsIds": [],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "trait": "du gillar en doft med verklig närvaro"
+        },
         "description": "Djup, mystisk, magnetisk",
         "body": "Rökiga träslag, kryddor och läder som märks."
        },
@@ -1108,6 +1165,9 @@
         "upvotedProductsIds": [],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "trait": "du vill dofta gott utan att anstränga dig för mycket"
+        },
         "description": "Diskret, fräsch, enkel",
         "body": "Krispiga träslag och frisk luft som aldrig blir för mycket."
        }
@@ -1162,6 +1222,9 @@
         "upvotedProductsIds": [],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "trait": "du vill att folk ska lägga märke till dig"
+        },
         "description": "Stark, minnesvärd, får folk att vända sig om",
         "body": "För när du vill att folk ska fråga vilken doft du bär."
        },
@@ -1177,6 +1240,9 @@
         "upvotedProductsIds": [],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "trait": "du vill ha en doft som sitter nära och känns trygg"
+        },
         "description": "Nära, trygg, söt",
         "body": "Ett mjukt moln som känns som din egen hud, fast bättre."
        }
@@ -1231,6 +1297,9 @@
         "upvotedProductsIds": [],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "trait": "du vill ha värme som drar folk till dig"
+        },
         "description": "Söt, kryddig, med djup",
         "body": "Tonka, varma kryddor och krämiga träslag för kvällar och dejter."
        },
@@ -1246,6 +1315,9 @@
         "upvotedProductsIds": [],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "trait": "du vill dofta nyduschad hela dagen"
+        },
         "description": "Krispig, sval, uppiggande",
         "body": "Citrus, lavendel och marina toner för kontoret och gymmet."
        }
@@ -1902,54 +1974,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "utåtriktad och äventyrlig"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9602684256408",
-          "match": 99
-         },
-         {
-          "id": "gid://shopify/Product/9224413905048",
-          "match": 97
-         },
-         {
-          "id": "gid://shopify/Product/9602684092568",
           "match": 95
          },
          {
+          "id": "gid://shopify/Product/9224413905048",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9602684092568",
+          "match": 92
+         },
+         {
           "id": "gid://shopify/Product/9224498577560",
-          "match": 94
-         },
-         {
-          "id": "gid://shopify/Product/9224499626136",
-          "match": 94
-         },
-         {
-          "id": "gid://shopify/Product/9224413675672",
-          "match": 92
-         },
-         {
-          "id": "gid://shopify/Product/9224489566360",
-          "match": 92
-         },
-         {
-          "id": "gid://shopify/Product/9388369969304",
-          "match": 92
-         },
-         {
-          "id": "gid://shopify/Product/9602682683544",
-          "match": 92
-         },
-         {
-          "id": "gid://shopify/Product/9388368789656",
-          "match": 92
-         },
-         {
-          "id": "gid://shopify/Product/9224413544600",
           "match": 91
          },
          {
+          "id": "gid://shopify/Product/9224499626136",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224413675672",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224489566360",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9388369969304",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9602682683544",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9388368789656",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224413544600",
+          "match": 88
+         },
+         {
           "id": "gid://shopify/Product/9388370886808",
-          "match": 90
+          "match": 87
          }
         ]
        },
@@ -1978,54 +2053,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "sensuell och chic"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9602684256408",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224413905048",
-          "match": 96
-         },
-         {
-          "id": "gid://shopify/Product/9602684092568",
-          "match": 95
-         },
-         {
-          "id": "gid://shopify/Product/9224498577560",
-          "match": 95
-         },
-         {
-          "id": "gid://shopify/Product/9602682683544",
-          "match": 94
-         },
-         {
-          "id": "gid://shopify/Product/9224499626136",
-          "match": 94
-         },
-         {
-          "id": "gid://shopify/Product/9388369969304",
-          "match": 94
-         },
-         {
-          "id": "gid://shopify/Product/9224413675672",
-          "match": 93
-         },
-         {
-          "id": "gid://shopify/Product/9224489566360",
-          "match": 93
-         },
-         {
-          "id": "gid://shopify/Product/9388368789656",
           "match": 92
          },
          {
-          "id": "gid://shopify/Product/9388370296984",
+          "id": "gid://shopify/Product/9602684092568",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9602682683544",
           "match": 91
          },
          {
-          "id": "gid://shopify/Product/9388370886808",
+          "id": "gid://shopify/Product/9224499626136",
           "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9388369969304",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224413675672",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224489566360",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9388368789656",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9388370296984",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9388370886808",
+          "match": 88
          }
         ]
        },
@@ -2054,54 +2132,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "lekfull och flörtig"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9602684256408",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224413905048",
-          "match": 97
+          "match": 93
          },
          {
           "id": "gid://shopify/Product/9224499626136",
-          "match": 94
+          "match": 91
          },
          {
           "id": "gid://shopify/Product/9224498577560",
-          "match": 93
-         },
-         {
-          "id": "gid://shopify/Product/9224413675672",
-          "match": 93
-         },
-         {
-          "id": "gid://shopify/Product/9602684092568",
-          "match": 93
-         },
-         {
-          "id": "gid://shopify/Product/9224413544600",
-          "match": 91
-         },
-         {
-          "id": "gid://shopify/Product/9388369969304",
-          "match": 91
-         },
-         {
-          "id": "gid://shopify/Product/9224489566360",
-          "match": 91
-         },
-         {
-          "id": "gid://shopify/Product/9602682683544",
-          "match": 91
-         },
-         {
-          "id": "gid://shopify/Product/9388368789656",
           "match": 90
          },
          {
+          "id": "gid://shopify/Product/9224413675672",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9602684092568",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224413544600",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9388369969304",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9224489566360",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9602682683544",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9388368789656",
+          "match": 87
+         },
+         {
           "id": "gid://shopify/Product/9388370296984",
-          "match": 89
+          "match": 86
          }
         ]
        },
@@ -2130,54 +2211,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "sexig och mystisk"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9602684256408",
-          "match": 99
-         },
-         {
-          "id": "gid://shopify/Product/9224413905048",
-          "match": 96
-         },
-         {
-          "id": "gid://shopify/Product/9602684092568",
-          "match": 96
-         },
-         {
-          "id": "gid://shopify/Product/9224498577560",
           "match": 95
          },
          {
+          "id": "gid://shopify/Product/9224413905048",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9602684092568",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 92
+         },
+         {
           "id": "gid://shopify/Product/9224499626136",
-          "match": 94
+          "match": 91
          },
          {
           "id": "gid://shopify/Product/9224489566360",
-          "match": 94
+          "match": 91
          },
          {
           "id": "gid://shopify/Product/9388369969304",
-          "match": 93
+          "match": 90
          },
          {
           "id": "gid://shopify/Product/9388368789656",
-          "match": 93
+          "match": 90
          },
          {
           "id": "gid://shopify/Product/9388370296984",
-          "match": 92
+          "match": 89
          },
          {
           "id": "gid://shopify/Product/9224413675672",
-          "match": 92
+          "match": 89
          },
          {
           "id": "gid://shopify/Product/9602682683544",
-          "match": 92
+          "match": 89
          },
          {
           "id": "gid://shopify/Product/9388370886808",
-          "match": 91
+          "match": 88
          }
         ]
        },
@@ -2206,54 +2290,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "avslappnad och lättsam"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224489566360",
-          "match": 99
-         },
-         {
-          "id": "gid://shopify/Product/9388370296984",
-          "match": 97
-         },
-         {
-          "id": "gid://shopify/Product/9602684256408",
-          "match": 97
-         },
-         {
-          "id": "gid://shopify/Product/9602683338904",
           "match": 95
          },
          {
-          "id": "gid://shopify/Product/9224413905048",
-          "match": 94
-         },
-         {
-          "id": "gid://shopify/Product/9602684092568",
+          "id": "gid://shopify/Product/9388370296984",
           "match": 93
          },
          {
-          "id": "gid://shopify/Product/9224412889240",
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9602683338904",
           "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224413905048",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9602684092568",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224412889240",
+          "match": 89
          },
          {
           "id": "gid://shopify/Product/9388370526360",
-          "match": 92
+          "match": 89
          },
          {
           "id": "gid://shopify/Product/9224414068888",
-          "match": 92
+          "match": 89
          },
          {
           "id": "gid://shopify/Product/9224498577560",
-          "match": 91
+          "match": 88
          },
          {
           "id": "gid://shopify/Product/9602682028184",
-          "match": 91
+          "match": 88
          },
          {
           "id": "gid://shopify/Product/9224499626136",
-          "match": 91
+          "match": 88
          }
         ]
        }
@@ -2321,54 +2408,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "utåtriktad och äventyrlig"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224413905048",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224413675672",
-          "match": 98
+          "match": 94
          },
          {
           "id": "gid://shopify/Product/9224413544600",
-          "match": 95
+          "match": 92
          },
          {
           "id": "gid://shopify/Product/9602684256408",
-          "match": 95
+          "match": 92
          },
          {
           "id": "gid://shopify/Product/9224491335832",
-          "match": 95
+          "match": 92
          },
          {
           "id": "gid://shopify/Product/9224413216920",
-          "match": 92
+          "match": 89
          },
          {
           "id": "gid://shopify/Product/9602682683544",
-          "match": 92
+          "match": 89
          },
          {
           "id": "gid://shopify/Product/9224498512024",
-          "match": 92
+          "match": 89
          },
          {
           "id": "gid://shopify/Product/9602683076760",
-          "match": 92
+          "match": 89
          },
          {
           "id": "gid://shopify/Product/9224412889240",
-          "match": 91
+          "match": 88
          },
          {
           "id": "gid://shopify/Product/9601703674008",
-          "match": 90
+          "match": 87
          },
          {
           "id": "gid://shopify/Product/9224498577560",
-          "match": 90
+          "match": 87
          }
         ]
        },
@@ -2397,54 +2487,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "sensuell och chic"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224413905048",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224413675672",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9602684256408",
-          "match": 95
+          "match": 92
          },
          {
           "id": "gid://shopify/Product/9224413544600",
-          "match": 95
+          "match": 92
          },
          {
           "id": "gid://shopify/Product/9602682683544",
-          "match": 94
+          "match": 91
          },
          {
           "id": "gid://shopify/Product/9602683076760",
-          "match": 94
+          "match": 91
          },
          {
           "id": "gid://shopify/Product/9224491335832",
-          "match": 93
+          "match": 90
          },
          {
           "id": "gid://shopify/Product/9224498512024",
-          "match": 91
+          "match": 88
          },
          {
           "id": "gid://shopify/Product/9224498577560",
-          "match": 91
+          "match": 88
          },
          {
           "id": "gid://shopify/Product/9224499003544",
-          "match": 91
+          "match": 88
          },
          {
           "id": "gid://shopify/Product/9601703674008",
-          "match": 90
+          "match": 87
          },
          {
           "id": "gid://shopify/Product/9602682028184",
-          "match": 90
+          "match": 87
          }
         ]
        },
@@ -2473,54 +2566,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "lekfull och flörtig"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224413905048",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224413675672",
-          "match": 98
-         },
-         {
-          "id": "gid://shopify/Product/9224413544600",
-          "match": 95
-         },
-         {
-          "id": "gid://shopify/Product/9602684256408",
-          "match": 95
-         },
-         {
-          "id": "gid://shopify/Product/9224491335832",
           "match": 94
          },
          {
-          "id": "gid://shopify/Product/9224498512024",
+          "id": "gid://shopify/Product/9224413544600",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224491335832",
           "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224498512024",
+          "match": 88
          },
          {
           "id": "gid://shopify/Product/9601703674008",
-          "match": 91
+          "match": 88
          },
          {
           "id": "gid://shopify/Product/9602682683544",
-          "match": 90
+          "match": 87
          },
          {
           "id": "gid://shopify/Product/9224413216920",
-          "match": 90
+          "match": 87
          },
          {
           "id": "gid://shopify/Product/9602683076760",
-          "match": 90
+          "match": 87
          },
          {
           "id": "gid://shopify/Product/9224498577560",
-          "match": 89
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9224412889240",
-          "match": 89
+          "match": 86
          }
         ]
        },
@@ -2549,54 +2645,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "sexig och mystisk"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224413905048",
-          "match": 99
-         },
-         {
-          "id": "gid://shopify/Product/9224413675672",
-          "match": 98
-         },
-         {
-          "id": "gid://shopify/Product/9602684256408",
-          "match": 96
-         },
-         {
-          "id": "gid://shopify/Product/9224413544600",
           "match": 95
          },
          {
-          "id": "gid://shopify/Product/9224498577560",
+          "id": "gid://shopify/Product/9224413675672",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9602684256408",
           "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224413544600",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 89
          },
          {
           "id": "gid://shopify/Product/9602682683544",
-          "match": 92
+          "match": 89
          },
          {
           "id": "gid://shopify/Product/9224491335832",
-          "match": 92
+          "match": 89
          },
          {
           "id": "gid://shopify/Product/9602683076760",
-          "match": 91
+          "match": 88
          },
          {
           "id": "gid://shopify/Product/9224413216920",
-          "match": 91
+          "match": 88
          },
          {
           "id": "gid://shopify/Product/9224412889240",
-          "match": 91
+          "match": 88
          },
          {
           "id": "gid://shopify/Product/9601703674008",
-          "match": 90
+          "match": 87
          },
          {
           "id": "gid://shopify/Product/9224498512024",
-          "match": 90
+          "match": 87
          }
         ]
        },
@@ -2625,54 +2724,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "avslappnad och lättsam"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224413216920",
-          "match": 99
-         },
-         {
-          "id": "gid://shopify/Product/9224412889240",
-          "match": 97
-         },
-         {
-          "id": "gid://shopify/Product/9224413675672",
-          "match": 97
-         },
-         {
-          "id": "gid://shopify/Product/9224413905048",
-          "match": 97
-         },
-         {
-          "id": "gid://shopify/Product/9602683338904",
-          "match": 96
-         },
-         {
-          "id": "gid://shopify/Product/9601703674008",
           "match": 95
          },
          {
-          "id": "gid://shopify/Product/9602682028184",
+          "id": "gid://shopify/Product/9224412889240",
           "match": 93
          },
          {
-          "id": "gid://shopify/Product/9602684256408",
+          "id": "gid://shopify/Product/9224413675672",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224413905048",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9602683338904",
           "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9601703674008",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9602682028184",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 89
          },
          {
           "id": "gid://shopify/Product/9224414068888",
-          "match": 92
+          "match": 89
          },
          {
           "id": "gid://shopify/Product/9224413544600",
-          "match": 91
+          "match": 88
          },
          {
           "id": "gid://shopify/Product/9388369445016",
-          "match": 91
+          "match": 88
          },
          {
           "id": "gid://shopify/Product/9602682683544",
-          "match": 90
+          "match": 87
          }
         ]
        }
@@ -2740,54 +2842,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "utåtriktad och äventyrlig"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224491335832",
-          "match": 99
-         },
-         {
-          "id": "gid://shopify/Product/9224413544600",
-          "match": 98
-         },
-         {
-          "id": "gid://shopify/Product/9224413675672",
           "match": 95
          },
          {
-          "id": "gid://shopify/Product/9224413905048",
+          "id": "gid://shopify/Product/9224413544600",
           "match": 94
          },
          {
-          "id": "gid://shopify/Product/9224499626136",
-          "match": 93
-         },
-         {
-          "id": "gid://shopify/Product/9602684256408",
+          "id": "gid://shopify/Product/9224413675672",
           "match": 92
          },
          {
-          "id": "gid://shopify/Product/9224498512024",
-          "match": 92
-         },
-         {
-          "id": "gid://shopify/Product/9224498577560",
+          "id": "gid://shopify/Product/9224413905048",
           "match": 91
          },
          {
-          "id": "gid://shopify/Product/9601703674008",
+          "id": "gid://shopify/Product/9224499626136",
           "match": 90
          },
          {
-          "id": "gid://shopify/Product/9224498675864",
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224498512024",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9601703674008",
           "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9224498675864",
+          "match": 85
          },
          {
           "id": "gid://shopify/Product/9224499003544",
-          "match": 87
+          "match": 85
          },
          {
           "id": "gid://shopify/Product/9388369969304",
-          "match": 87
+          "match": 85
          }
         ]
        },
@@ -2816,54 +2921,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "sensuell och chic"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224413544600",
-          "match": 99
-         },
-         {
-          "id": "gid://shopify/Product/9224491335832",
-          "match": 98
-         },
-         {
-          "id": "gid://shopify/Product/9224413675672",
-          "match": 97
-         },
-         {
-          "id": "gid://shopify/Product/9224413905048",
-          "match": 96
-         },
-         {
-          "id": "gid://shopify/Product/9224499626136",
           "match": 95
          },
          {
-          "id": "gid://shopify/Product/9602684256408",
+          "id": "gid://shopify/Product/9224491335832",
           "match": 94
          },
          {
-          "id": "gid://shopify/Product/9224498577560",
-          "match": 94
-         },
-         {
-          "id": "gid://shopify/Product/9224498512024",
+          "id": "gid://shopify/Product/9224413675672",
           "match": 93
          },
          {
-          "id": "gid://shopify/Product/9601703674008",
+          "id": "gid://shopify/Product/9224413905048",
           "match": 92
          },
          {
-          "id": "gid://shopify/Product/9224499003544",
+          "id": "gid://shopify/Product/9224499626136",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224498512024",
           "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9601703674008",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224499003544",
+          "match": 87
          },
          {
           "id": "gid://shopify/Product/9388369969304",
-          "match": 90
+          "match": 87
          },
          {
           "id": "gid://shopify/Product/9224498675864",
-          "match": 89
+          "match": 86
          }
         ]
        },
@@ -2892,54 +3000,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "lekfull och flörtig"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224491335832",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224413544600",
-          "match": 98
+          "match": 94
          },
          {
           "id": "gid://shopify/Product/9224413905048",
-          "match": 95
-         },
-         {
-          "id": "gid://shopify/Product/9224413675672",
-          "match": 95
-         },
-         {
-          "id": "gid://shopify/Product/9224499626136",
-          "match": 93
-         },
-         {
-          "id": "gid://shopify/Product/9602684256408",
           "match": 92
          },
          {
-          "id": "gid://shopify/Product/9224498512024",
-          "match": 91
+          "id": "gid://shopify/Product/9224413675672",
+          "match": 92
          },
          {
-          "id": "gid://shopify/Product/9601703674008",
-          "match": 91
+          "id": "gid://shopify/Product/9224499626136",
+          "match": 90
          },
          {
-          "id": "gid://shopify/Product/9224498577560",
-          "match": 91
-         },
-         {
-          "id": "gid://shopify/Product/9388369445016",
+          "id": "gid://shopify/Product/9602684256408",
           "match": 89
          },
          {
-          "id": "gid://shopify/Product/9224498675864",
+          "id": "gid://shopify/Product/9224498512024",
           "match": 88
          },
          {
-          "id": "gid://shopify/Product/9388369969304",
+          "id": "gid://shopify/Product/9601703674008",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9388369445016",
           "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9224498675864",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9388369969304",
+          "match": 84
          }
         ]
        },
@@ -2968,54 +3079,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "sexig och mystisk"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224413544600",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224491335832",
-          "match": 97
+          "match": 93
          },
          {
           "id": "gid://shopify/Product/9224413905048",
-          "match": 96
+          "match": 92
          },
          {
           "id": "gid://shopify/Product/9224413675672",
-          "match": 96
+          "match": 92
          },
          {
           "id": "gid://shopify/Product/9224499626136",
-          "match": 95
+          "match": 92
          },
          {
           "id": "gid://shopify/Product/9224498577560",
-          "match": 95
+          "match": 92
          },
          {
           "id": "gid://shopify/Product/9602684256408",
-          "match": 95
+          "match": 92
          },
          {
           "id": "gid://shopify/Product/9601703674008",
-          "match": 92
-         },
-         {
-          "id": "gid://shopify/Product/9224498512024",
-          "match": 92
-         },
-         {
-          "id": "gid://shopify/Product/9388369969304",
-          "match": 90
-         },
-         {
-          "id": "gid://shopify/Product/9224498675864",
           "match": 89
          },
          {
+          "id": "gid://shopify/Product/9224498512024",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9388369969304",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9224498675864",
+          "match": 86
+         },
+         {
           "id": "gid://shopify/Product/9224499003544",
-          "match": 88
+          "match": 86
          }
         ]
        },
@@ -3044,54 +3158,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "avslappnad och lättsam"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9601703674008",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224491335832",
-          "match": 98
-         },
-         {
-          "id": "gid://shopify/Product/9224413544600",
-          "match": 97
-         },
-         {
-          "id": "gid://shopify/Product/9224413675672",
-          "match": 95
-         },
-         {
-          "id": "gid://shopify/Product/9388369445016",
-          "match": 95
-         },
-         {
-          "id": "gid://shopify/Product/9224413905048",
           "match": 94
          },
          {
-          "id": "gid://shopify/Product/9224499626136",
+          "id": "gid://shopify/Product/9224413544600",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224413675672",
           "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9388369445016",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224413905048",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224499626136",
+          "match": 89
          },
          {
           "id": "gid://shopify/Product/9224498512024",
-          "match": 92
+          "match": 89
          },
          {
           "id": "gid://shopify/Product/9602684256408",
-          "match": 91
+          "match": 88
          },
          {
           "id": "gid://shopify/Product/9224412889240",
-          "match": 91
+          "match": 88
          },
          {
           "id": "gid://shopify/Product/9224413216920",
-          "match": 90
+          "match": 87
          },
          {
           "id": "gid://shopify/Product/9224498577560",
-          "match": 90
+          "match": 87
          }
         ]
        }
@@ -3159,54 +3276,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "utåtriktad och äventyrlig"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224491335832",
-          "match": 99
-         },
-         {
-          "id": "gid://shopify/Product/9224413544600",
           "match": 95
          },
          {
+          "id": "gid://shopify/Product/9224413544600",
+          "match": 92
+         },
+         {
           "id": "gid://shopify/Product/9224498512024",
-          "match": 91
+          "match": 88
          },
          {
           "id": "gid://shopify/Product/9224413675672",
-          "match": 90
+          "match": 87
          },
          {
           "id": "gid://shopify/Product/9224413905048",
-          "match": 89
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9602684256408",
-          "match": 89
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9388366856344",
-          "match": 87
+          "match": 85
          },
          {
           "id": "gid://shopify/Product/9224499626136",
-          "match": 87
+          "match": 85
          },
          {
           "id": "gid://shopify/Product/9224498675864",
-          "match": 87
+          "match": 85
          },
          {
           "id": "gid://shopify/Product/9401665454232",
-          "match": 85
+          "match": 83
          },
          {
           "id": "gid://shopify/Product/9224498577560",
-          "match": 85
+          "match": 83
          },
          {
           "id": "gid://shopify/Product/9388369445016",
-          "match": 84
+          "match": 82
          }
         ]
        },
@@ -3235,54 +3355,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "sensuell och chic"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224491335832",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224413544600",
-          "match": 96
+          "match": 92
          },
          {
           "id": "gid://shopify/Product/9224498512024",
-          "match": 93
-         },
-         {
-          "id": "gid://shopify/Product/9224413675672",
-          "match": 93
-         },
-         {
-          "id": "gid://shopify/Product/9224413905048",
-          "match": 91
-         },
-         {
-          "id": "gid://shopify/Product/9602684256408",
-          "match": 91
-         },
-         {
-          "id": "gid://shopify/Product/9388369445016",
           "match": 90
          },
          {
-          "id": "gid://shopify/Product/9224499626136",
-          "match": 89
+          "id": "gid://shopify/Product/9224413675672",
+          "match": 90
          },
          {
-          "id": "gid://shopify/Product/9224498675864",
-          "match": 89
-         },
-         {
-          "id": "gid://shopify/Product/9401665454232",
+          "id": "gid://shopify/Product/9224413905048",
           "match": 88
          },
          {
-          "id": "gid://shopify/Product/9224498577560",
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9388369445016",
           "match": 87
          },
          {
+          "id": "gid://shopify/Product/9224499626136",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9224498675864",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9401665454232",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 85
+         },
+         {
           "id": "gid://shopify/Product/9224499003544",
-          "match": 87
+          "match": 85
          }
         ]
        },
@@ -3311,54 +3434,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "lekfull och flörtig"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224491335832",
-          "match": 99
-         },
-         {
-          "id": "gid://shopify/Product/9224413544600",
           "match": 95
          },
          {
-          "id": "gid://shopify/Product/9388369445016",
+          "id": "gid://shopify/Product/9224413544600",
           "match": 92
          },
          {
-          "id": "gid://shopify/Product/9224498512024",
-          "match": 91
-         },
-         {
-          "id": "gid://shopify/Product/9224413675672",
-          "match": 90
-         },
-         {
-          "id": "gid://shopify/Product/9224413905048",
-          "match": 90
-         },
-         {
-          "id": "gid://shopify/Product/9602684256408",
+          "id": "gid://shopify/Product/9388369445016",
           "match": 89
          },
          {
-          "id": "gid://shopify/Product/9224499626136",
+          "id": "gid://shopify/Product/9224498512024",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9224413675672",
           "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9224413905048",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9224499626136",
+          "match": 85
          },
          {
           "id": "gid://shopify/Product/9224498675864",
-          "match": 87
+          "match": 85
          },
          {
           "id": "gid://shopify/Product/9224498577560",
-          "match": 85
+          "match": 83
          },
          {
           "id": "gid://shopify/Product/9601703674008",
-          "match": 85
+          "match": 83
          },
          {
           "id": "gid://shopify/Product/9401665454232",
-          "match": 85
+          "match": 83
          }
         ]
        },
@@ -3387,54 +3513,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "sexig och mystisk"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224491335832",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224413544600",
-          "match": 97
+          "match": 93
          },
          {
           "id": "gid://shopify/Product/9224413675672",
-          "match": 93
+          "match": 90
          },
          {
           "id": "gid://shopify/Product/9224413905048",
-          "match": 93
+          "match": 90
          },
          {
           "id": "gid://shopify/Product/9602684256408",
-          "match": 93
+          "match": 90
          },
          {
           "id": "gid://shopify/Product/9224498512024",
-          "match": 92
+          "match": 89
          },
          {
           "id": "gid://shopify/Product/9224499626136",
-          "match": 91
+          "match": 88
          },
          {
           "id": "gid://shopify/Product/9224498675864",
-          "match": 90
-         },
-         {
-          "id": "gid://shopify/Product/9224498577560",
-          "match": 90
-         },
-         {
-          "id": "gid://shopify/Product/9388369445016",
-          "match": 90
-         },
-         {
-          "id": "gid://shopify/Product/9601703674008",
           "match": 87
          },
          {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9388369445016",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9601703674008",
+          "match": 85
+         },
+         {
           "id": "gid://shopify/Product/9388369969304",
-          "match": 86
+          "match": 84
          }
         ]
        },
@@ -3463,54 +3592,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "avslappnad och lättsam"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9388369445016",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224491335832",
-          "match": 98
+          "match": 94
          },
          {
           "id": "gid://shopify/Product/9224413544600",
-          "match": 93
+          "match": 90
          },
          {
           "id": "gid://shopify/Product/9224413216920",
-          "match": 91
+          "match": 88
          },
          {
           "id": "gid://shopify/Product/9224498512024",
-          "match": 91
+          "match": 88
          },
          {
           "id": "gid://shopify/Product/9601703674008",
-          "match": 90
+          "match": 87
          },
          {
           "id": "gid://shopify/Product/9224413675672",
-          "match": 90
+          "match": 87
          },
          {
           "id": "gid://shopify/Product/9602683338904",
-          "match": 89
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9224413905048",
-          "match": 88
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9224412889240",
-          "match": 88
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9224498872472",
-          "match": 88
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9602684256408",
-          "match": 87
+          "match": 85
          }
         ]
        }
@@ -3578,54 +3710,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "utåtriktad och äventyrlig"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224499003544",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224413216920",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224414068888",
-          "match": 98
+          "match": 94
          },
          {
           "id": "gid://shopify/Product/9224499953816",
-          "match": 95
-         },
-         {
-          "id": "gid://shopify/Product/9602683338904",
-          "match": 95
-         },
-         {
-          "id": "gid://shopify/Product/9224412889240",
-          "match": 93
-         },
-         {
-          "id": "gid://shopify/Product/9602682454168",
           "match": 92
          },
          {
-          "id": "gid://shopify/Product/9224489435288",
+          "id": "gid://shopify/Product/9602683338904",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224412889240",
           "match": 90
          },
          {
-          "id": "gid://shopify/Product/9602682683544",
-          "match": 90
-         },
-         {
-          "id": "gid://shopify/Product/9224498872472",
-          "match": 90
-         },
-         {
-          "id": "gid://shopify/Product/9401665454232",
+          "id": "gid://shopify/Product/9602682454168",
           "match": 89
          },
          {
+          "id": "gid://shopify/Product/9224489435288",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9602682683544",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9224498872472",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9401665454232",
+          "match": 86
+         },
+         {
           "id": "gid://shopify/Product/9388365414552",
-          "match": 88
+          "match": 86
          }
         ]
        },
@@ -3654,54 +3789,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "sensuell och chic"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224499003544",
-          "match": 99
-         },
-         {
-          "id": "gid://shopify/Product/9224498872472",
           "match": 95
          },
          {
-          "id": "gid://shopify/Product/9602682683544",
+          "id": "gid://shopify/Product/9224498872472",
           "match": 92
          },
          {
+          "id": "gid://shopify/Product/9602682683544",
+          "match": 89
+         },
+         {
           "id": "gid://shopify/Product/9224413216920",
-          "match": 91
-         },
-         {
-          "id": "gid://shopify/Product/9401665454232",
-          "match": 89
-         },
-         {
-          "id": "gid://shopify/Product/9602683338904",
-          "match": 89
-         },
-         {
-          "id": "gid://shopify/Product/9224414068888",
-          "match": 89
-         },
-         {
-          "id": "gid://shopify/Product/9602683076760",
           "match": 88
          },
          {
+          "id": "gid://shopify/Product/9401665454232",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9602683338904",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9224414068888",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9602683076760",
+          "match": 86
+         },
+         {
           "id": "gid://shopify/Product/9602682847384",
-          "match": 87
+          "match": 85
          },
          {
           "id": "gid://shopify/Product/9388365414552",
-          "match": 87
+          "match": 85
          },
          {
           "id": "gid://shopify/Product/9224489435288",
-          "match": 87
+          "match": 85
          },
          {
           "id": "gid://shopify/Product/9224412889240",
-          "match": 87
+          "match": 85
          }
         ]
        },
@@ -3730,54 +3868,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "lekfull och flörtig"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224499003544",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224413216920",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224414068888",
-          "match": 98
+          "match": 94
          },
          {
           "id": "gid://shopify/Product/9602683338904",
-          "match": 96
+          "match": 92
          },
          {
           "id": "gid://shopify/Product/9224412889240",
-          "match": 93
+          "match": 90
          },
          {
           "id": "gid://shopify/Product/9602682454168",
-          "match": 93
+          "match": 90
          },
          {
           "id": "gid://shopify/Product/9224489435288",
-          "match": 91
-         },
-         {
-          "id": "gid://shopify/Product/9602682683544",
-          "match": 91
-         },
-         {
-          "id": "gid://shopify/Product/9401665454232",
-          "match": 91
-         },
-         {
-          "id": "gid://shopify/Product/9224498872472",
-          "match": 91
-         },
-         {
-          "id": "gid://shopify/Product/9388365414552",
           "match": 88
          },
          {
+          "id": "gid://shopify/Product/9602682683544",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9401665454232",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9224498872472",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9388365414552",
+          "match": 86
+         },
+         {
           "id": "gid://shopify/Product/9602682847384",
-          "match": 87
+          "match": 85
          }
         ]
        },
@@ -3806,54 +3947,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "sexig och mystisk"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224499003544",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224413216920",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224414068888",
-          "match": 97
+          "match": 93
          },
          {
           "id": "gid://shopify/Product/9602683338904",
-          "match": 96
+          "match": 92
          },
          {
           "id": "gid://shopify/Product/9224412889240",
-          "match": 94
+          "match": 91
          },
          {
           "id": "gid://shopify/Product/9602682683544",
-          "match": 92
+          "match": 89
          },
          {
           "id": "gid://shopify/Product/9602682454168",
-          "match": 92
+          "match": 89
          },
          {
           "id": "gid://shopify/Product/9602683076760",
-          "match": 88
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9401665454232",
-          "match": 88
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9224489435288",
-          "match": 87
+          "match": 85
          },
          {
           "id": "gid://shopify/Product/9224498872472",
-          "match": 86
+          "match": 84
          },
          {
           "id": "gid://shopify/Product/9602682028184",
-          "match": 86
+          "match": 84
          }
         ]
        },
@@ -3882,54 +4026,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "avslappnad och lättsam"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224413216920",
-          "match": 99
-         },
-         {
-          "id": "gid://shopify/Product/9224414068888",
-          "match": 98
-         },
-         {
-          "id": "gid://shopify/Product/9224498872472",
-          "match": 97
-         },
-         {
-          "id": "gid://shopify/Product/9602683338904",
-          "match": 96
-         },
-         {
-          "id": "gid://shopify/Product/9602682847384",
           "match": 95
          },
          {
-          "id": "gid://shopify/Product/9224499953816",
+          "id": "gid://shopify/Product/9224414068888",
           "match": 94
          },
          {
-          "id": "gid://shopify/Product/9224412889240",
+          "id": "gid://shopify/Product/9224498872472",
           "match": 93
          },
          {
-          "id": "gid://shopify/Product/9602682454168",
-          "match": 93
-         },
-         {
-          "id": "gid://shopify/Product/9602682224792",
+          "id": "gid://shopify/Product/9602683338904",
           "match": 92
          },
          {
-          "id": "gid://shopify/Product/9224499003544",
+          "id": "gid://shopify/Product/9602682847384",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224499953816",
           "match": 91
          },
          {
-          "id": "gid://shopify/Product/9224489435288",
+          "id": "gid://shopify/Product/9224412889240",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9602682454168",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9602682224792",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224499003544",
           "match": 88
          },
          {
+          "id": "gid://shopify/Product/9224489435288",
+          "match": 86
+         },
+         {
           "id": "gid://shopify/Product/9388365414552",
-          "match": 87
+          "match": 85
          }
         ]
        }
@@ -3997,54 +4144,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "utåtriktad och äventyrlig"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9401665454232",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224489435288",
-          "match": 98
+          "match": 94
          },
          {
           "id": "gid://shopify/Product/9602682454168",
-          "match": 94
-         },
-         {
-          "id": "gid://shopify/Product/9224414068888",
-          "match": 94
-         },
-         {
-          "id": "gid://shopify/Product/9224498872472",
-          "match": 94
-         },
-         {
-          "id": "gid://shopify/Product/9602683338904",
-          "match": 92
-         },
-         {
-          "id": "gid://shopify/Product/9388365414552",
           "match": 91
          },
          {
-          "id": "gid://shopify/Product/9401665552536",
-          "match": 90
+          "id": "gid://shopify/Product/9224414068888",
+          "match": 91
          },
          {
-          "id": "gid://shopify/Product/9602682847384",
+          "id": "gid://shopify/Product/9224498872472",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9602683338904",
           "match": 89
          },
          {
-          "id": "gid://shopify/Product/9602682683544",
+          "id": "gid://shopify/Product/9388365414552",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9401665552536",
           "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9602682847384",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9602682683544",
+          "match": 85
          },
          {
           "id": "gid://shopify/Product/9602682224792",
-          "match": 87
+          "match": 85
          },
          {
           "id": "gid://shopify/Product/9224413216920",
-          "match": 87
+          "match": 85
          }
         ]
        },
@@ -4073,54 +4223,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "sensuell och chic"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224498872472",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9401665454232",
-          "match": 98
+          "match": 94
          },
          {
           "id": "gid://shopify/Product/9224489435288",
-          "match": 93
-         },
-         {
-          "id": "gid://shopify/Product/9388365414552",
           "match": 90
          },
          {
+          "id": "gid://shopify/Product/9388365414552",
+          "match": 87
+         },
+         {
           "id": "gid://shopify/Product/9602682847384",
-          "match": 89
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9602682683544",
-          "match": 89
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9602683076760",
-          "match": 88
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9602682224792",
-          "match": 87
+          "match": 85
          },
          {
           "id": "gid://shopify/Product/9224499003544",
-          "match": 87
+          "match": 85
          },
          {
           "id": "gid://shopify/Product/9602682454168",
-          "match": 86
+          "match": 84
          },
          {
           "id": "gid://shopify/Product/9602683338904",
-          "match": 86
+          "match": 84
          },
          {
           "id": "gid://shopify/Product/9224414068888",
-          "match": 86
+          "match": 84
          }
         ]
        },
@@ -4149,54 +4302,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "lekfull och flörtig"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9401665454232",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224489435288",
-          "match": 97
+          "match": 93
          },
          {
           "id": "gid://shopify/Product/9602682454168",
-          "match": 93
+          "match": 90
          },
          {
           "id": "gid://shopify/Product/9224414068888",
-          "match": 93
+          "match": 90
          },
          {
           "id": "gid://shopify/Product/9224498872472",
-          "match": 92
+          "match": 89
          },
          {
           "id": "gid://shopify/Product/9388369445016",
-          "match": 91
-         },
-         {
-          "id": "gid://shopify/Product/9602683338904",
-          "match": 91
-         },
-         {
-          "id": "gid://shopify/Product/9388365414552",
-          "match": 90
-         },
-         {
-          "id": "gid://shopify/Product/9401665552536",
-          "match": 90
-         },
-         {
-          "id": "gid://shopify/Product/9602682847384",
           "match": 88
          },
          {
-          "id": "gid://shopify/Product/9602682683544",
+          "id": "gid://shopify/Product/9602683338904",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9388365414552",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9401665552536",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9602682847384",
           "match": 86
          },
          {
+          "id": "gid://shopify/Product/9602682683544",
+          "match": 84
+         },
+         {
           "id": "gid://shopify/Product/9602682224792",
-          "match": 86
+          "match": 84
          }
         ]
        },
@@ -4225,54 +4381,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "sexig och mystisk"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9401665454232",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9602682454168",
-          "match": 96
+          "match": 92
          },
          {
           "id": "gid://shopify/Product/9224414068888",
-          "match": 96
+          "match": 92
          },
          {
           "id": "gid://shopify/Product/9602683338904",
-          "match": 95
+          "match": 92
          },
          {
           "id": "gid://shopify/Product/9224489435288",
-          "match": 95
+          "match": 92
          },
          {
           "id": "gid://shopify/Product/9602682683544",
-          "match": 91
+          "match": 88
          },
          {
           "id": "gid://shopify/Product/9224498872472",
-          "match": 91
+          "match": 88
          },
          {
           "id": "gid://shopify/Product/9388365414552",
-          "match": 90
+          "match": 87
          },
          {
           "id": "gid://shopify/Product/9602683076760",
-          "match": 90
+          "match": 87
          },
          {
           "id": "gid://shopify/Product/9224413216920",
-          "match": 89
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9602682847384",
-          "match": 89
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9224499003544",
-          "match": 89
+          "match": 86
          }
         ]
        },
@@ -4301,54 +4460,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "avslappnad och lättsam"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224498872472",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9602682847384",
-          "match": 97
+          "match": 93
          },
          {
           "id": "gid://shopify/Product/9602682224792",
-          "match": 94
-         },
-         {
-          "id": "gid://shopify/Product/9602682454168",
-          "match": 93
-         },
-         {
-          "id": "gid://shopify/Product/9224489435288",
-          "match": 93
-         },
-         {
-          "id": "gid://shopify/Product/9224414068888",
-          "match": 93
-         },
-         {
-          "id": "gid://shopify/Product/9602683338904",
           "match": 91
          },
          {
-          "id": "gid://shopify/Product/9401665454232",
+          "id": "gid://shopify/Product/9602682454168",
           "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224489435288",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224414068888",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9602683338904",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9401665454232",
+          "match": 87
          },
          {
           "id": "gid://shopify/Product/9388365414552",
-          "match": 90
+          "match": 87
          },
          {
           "id": "gid://shopify/Product/9224413216920",
-          "match": 86
+          "match": 84
          },
          {
           "id": "gid://shopify/Product/9388369445016",
-          "match": 85
+          "match": 83
          },
          {
           "id": "gid://shopify/Product/9401665552536",
-          "match": 84
+          "match": 82
          }
         ]
        }
@@ -4416,54 +4578,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "utåtriktad och äventyrlig"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224489435288",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224499953816",
-          "match": 95
-         },
-         {
-          "id": "gid://shopify/Product/9388366856344",
-          "match": 95
-         },
-         {
-          "id": "gid://shopify/Product/9224414068888",
-          "match": 93
-         },
-         {
-          "id": "gid://shopify/Product/9401665552536",
           "match": 92
          },
          {
+          "id": "gid://shopify/Product/9388366856344",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224414068888",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9401665552536",
+          "match": 89
+         },
+         {
           "id": "gid://shopify/Product/9224498872472",
-          "match": 88
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9224499003544",
-          "match": 88
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9224414789784",
-          "match": 87
-         },
-         {
-          "id": "gid://shopify/Product/9224413216920",
-          "match": 87
-         },
-         {
-          "id": "gid://shopify/Product/9224491335832",
           "match": 85
          },
          {
+          "id": "gid://shopify/Product/9224413216920",
+          "match": 85
+         },
+         {
+          "id": "gid://shopify/Product/9224491335832",
+          "match": 83
+         },
+         {
           "id": "gid://shopify/Product/9388365414552",
-          "match": 82
+          "match": 81
          },
          {
           "id": "gid://shopify/Product/9602682454168",
-          "match": 82
+          "match": 81
          }
         ]
        },
@@ -4492,54 +4657,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "sensuell och chic"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224498872472",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224489435288",
-          "match": 96
+          "match": 92
          },
          {
           "id": "gid://shopify/Product/9224499003544",
-          "match": 90
-         },
-         {
-          "id": "gid://shopify/Product/9401665552536",
           "match": 87
          },
          {
+          "id": "gid://shopify/Product/9401665552536",
+          "match": 85
+         },
+         {
           "id": "gid://shopify/Product/9224414789784",
-          "match": 86
+          "match": 84
          },
          {
           "id": "gid://shopify/Product/9224491335832",
-          "match": 84
+          "match": 82
          },
          {
           "id": "gid://shopify/Product/9388365414552",
-          "match": 84
+          "match": 82
          },
          {
           "id": "gid://shopify/Product/9224414068888",
-          "match": 84
+          "match": 82
          },
          {
           "id": "gid://shopify/Product/9224499953816",
-          "match": 82
+          "match": 81
          },
          {
           "id": "gid://shopify/Product/9401665454232",
-          "match": 82
+          "match": 81
          },
          {
           "id": "gid://shopify/Product/9388366856344",
-          "match": 82
+          "match": 81
          },
          {
           "id": "gid://shopify/Product/9224413216920",
-          "match": 81
+          "match": 80
          }
         ]
        },
@@ -4568,54 +4736,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "lekfull och flörtig"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224489435288",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9401665552536",
-          "match": 93
+          "match": 90
          },
          {
           "id": "gid://shopify/Product/9224414068888",
-          "match": 92
+          "match": 89
          },
          {
           "id": "gid://shopify/Product/9224498872472",
-          "match": 88
-         },
-         {
-          "id": "gid://shopify/Product/9224491335832",
-          "match": 88
-         },
-         {
-          "id": "gid://shopify/Product/9224414789784",
-          "match": 87
-         },
-         {
-          "id": "gid://shopify/Product/9224499003544",
-          "match": 87
-         },
-         {
-          "id": "gid://shopify/Product/9224413216920",
           "match": 86
          },
          {
+          "id": "gid://shopify/Product/9224491335832",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9224414789784",
+          "match": 85
+         },
+         {
+          "id": "gid://shopify/Product/9224499003544",
+          "match": 85
+         },
+         {
+          "id": "gid://shopify/Product/9224413216920",
+          "match": 84
+         },
+         {
           "id": "gid://shopify/Product/9388365414552",
-          "match": 82
+          "match": 81
          },
          {
           "id": "gid://shopify/Product/9388366856344",
-          "match": 82
+          "match": 81
          },
          {
           "id": "gid://shopify/Product/9224499953816",
-          "match": 82
+          "match": 81
          },
          {
           "id": "gid://shopify/Product/9602682454168",
-          "match": 82
+          "match": 81
          }
         ]
        },
@@ -4644,54 +4815,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "sexig och mystisk"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224489435288",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224414068888",
-          "match": 96
-         },
-         {
-          "id": "gid://shopify/Product/9401665552536",
-          "match": 93
-         },
-         {
-          "id": "gid://shopify/Product/9224499003544",
           "match": 92
          },
          {
-          "id": "gid://shopify/Product/9224413216920",
-          "match": 91
-         },
-         {
-          "id": "gid://shopify/Product/9224414789784",
+          "id": "gid://shopify/Product/9401665552536",
           "match": 90
          },
          {
-          "id": "gid://shopify/Product/9224491335832",
+          "id": "gid://shopify/Product/9224499003544",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224413216920",
           "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9224414789784",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9224491335832",
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9224498872472",
-          "match": 88
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9388366856344",
-          "match": 85
+          "match": 83
          },
          {
           "id": "gid://shopify/Product/9224499953816",
-          "match": 84
+          "match": 82
          },
          {
           "id": "gid://shopify/Product/9602682454168",
-          "match": 84
+          "match": 82
          },
          {
           "id": "gid://shopify/Product/9388365414552",
-          "match": 83
+          "match": 81
          }
         ]
        },
@@ -4720,54 +4894,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "avslappnad och lättsam"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224498872472",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224489435288",
-          "match": 96
+          "match": 92
          },
          {
           "id": "gid://shopify/Product/9224499953816",
-          "match": 94
+          "match": 91
          },
          {
           "id": "gid://shopify/Product/9224414068888",
-          "match": 93
+          "match": 90
          },
          {
           "id": "gid://shopify/Product/9401665552536",
-          "match": 88
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9224413216920",
-          "match": 87
-         },
-         {
-          "id": "gid://shopify/Product/9602682847384",
-          "match": 86
-         },
-         {
-          "id": "gid://shopify/Product/9224414789784",
-          "match": 86
-         },
-         {
-          "id": "gid://shopify/Product/9602682224792",
           "match": 85
          },
          {
-          "id": "gid://shopify/Product/9388366856344",
+          "id": "gid://shopify/Product/9602682847384",
           "match": 84
          },
          {
-          "id": "gid://shopify/Product/9388365414552",
+          "id": "gid://shopify/Product/9224414789784",
+          "match": 84
+         },
+         {
+          "id": "gid://shopify/Product/9602682224792",
           "match": 83
          },
          {
+          "id": "gid://shopify/Product/9388366856344",
+          "match": 82
+         },
+         {
+          "id": "gid://shopify/Product/9388365414552",
+          "match": 81
+         },
+         {
           "id": "gid://shopify/Product/9602682454168",
-          "match": 83
+          "match": 81
          }
         ]
        }
@@ -4835,54 +5012,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "utåtriktad och äventyrlig"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224489435288",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224414068888",
-          "match": 95
+          "match": 92
          },
          {
           "id": "gid://shopify/Product/9224499953816",
-          "match": 95
+          "match": 92
          },
          {
           "id": "gid://shopify/Product/9224413216920",
-          "match": 94
-         },
-         {
-          "id": "gid://shopify/Product/9602682847384",
-          "match": 93
-         },
-         {
-          "id": "gid://shopify/Product/9224498872472",
           "match": 91
          },
          {
-          "id": "gid://shopify/Product/9388365414552",
+          "id": "gid://shopify/Product/9602682847384",
           "match": 90
          },
          {
-          "id": "gid://shopify/Product/9388366856344",
-          "match": 89
+          "id": "gid://shopify/Product/9224498872472",
+          "match": 88
          },
          {
-          "id": "gid://shopify/Product/9602682454168",
-          "match": 89
-         },
-         {
-          "id": "gid://shopify/Product/9224499003544",
-          "match": 89
-         },
-         {
-          "id": "gid://shopify/Product/9401665454232",
+          "id": "gid://shopify/Product/9388365414552",
           "match": 87
          },
          {
-          "id": "gid://shopify/Product/9401665552536",
+          "id": "gid://shopify/Product/9388366856344",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9602682454168",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9224499003544",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9401665454232",
           "match": 85
+         },
+         {
+          "id": "gid://shopify/Product/9401665552536",
+          "match": 83
          }
         ]
        },
@@ -4911,54 +5091,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "sensuell och chic"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224498872472",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9602682847384",
-          "match": 93
-         },
-         {
-          "id": "gid://shopify/Product/9224489435288",
-          "match": 93
-         },
-         {
-          "id": "gid://shopify/Product/9224499003544",
           "match": 90
          },
          {
-          "id": "gid://shopify/Product/9388365414552",
-          "match": 89
+          "id": "gid://shopify/Product/9224489435288",
+          "match": 90
          },
          {
-          "id": "gid://shopify/Product/9401665454232",
+          "id": "gid://shopify/Product/9224499003544",
           "match": 87
          },
          {
-          "id": "gid://shopify/Product/9224413216920",
+          "id": "gid://shopify/Product/9388365414552",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9401665454232",
           "match": 85
+         },
+         {
+          "id": "gid://shopify/Product/9224413216920",
+          "match": 83
          },
          {
           "id": "gid://shopify/Product/9602682224792",
-          "match": 85
+          "match": 83
          },
          {
           "id": "gid://shopify/Product/9224414068888",
-          "match": 85
+          "match": 83
          },
          {
           "id": "gid://shopify/Product/9602682683544",
-          "match": 84
+          "match": 82
          },
          {
           "id": "gid://shopify/Product/9224414789784",
-          "match": 83
+          "match": 81
          },
          {
           "id": "gid://shopify/Product/9602683076760",
-          "match": 83
+          "match": 81
          }
         ]
        },
@@ -4987,54 +5170,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "lekfull och flörtig"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224489435288",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224414068888",
-          "match": 94
-         },
-         {
-          "id": "gid://shopify/Product/9602682847384",
-          "match": 93
-         },
-         {
-          "id": "gid://shopify/Product/9224413216920",
-          "match": 92
-         },
-         {
-          "id": "gid://shopify/Product/9224498872472",
           "match": 91
          },
          {
-          "id": "gid://shopify/Product/9388365414552",
+          "id": "gid://shopify/Product/9602682847384",
           "match": 90
          },
          {
-          "id": "gid://shopify/Product/9602682454168",
+          "id": "gid://shopify/Product/9224413216920",
           "match": 89
          },
          {
-          "id": "gid://shopify/Product/9224499003544",
+          "id": "gid://shopify/Product/9224498872472",
           "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9388365414552",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9602682454168",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9224499003544",
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9401665454232",
-          "match": 88
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9401665552536",
-          "match": 86
+          "match": 84
          },
          {
           "id": "gid://shopify/Product/9224414789784",
-          "match": 86
+          "match": 84
          },
          {
           "id": "gid://shopify/Product/9224412889240",
-          "match": 85
+          "match": 83
          }
         ]
        },
@@ -5063,54 +5249,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "sexig och mystisk"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224414068888",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224413216920",
-          "match": 98
+          "match": 94
          },
          {
           "id": "gid://shopify/Product/9224489435288",
-          "match": 97
-         },
-         {
-          "id": "gid://shopify/Product/9602682847384",
-          "match": 94
-         },
-         {
-          "id": "gid://shopify/Product/9224499003544",
-          "match": 94
-         },
-         {
-          "id": "gid://shopify/Product/9602682454168",
           "match": 93
          },
          {
-          "id": "gid://shopify/Product/9388365414552",
+          "id": "gid://shopify/Product/9602682847384",
           "match": 91
          },
          {
-          "id": "gid://shopify/Product/9224412889240",
+          "id": "gid://shopify/Product/9224499003544",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9602682454168",
           "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9388365414552",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9224412889240",
+          "match": 87
          },
          {
           "id": "gid://shopify/Product/9224498872472",
-          "match": 90
+          "match": 87
          },
          {
           "id": "gid://shopify/Product/9401665454232",
-          "match": 88
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9602683338904",
-          "match": 88
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9224414789784",
-          "match": 87
+          "match": 85
          }
         ]
        },
@@ -5139,54 +5328,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "avslappnad och lättsam"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9602682847384",
-          "match": 99
-         },
-         {
-          "id": "gid://shopify/Product/9224498872472",
           "match": 95
          },
          {
+          "id": "gid://shopify/Product/9224498872472",
+          "match": 92
+         },
+         {
           "id": "gid://shopify/Product/9224414068888",
-          "match": 90
+          "match": 87
          },
          {
           "id": "gid://shopify/Product/9602682224792",
-          "match": 90
+          "match": 87
          },
          {
           "id": "gid://shopify/Product/9224489435288",
-          "match": 90
+          "match": 87
          },
          {
           "id": "gid://shopify/Product/9224413216920",
-          "match": 89
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9224499953816",
-          "match": 89
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9602682454168",
-          "match": 86
+          "match": 84
          },
          {
           "id": "gid://shopify/Product/9388365414552",
-          "match": 86
+          "match": 84
          },
          {
           "id": "gid://shopify/Product/9224412889240",
-          "match": 82
+          "match": 81
          },
          {
           "id": "gid://shopify/Product/9602683338904",
-          "match": 81
+          "match": 80
          },
          {
           "id": "gid://shopify/Product/9224414789784",
-          "match": 81
+          "match": 80
          }
         ]
        }
@@ -5254,54 +5446,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "lättsam och avslappnad"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9388370296984",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224499331224",
-          "match": 97
+          "match": 93
          },
          {
           "id": "gid://shopify/Product/9388368789656",
-          "match": 94
+          "match": 91
          },
          {
           "id": "gid://shopify/Product/9602684092568",
-          "match": 93
+          "match": 90
          },
          {
           "id": "gid://shopify/Product/9224500969624",
-          "match": 93
+          "match": 90
          },
          {
           "id": "gid://shopify/Product/9224498577560",
-          "match": 93
+          "match": 90
          },
          {
           "id": "gid://shopify/Product/9388370526360",
-          "match": 92
+          "match": 89
          },
          {
           "id": "gid://shopify/Product/9602684256408",
-          "match": 92
+          "match": 89
          },
          {
           "id": "gid://shopify/Product/9224499134616",
-          "match": 90
+          "match": 87
          },
          {
           "id": "gid://shopify/Product/9224499626136",
-          "match": 90
+          "match": 87
          },
          {
           "id": "gid://shopify/Product/9388369707160",
-          "match": 90
+          "match": 87
          },
          {
           "id": "gid://shopify/Product/9388371181720",
-          "match": 89
+          "match": 86
          }
         ]
        },
@@ -5330,54 +5525,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "självsäker och sensuell"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9388368789656",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224498577560",
-          "match": 98
-         },
-         {
-          "id": "gid://shopify/Product/9602684256408",
-          "match": 98
-         },
-         {
-          "id": "gid://shopify/Product/9224499626136",
-          "match": 97
-         },
-         {
-          "id": "gid://shopify/Product/9224500969624",
-          "match": 97
-         },
-         {
-          "id": "gid://shopify/Product/9602684092568",
-          "match": 97
-         },
-         {
-          "id": "gid://shopify/Product/9388365938840",
-          "match": 95
-         },
-         {
-          "id": "gid://shopify/Product/9388371181720",
-          "match": 95
-         },
-         {
-          "id": "gid://shopify/Product/9224413544600",
           "match": 94
          },
          {
-          "id": "gid://shopify/Product/9388370886808",
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 94
+         },
+         {
+          "id": "gid://shopify/Product/9224499626136",
           "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9224500969624",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9602684092568",
+          "match": 93
+         },
+         {
+          "id": "gid://shopify/Product/9388365938840",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9388371181720",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224413544600",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9388370886808",
+          "match": 90
          },
          {
           "id": "gid://shopify/Product/9224499134616",
-          "match": 93
+          "match": 90
          },
          {
           "id": "gid://shopify/Product/9388370296984",
-          "match": 93
+          "match": 90
          }
         ]
        },
@@ -5406,54 +5604,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "utåtriktad och äventyrlig"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9388368789656",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9602684092568",
-          "match": 98
+          "match": 94
          },
          {
           "id": "gid://shopify/Product/9224498577560",
-          "match": 97
+          "match": 93
          },
          {
           "id": "gid://shopify/Product/9224500969624",
-          "match": 97
+          "match": 93
          },
          {
           "id": "gid://shopify/Product/9602684256408",
-          "match": 96
+          "match": 92
          },
          {
           "id": "gid://shopify/Product/9224499134616",
-          "match": 95
+          "match": 92
          },
          {
           "id": "gid://shopify/Product/9224499626136",
-          "match": 95
+          "match": 92
          },
          {
           "id": "gid://shopify/Product/9388371181720",
-          "match": 94
+          "match": 91
          },
          {
           "id": "gid://shopify/Product/9388365938840",
-          "match": 94
+          "match": 91
          },
          {
           "id": "gid://shopify/Product/9224498741400",
-          "match": 93
+          "match": 90
          },
          {
           "id": "gid://shopify/Product/9224500215960",
-          "match": 93
+          "match": 90
          },
          {
           "id": "gid://shopify/Product/9224413544600",
-          "match": 92
+          "match": 89
          }
         ]
        },
@@ -5482,54 +5683,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "fräsch och ren"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9388370296984",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224499331224",
-          "match": 97
-         },
-         {
-          "id": "gid://shopify/Product/9388368789656",
-          "match": 94
-         },
-         {
-          "id": "gid://shopify/Product/9602684092568",
           "match": 93
          },
          {
+          "id": "gid://shopify/Product/9388368789656",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9602684092568",
+          "match": 90
+         },
+         {
           "id": "gid://shopify/Product/9224498577560",
-          "match": 92
+          "match": 89
          },
          {
           "id": "gid://shopify/Product/9388370526360",
-          "match": 92
+          "match": 89
          },
          {
           "id": "gid://shopify/Product/9224500969624",
-          "match": 92
+          "match": 89
          },
          {
           "id": "gid://shopify/Product/9602684256408",
-          "match": 92
+          "match": 89
          },
          {
           "id": "gid://shopify/Product/9224499626136",
-          "match": 90
+          "match": 87
          },
          {
           "id": "gid://shopify/Product/9224499134616",
-          "match": 90
+          "match": 87
          },
          {
           "id": "gid://shopify/Product/9388369707160",
-          "match": 90
+          "match": 87
          },
          {
           "id": "gid://shopify/Product/9388371181720",
-          "match": 89
+          "match": 86
          }
         ]
        },
@@ -5559,58 +5763,61 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "klassisk och tidlös"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9602684092568",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9388368789656",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224499134616",
-          "match": 96
-         },
-         {
-          "id": "gid://shopify/Product/9224498577560",
-          "match": 96
-         },
-         {
-          "id": "gid://shopify/Product/9602684256408",
-          "match": 96
-         },
-         {
-          "id": "gid://shopify/Product/9224499626136",
-          "match": 93
-         },
-         {
-          "id": "gid://shopify/Product/9224499331224",
-          "match": 93
-         },
-         {
-          "id": "gid://shopify/Product/9388371181720",
-          "match": 93
-         },
-         {
-          "id": "gid://shopify/Product/9224413544600",
           "match": 92
          },
          {
-          "id": "gid://shopify/Product/9388368461976",
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224499626136",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224499331224",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9388371181720",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224413544600",
           "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9388368461976",
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9224500969624",
-          "match": 89
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9388370296984",
-          "match": 88
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9224500215960",
-          "match": 87
+          "match": 85
          }
         ]
        }
@@ -5678,54 +5885,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "lättsam och avslappnad"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224501199000",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224501002392",
-          "match": 97
-         },
-         {
-          "id": "gid://shopify/Product/9224490025112",
           "match": 93
          },
          {
-          "id": "gid://shopify/Product/9388369019032",
+          "id": "gid://shopify/Product/9224490025112",
           "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9388369019032",
+          "match": 87
          },
          {
           "id": "gid://shopify/Product/9224499757208",
-          "match": 90
+          "match": 87
          },
          {
           "id": "gid://shopify/Product/9224489599128",
-          "match": 89
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9224499953816",
-          "match": 89
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9224500576408",
-          "match": 88
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9224489533592",
-          "match": 87
+          "match": 85
          },
          {
           "id": "gid://shopify/Product/9388365676696",
-          "match": 87
+          "match": 85
          },
          {
           "id": "gid://shopify/Product/9224499888280",
-          "match": 87
+          "match": 85
          },
          {
           "id": "gid://shopify/Product/9224500215960",
-          "match": 86
+          "match": 84
          }
         ]
        },
@@ -5754,54 +5964,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "självsäker och sensuell"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224500215960",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224500248728",
-          "match": 94
-         },
-         {
-          "id": "gid://shopify/Product/9224490025112",
-          "match": 93
-         },
-         {
-          "id": "gid://shopify/Product/9224489599128",
-          "match": 92
-         },
-         {
-          "id": "gid://shopify/Product/9224500379800",
           "match": 91
          },
          {
-          "id": "gid://shopify/Product/9224501002392",
+          "id": "gid://shopify/Product/9224490025112",
           "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9224489599128",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224500379800",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9224501002392",
+          "match": 87
          },
          {
           "id": "gid://shopify/Product/9388369019032",
-          "match": 90
+          "match": 87
          },
          {
           "id": "gid://shopify/Product/9411404988568",
-          "match": 89
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9224501199000",
-          "match": 89
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9224500641944",
-          "match": 89
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9224489533592",
-          "match": 88
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9224489697432",
-          "match": 88
+          "match": 86
          }
         ]
        },
@@ -5830,54 +6043,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "utåtriktad och äventyrlig"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224501002392",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224501199000",
-          "match": 96
+          "match": 92
          },
          {
           "id": "gid://shopify/Product/9224500215960",
-          "match": 93
+          "match": 90
          },
          {
           "id": "gid://shopify/Product/9224499953816",
-          "match": 91
+          "match": 88
          },
          {
           "id": "gid://shopify/Product/9224490025112",
-          "match": 91
+          "match": 88
          },
          {
           "id": "gid://shopify/Product/9224500576408",
-          "match": 90
+          "match": 87
          },
          {
           "id": "gid://shopify/Product/9224499888280",
-          "match": 90
+          "match": 87
          },
          {
           "id": "gid://shopify/Product/9224500379800",
-          "match": 89
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9224499757208",
-          "match": 89
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9388369019032",
-          "match": 89
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9224500248728",
-          "match": 88
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9224489599128",
-          "match": 88
+          "match": 86
          }
         ]
        },
@@ -5906,54 +6122,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "fräsch och ren"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224501002392",
-          "match": 99
-         },
-         {
-          "id": "gid://shopify/Product/9224501199000",
           "match": 95
          },
          {
-          "id": "gid://shopify/Product/9224499953816",
+          "id": "gid://shopify/Product/9224501199000",
           "match": 92
          },
          {
-          "id": "gid://shopify/Product/9224500576408",
-          "match": 91
-         },
-         {
-          "id": "gid://shopify/Product/9224499888280",
-          "match": 90
-         },
-         {
-          "id": "gid://shopify/Product/9224490025112",
-          "match": 90
-         },
-         {
-          "id": "gid://shopify/Product/9224499757208",
+          "id": "gid://shopify/Product/9224499953816",
           "match": 89
          },
          {
-          "id": "gid://shopify/Product/9388369019032",
+          "id": "gid://shopify/Product/9224500576408",
           "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9224499888280",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9224490025112",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9224499757208",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9388369019032",
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9224500379800",
-          "match": 88
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9388365676696",
-          "match": 87
+          "match": 85
          },
          {
           "id": "gid://shopify/Product/9224489599128",
-          "match": 87
+          "match": 85
          },
          {
           "id": "gid://shopify/Product/9224489533592",
-          "match": 86
+          "match": 84
          }
         ]
        },
@@ -5982,54 +6201,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "klassisk och tidlös"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224501002392",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224501199000",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224490025112",
-          "match": 95
+          "match": 92
          },
          {
           "id": "gid://shopify/Product/9224500379800",
-          "match": 95
+          "match": 92
          },
          {
           "id": "gid://shopify/Product/9224489599128",
-          "match": 93
+          "match": 90
          },
          {
           "id": "gid://shopify/Product/9224499757208",
-          "match": 93
+          "match": 90
          },
          {
           "id": "gid://shopify/Product/9224489533592",
-          "match": 91
+          "match": 88
          },
          {
           "id": "gid://shopify/Product/9224500215960",
-          "match": 91
+          "match": 88
          },
          {
           "id": "gid://shopify/Product/9224499953816",
-          "match": 89
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9224499888280",
-          "match": 88
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9224499560600",
-          "match": 88
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9224500576408",
-          "match": 88
+          "match": 86
          }
         ]
        }
@@ -6097,54 +6319,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "lättsam och avslappnad"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224499331224",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224411316376",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9601703674008",
-          "match": 98
-         },
-         {
-          "id": "gid://shopify/Product/9224413544600",
-          "match": 95
-         },
-         {
-          "id": "gid://shopify/Product/9224500445336",
-          "match": 95
-         },
-         {
-          "id": "gid://shopify/Product/9602684256408",
           "match": 94
          },
          {
-          "id": "gid://shopify/Product/9224498577560",
+          "id": "gid://shopify/Product/9224413544600",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224500445336",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9602684256408",
           "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 88
          },
          {
           "id": "gid://shopify/Product/9224490025112",
-          "match": 91
+          "match": 88
          },
          {
           "id": "gid://shopify/Product/9224499626136",
-          "match": 89
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9224500248728",
-          "match": 88
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9224500641944",
-          "match": 88
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9224499691672",
-          "match": 87
+          "match": 85
          }
         ]
        },
@@ -6174,58 +6399,61 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "självsäker och sensuell"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224411316376",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224413544600",
-          "match": 96
-         },
-         {
-          "id": "gid://shopify/Product/9224500445336",
-          "match": 95
-         },
-         {
-          "id": "gid://shopify/Product/9602684256408",
-          "match": 95
-         },
-         {
-          "id": "gid://shopify/Product/9224498577560",
-          "match": 93
-         },
-         {
-          "id": "gid://shopify/Product/9601703674008",
           "match": 92
          },
          {
-          "id": "gid://shopify/Product/9224499626136",
-          "match": 91
+          "id": "gid://shopify/Product/9224500445336",
+          "match": 92
          },
          {
-          "id": "gid://shopify/Product/9224500641944",
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
+          "match": 90
+         },
+         {
+          "id": "gid://shopify/Product/9601703674008",
           "match": 89
          },
          {
-          "id": "gid://shopify/Product/9602683797656",
+          "id": "gid://shopify/Product/9224499626136",
           "match": 88
          },
          {
+          "id": "gid://shopify/Product/9224500641944",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9602683797656",
+          "match": 86
+         },
+         {
           "id": "gid://shopify/Product/9388369969304",
-          "match": 87
+          "match": 85
          },
          {
           "id": "gid://shopify/Product/9224499691672",
-          "match": 87
+          "match": 85
          },
          {
           "id": "gid://shopify/Product/9224500248728",
-          "match": 86
+          "match": 84
          },
          {
           "id": "gid://shopify/Product/9224500969624",
-          "match": 86
+          "match": 84
          }
         ]
        },
@@ -6255,58 +6483,61 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "utåtriktad och äventyrlig"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224411316376",
-          "match": 99
-         },
-         {
-          "id": "gid://shopify/Product/9224500445336",
-          "match": 96
-         },
-         {
-          "id": "gid://shopify/Product/9224413544600",
-          "match": 96
-         },
-         {
-          "id": "gid://shopify/Product/9602684256408",
           "match": 95
          },
          {
-          "id": "gid://shopify/Product/9224498577560",
-          "match": 93
-         },
-         {
-          "id": "gid://shopify/Product/9601703674008",
+          "id": "gid://shopify/Product/9224500445336",
           "match": 92
          },
          {
-          "id": "gid://shopify/Product/9224499626136",
-          "match": 91
+          "id": "gid://shopify/Product/9224413544600",
+          "match": 92
          },
          {
-          "id": "gid://shopify/Product/9224500641944",
+          "id": "gid://shopify/Product/9602684256408",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224498577560",
           "match": 90
          },
          {
-          "id": "gid://shopify/Product/9224500248728",
+          "id": "gid://shopify/Product/9601703674008",
+          "match": 89
+         },
+         {
+          "id": "gid://shopify/Product/9224499626136",
+          "match": 88
+         },
+         {
+          "id": "gid://shopify/Product/9224500641944",
           "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9224500248728",
+          "match": 85
          },
          {
           "id": "gid://shopify/Product/9602683797656",
-          "match": 87
+          "match": 85
          },
          {
           "id": "gid://shopify/Product/9224499691672",
-          "match": 87
+          "match": 85
          },
          {
           "id": "gid://shopify/Product/9388369969304",
-          "match": 86
+          "match": 84
          },
          {
           "id": "gid://shopify/Product/9224500969624",
-          "match": 86
+          "match": 84
          }
         ]
        },
@@ -6335,54 +6566,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "fräsch och ren"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224499331224",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224411316376",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9601703674008",
-          "match": 98
-         },
-         {
-          "id": "gid://shopify/Product/9224500445336",
-          "match": 95
-         },
-         {
-          "id": "gid://shopify/Product/9224413544600",
-          "match": 95
-         },
-         {
-          "id": "gid://shopify/Product/9602684256408",
           "match": 94
          },
          {
-          "id": "gid://shopify/Product/9224498577560",
+          "id": "gid://shopify/Product/9224500445336",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9224413544600",
+          "match": 92
+         },
+         {
+          "id": "gid://shopify/Product/9602684256408",
           "match": 91
          },
          {
-          "id": "gid://shopify/Product/9224490025112",
-          "match": 89
-         },
-         {
-          "id": "gid://shopify/Product/9224499626136",
-          "match": 89
-         },
-         {
-          "id": "gid://shopify/Product/9224500641944",
+          "id": "gid://shopify/Product/9224498577560",
           "match": 88
          },
          {
+          "id": "gid://shopify/Product/9224490025112",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9224499626136",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9224500641944",
+          "match": 86
+         },
+         {
           "id": "gid://shopify/Product/9388369019032",
-          "match": 87
+          "match": 85
          },
          {
           "id": "gid://shopify/Product/9224499757208",
-          "match": 86
+          "match": 84
          }
         ]
        },
@@ -6412,58 +6646,61 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "klassisk och tidlös"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224413544600",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9602684256408",
-          "match": 98
-         },
-         {
-          "id": "gid://shopify/Product/9224499331224",
-          "match": 97
-         },
-         {
-          "id": "gid://shopify/Product/9224498577560",
-          "match": 96
-         },
-         {
-          "id": "gid://shopify/Product/9601703674008",
           "match": 94
          },
          {
-          "id": "gid://shopify/Product/9224411316376",
+          "id": "gid://shopify/Product/9224499331224",
           "match": 93
          },
          {
-          "id": "gid://shopify/Product/9224499626136",
+          "id": "gid://shopify/Product/9224498577560",
           "match": 92
          },
          {
-          "id": "gid://shopify/Product/9224500445336",
+          "id": "gid://shopify/Product/9601703674008",
+          "match": 91
+         },
+         {
+          "id": "gid://shopify/Product/9224411316376",
           "match": 90
          },
          {
-          "id": "gid://shopify/Product/9224499134616",
+          "id": "gid://shopify/Product/9224499626136",
           "match": 89
          },
          {
-          "id": "gid://shopify/Product/9224490025112",
-          "match": 88
-         },
-         {
-          "id": "gid://shopify/Product/9388368789656",
-          "match": 88
-         },
-         {
-          "id": "gid://shopify/Product/9388368461976",
+          "id": "gid://shopify/Product/9224500445336",
           "match": 87
          },
          {
-          "id": "gid://shopify/Product/9224500641944",
+          "id": "gid://shopify/Product/9224499134616",
           "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9224490025112",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9388368789656",
+          "match": 86
+         },
+         {
+          "id": "gid://shopify/Product/9388368461976",
+          "match": 85
+         },
+         {
+          "id": "gid://shopify/Product/9224500641944",
+          "match": 84
          }
         ]
        }
@@ -6531,54 +6768,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "lättsam och avslappnad"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224501002392",
-          "match": 99
-         },
-         {
-          "id": "gid://shopify/Product/9224499953816",
           "match": 95
          },
          {
-          "id": "gid://shopify/Product/9224499888280",
+          "id": "gid://shopify/Product/9224499953816",
           "match": 92
          },
          {
-          "id": "gid://shopify/Product/9224501199000",
-          "match": 90
-         },
-         {
-          "id": "gid://shopify/Product/9224500576408",
+          "id": "gid://shopify/Product/9224499888280",
           "match": 89
          },
          {
+          "id": "gid://shopify/Product/9224501199000",
+          "match": 87
+         },
+         {
+          "id": "gid://shopify/Product/9224500576408",
+          "match": 86
+         },
+         {
           "id": "gid://shopify/Product/9388369019032",
-          "match": 84
+          "match": 82
          },
          {
           "id": "gid://shopify/Product/9224490025112",
-          "match": 83
-         },
-         {
-          "id": "gid://shopify/Product/9388365676696",
-          "match": 83
-         },
-         {
-          "id": "gid://shopify/Product/9224499757208",
           "match": 81
          },
          {
+          "id": "gid://shopify/Product/9388365676696",
+          "match": 81
+         },
+         {
+          "id": "gid://shopify/Product/9224499757208",
+          "match": 80
+         },
+         {
           "id": "gid://shopify/Product/9388369248408",
-          "match": 79
+          "match": 78
          },
          {
           "id": "gid://shopify/Product/9224489533592",
-          "match": 77
+          "match": 76
          },
          {
           "id": "gid://shopify/Product/9224499560600",
-          "match": 76
+          "match": 75
          }
         ]
        },
@@ -6607,54 +6847,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "självsäker och sensuell"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224501002392",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224499953816",
-          "match": 94
-         },
-         {
-          "id": "gid://shopify/Product/9224499888280",
           "match": 91
          },
          {
+          "id": "gid://shopify/Product/9224499888280",
+          "match": 88
+         },
+         {
           "id": "gid://shopify/Product/9388369019032",
-          "match": 89
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9224500576408",
-          "match": 89
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9224490025112",
-          "match": 86
-         },
-         {
-          "id": "gid://shopify/Product/9224501199000",
-          "match": 86
-         },
-         {
-          "id": "gid://shopify/Product/9224500248728",
           "match": 84
          },
          {
-          "id": "gid://shopify/Product/9411404988568",
+          "id": "gid://shopify/Product/9224501199000",
+          "match": 84
+         },
+         {
+          "id": "gid://shopify/Product/9224500248728",
           "match": 82
          },
          {
-          "id": "gid://shopify/Product/9388369248408",
+          "id": "gid://shopify/Product/9411404988568",
           "match": 81
          },
          {
-          "id": "gid://shopify/Product/9388365676696",
+          "id": "gid://shopify/Product/9388369248408",
           "match": 80
          },
          {
+          "id": "gid://shopify/Product/9388365676696",
+          "match": 79
+         },
+         {
           "id": "gid://shopify/Product/9224500215960",
-          "match": 80
+          "match": 79
          }
         ]
        },
@@ -6683,54 +6926,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "utåtriktad och äventyrlig"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224501002392",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224499953816",
-          "match": 96
+          "match": 92
          },
          {
           "id": "gid://shopify/Product/9224499888280",
-          "match": 93
-         },
-         {
-          "id": "gid://shopify/Product/9224500576408",
           "match": 90
          },
          {
-          "id": "gid://shopify/Product/9224501199000",
+          "id": "gid://shopify/Product/9224500576408",
           "match": 87
          },
          {
+          "id": "gid://shopify/Product/9224501199000",
+          "match": 85
+         },
+         {
           "id": "gid://shopify/Product/9388369019032",
-          "match": 83
-         },
-         {
-          "id": "gid://shopify/Product/9388365676696",
-          "match": 82
-         },
-         {
-          "id": "gid://shopify/Product/9224490025112",
           "match": 81
          },
          {
-          "id": "gid://shopify/Product/9224499757208",
+          "id": "gid://shopify/Product/9388365676696",
+          "match": 81
+         },
+         {
+          "id": "gid://shopify/Product/9224490025112",
           "match": 80
          },
          {
+          "id": "gid://shopify/Product/9224499757208",
+          "match": 79
+         },
+         {
           "id": "gid://shopify/Product/9224500248728",
-          "match": 78
+          "match": 77
          },
          {
           "id": "gid://shopify/Product/9388366856344",
-          "match": 78
+          "match": 77
          },
          {
           "id": "gid://shopify/Product/9411404988568",
-          "match": 77
+          "match": 76
          }
         ]
        },
@@ -6759,54 +7005,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "fräsch och ren"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224501002392",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224499953816",
-          "match": 96
+          "match": 92
          },
          {
           "id": "gid://shopify/Product/9224499888280",
-          "match": 94
+          "match": 91
          },
          {
           "id": "gid://shopify/Product/9224500576408",
-          "match": 90
-         },
-         {
-          "id": "gid://shopify/Product/9224501199000",
           "match": 87
          },
          {
+          "id": "gid://shopify/Product/9224501199000",
+          "match": 85
+         },
+         {
           "id": "gid://shopify/Product/9388369019032",
-          "match": 83
-         },
-         {
-          "id": "gid://shopify/Product/9388365676696",
-          "match": 82
-         },
-         {
-          "id": "gid://shopify/Product/9224490025112",
           "match": 81
          },
          {
-          "id": "gid://shopify/Product/9224499757208",
+          "id": "gid://shopify/Product/9388365676696",
+          "match": 81
+         },
+         {
+          "id": "gid://shopify/Product/9224490025112",
           "match": 80
          },
          {
+          "id": "gid://shopify/Product/9224499757208",
+          "match": 79
+         },
+         {
           "id": "gid://shopify/Product/9388369248408",
-          "match": 78
+          "match": 77
          },
          {
           "id": "gid://shopify/Product/9224500379800",
-          "match": 77
+          "match": 76
          },
          {
           "id": "gid://shopify/Product/9224489533592",
-          "match": 77
+          "match": 76
          }
         ]
        },
@@ -6835,54 +7084,57 @@
         ],
         "upvotedCollectionsIds": [],
         "excludedProductsIds": [],
+        "why": {
+         "feel": "klassisk och tidlös"
+        },
         "matches": [
          {
           "id": "gid://shopify/Product/9224501002392",
-          "match": 99
+          "match": 95
          },
          {
           "id": "gid://shopify/Product/9224499953816",
-          "match": 94
+          "match": 91
          },
          {
           "id": "gid://shopify/Product/9224499888280",
-          "match": 92
-         },
-         {
-          "id": "gid://shopify/Product/9224501199000",
           "match": 89
          },
          {
+          "id": "gid://shopify/Product/9224501199000",
+          "match": 86
+         },
+         {
           "id": "gid://shopify/Product/9224500576408",
-          "match": 88
+          "match": 86
          },
          {
           "id": "gid://shopify/Product/9224490025112",
-          "match": 84
-         },
-         {
-          "id": "gid://shopify/Product/9224499757208",
           "match": 82
          },
          {
-          "id": "gid://shopify/Product/9388369248408",
+          "id": "gid://shopify/Product/9224499757208",
           "match": 81
          },
          {
+          "id": "gid://shopify/Product/9388369248408",
+          "match": 80
+         },
+         {
           "id": "gid://shopify/Product/9224500379800",
-          "match": 79
+          "match": 78
          },
          {
           "id": "gid://shopify/Product/9224489533592",
-          "match": 79
+          "match": 78
          },
          {
           "id": "gid://shopify/Product/9388369019032",
-          "match": 78
+          "match": 77
          },
          {
           "id": "gid://shopify/Product/9224499560600",
-          "match": 78
+          "match": 77
          }
         ]
        }
@@ -8596,6 +8848,2325 @@
       }
      ]
     }
+   ]
+  }
+ ],
+ "scents": [
+  {
+   "id": "gid://shopify/Product/9601703674008",
+   "no": "476",
+   "inspired": {
+    "name": "Angels' Share",
+    "house": "Kilian",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Angels_Share.avif?v=1790506799&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "kanel",
+     "tonkaböna",
+     "ek",
+     "hedione"
+    ],
+    "base": [
+     "vanilj",
+     "pralin",
+     "sandelträ",
+     "kanderad mandel"
+    ]
+   },
+   "vibe": "söt och oemotståndlig",
+   "occ": "",
+   "groups": [
+    "c-notes-vanilla",
+    "c-notes-spices",
+    "c-notes-sandalwood",
+    "c-notes-cedar-wood",
+    "c-notes-white-florals"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9388365938840",
+   "no": "203",
+   "inspired": {
+    "name": "The One for Men",
+    "house": "Dolce & Gabbana",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/The_One_for_Men.avif?v=1789315343&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "ingefära",
+     "kardemumma",
+     "apelsinblom"
+    ],
+    "base": [
+     "amber",
+     "tobak",
+     "ceder"
+    ]
+   },
+   "vibe": "varm och magnetisk",
+   "occ": "dejtkvällar",
+   "groups": [
+    "c-notes-spices",
+    "c-notes-smoky-incense",
+    "c-notes-cedar-wood",
+    "c-notes-white-florals"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9388365676696",
+   "no": "272",
+   "inspired": {
+    "name": "Light Blue pour Homme",
+    "house": "Dolce & Gabbana",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/light_blue_pour_homme.avif?v=1789315498&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "peppar",
+     "rosmarin",
+     "brasilianskt rosenträ"
+    ],
+    "base": [
+     "mysk",
+     "rökelse",
+     "ekmossa"
+    ]
+   },
+   "vibe": "pigg och vaken",
+   "occ": "varje dag",
+   "groups": [
+    "c-notes-musk",
+    "c-notes-spices",
+    "c-notes-smoky-incense",
+    "c-notes-cedar-wood",
+    "c-notes-patchouli",
+    "c-notes-aromatic"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9388365414552",
+   "no": "921",
+   "inspired": {
+    "name": "Flora Gorgeous Gardenia",
+    "house": "Gucci",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Flora_Gorgeous_Gardenia.avif?v=1789315667&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "gardenia",
+     "frangipani"
+    ],
+    "base": [
+     "patchouli"
+    ]
+   },
+   "vibe": "mjuk och elegant",
+   "occ": "",
+   "groups": [
+    "c-notes-patchouli",
+    "c-notes-white-florals"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9388366856344",
+   "no": "484",
+   "inspired": {
+    "name": "Erba Pura",
+    "house": "Xerjoff",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Erba_Pura.avif?v=1789314774&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "medelhavsfrukter"
+    ],
+    "base": [
+     "amber",
+     "madagaskarvanilj",
+     "vit mysk"
+    ]
+   },
+   "vibe": "pigg och vaken",
+   "occ": "sommarresor",
+   "groups": [
+    "c-notes-vanilla",
+    "c-notes-amber",
+    "c-notes-musk",
+    "c-notes-stone-fruit"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9388366233752",
+   "no": "341",
+   "inspired": {
+    "name": "Le Beau",
+    "house": "Jean Paul Gaultier",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Le_Beau.avif?v=1789315117&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "kokos"
+    ],
+    "base": [
+     "tonkaböna"
+    ]
+   },
+   "vibe": "lugn och självsäker",
+   "occ": "dejtkvällar",
+   "groups": [
+    "c-notes-tonka",
+    "c-notes-tropical-fruit"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9388369248408",
+   "no": "654",
+   "inspired": {
+    "name": "Green Irish Tweed",
+    "house": "Creed",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/irish_tweed.avif?v=1789312503&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "violblad"
+    ],
+    "base": [
+     "ambra",
+     "mysoresandelträ"
+    ]
+   },
+   "vibe": "lugn och självsäker",
+   "occ": "varje dag",
+   "groups": [
+    "c-notes-amber",
+    "c-notes-sandalwood",
+    "c-notes-green"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9388369019032",
+   "no": "652",
+   "inspired": {
+    "name": "Imagination",
+    "house": "Louis Vuitton",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/imagination_lv.avif?v=1789312638&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "tunisisk neroli",
+     "nigeriansk ingefära",
+     "ceylonkanel"
+    ],
+    "base": [
+     "kinesiskt svart te",
+     "ambroxan",
+     "guajakträ",
+     "olibanum"
+    ]
+   },
+   "vibe": "pigg och vaken",
+   "occ": "dejtkvällar",
+   "groups": [
+    "c-notes-spices",
+    "c-notes-smoky-incense",
+    "c-notes-cedar-wood",
+    "c-notes-citrus",
+    "c-notes-green"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9388368789656",
+   "no": "651",
+   "inspired": {
+    "name": "Oud Satin Mood",
+    "house": "Maison Francis Kurkdjian",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Oud_Satin_Mood.avif?v=1789312808&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "turkisk ros"
+    ],
+    "base": [
+     "oud",
+     "vanilj",
+     "amber",
+     "bensoin",
+     "karamell",
+     "ceder"
+    ]
+   },
+   "vibe": "varm och magnetisk",
+   "occ": "utekvällar",
+   "groups": [
+    "c-notes-vanilla",
+    "c-notes-amber",
+    "c-notes-oud-wood",
+    "c-notes-cedar-wood",
+    "c-notes-classic-florals"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9388368461976",
+   "no": "650",
+   "inspired": {
+    "name": "Grand Soir",
+    "house": "Maison Francis Kurkdjian",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Grand_Soir.avif?v=1789312898&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "lavendel",
+     "siambensoin"
+    ],
+    "base": [
+     "amber",
+     "vanilj",
+     "tonkaböna",
+     "mysk",
+     "ceder"
+    ]
+   },
+   "vibe": "varm och magnetisk",
+   "occ": "utekvällar",
+   "groups": [
+    "c-notes-vanilla",
+    "c-notes-amber",
+    "c-notes-musk",
+    "c-notes-tonka",
+    "c-notes-cedar-wood",
+    "c-notes-aromatic"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9388370296984",
+   "no": "657",
+   "inspired": {
+    "name": "Molecule 02",
+    "house": "Escentric Molecules",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Molecules_02.avif?v=1789311047&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [],
+    "base": [
+     "ambroxan"
+    ]
+   },
+   "vibe": "lugn och självsäker",
+   "occ": "dejtkvällar",
+   "groups": [
+    "c-notes-amber"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9388369969304",
+   "no": "656",
+   "inspired": {
+    "name": "1861 Naxos",
+    "house": "Xerjoff",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/1861_Naxos.avif?v=1789311900&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "honung",
+     "kanel",
+     "cashmeran",
+     "sambacjasmin"
+    ],
+    "base": [
+     "tobaksblad",
+     "vanilj",
+     "tonkaböna"
+    ]
+   },
+   "vibe": "varm och magnetisk",
+   "occ": "dejtkvällar",
+   "groups": [
+    "c-notes-vanilla",
+    "c-notes-tonka",
+    "c-notes-spices",
+    "c-notes-smoky-incense",
+    "c-notes-white-florals"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9388369707160",
+   "no": "655",
+   "inspired": {
+    "name": "Santal 33",
+    "house": "Le Labo",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Santal_33.avif?v=1789312093&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "papyrus",
+     "ambroxan"
+    ],
+    "base": [
+     "australiskt sandelträ",
+     "cederträ",
+     "läder",
+     "mysk"
+    ]
+   },
+   "vibe": "lugn och självsäker",
+   "occ": "dejtkvällar",
+   "groups": [
+    "c-notes-smoky-incense",
+    "c-notes-sandalwood",
+    "c-notes-cedar-wood"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9388369445016",
+   "no": "481",
+   "inspired": {
+    "name": "Black Opium Illicit Green",
+    "house": "Yves Saint Laurent",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Black_Opium_Illicit_Green.avif?v=1789312265&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "fikon",
+     "apelsinblom",
+     "jasmin"
+    ],
+    "base": [
+     "bourbonvanilj",
+     "kaffe",
+     "patchouli"
+    ]
+   },
+   "vibe": "söt och oemotståndlig",
+   "occ": "dejtkvällar",
+   "groups": [
+    "c-notes-vanilla",
+    "c-notes-patchouli",
+    "c-notes-white-florals",
+    "c-notes-green"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9388371378328",
+   "no": "661",
+   "inspired": {
+    "name": "Original Vetiver",
+    "house": "Creed",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Original_Vetiver.avif?v=1789309642&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "vetiver",
+     "cypress",
+     "koriander"
+    ],
+    "base": [
+     "vit mysk",
+     "guajakträ",
+     "cederträ"
+    ]
+   },
+   "vibe": "lugn och självsäker",
+   "occ": "dejtkvällar",
+   "groups": [
+    "c-notes-cedar-wood"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9388371181720",
+   "no": "660",
+   "inspired": {
+    "name": "Noir Extreme",
+    "house": "Tom Ford",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Noir_Extreme.avif?v=1789310371&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "kryddig mjölkdessert (kulfi)",
+     "bulgarisk ros",
+     "apelsinblom",
+     "jasmin"
+    ],
+    "base": [
+     "vanilj",
+     "läder",
+     "mocka",
+     "tonkaböna",
+     "amber",
+     "guajakträ",
+     "ceder"
+    ]
+   },
+   "vibe": "varm och magnetisk",
+   "occ": "utekvällar",
+   "groups": [
+    "c-notes-spices",
+    "c-notes-smoky-incense",
+    "c-notes-cedar-wood",
+    "c-notes-white-florals",
+    "c-notes-classic-florals"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9388370886808",
+   "no": "659",
+   "inspired": {
+    "name": "Vanille Antique",
+    "house": "Byredo",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Vanille_antique_2022.avif?v=1789310792&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "vitt trä",
+     "labdanum"
+    ],
+    "base": [
+     "vanilj",
+     "amber"
+    ]
+   },
+   "vibe": "varm och magnetisk",
+   "occ": "dejtkvällar",
+   "groups": [
+    "c-notes-vanilla",
+    "c-notes-amber",
+    "c-notes-cedar-wood"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9388370526360",
+   "no": "658",
+   "inspired": {
+    "name": "Gypsy Water",
+    "house": "Byredo",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Gypsy_water.avif?v=1789310922&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "tallbarr",
+     "rökelse",
+     "irisrot"
+    ],
+    "base": [
+     "vanilj",
+     "sandelträ",
+     "amber"
+    ]
+   },
+   "vibe": "lugn och självsäker",
+   "occ": "varje dag",
+   "groups": [
+    "c-notes-vanilla",
+    "c-notes-amber",
+    "c-notes-smoky-incense",
+    "c-notes-sandalwood",
+    "c-notes-cedar-wood",
+    "c-notes-classic-florals"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9411404988568",
+   "no": "718",
+   "inspired": {
+    "name": "Stronger With You",
+    "house": "Emporio Armani",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/stronger_with_you.avif?v=1789554686&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "salvia",
+     "lavendel"
+    ],
+    "base": [
+     "vanilj",
+     "rök"
+    ]
+   },
+   "vibe": "skarp och fräsch",
+   "occ": "dejtkvällar",
+   "groups": [
+    "c-notes-smoky-incense",
+    "c-notes-aromatic"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9401665552536",
+   "no": "653",
+   "inspired": {
+    "name": "Kirkè",
+    "house": "Tiziana Terenzi",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Kirke.avif?v=1789477496&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "liljekonvalj"
+    ],
+    "base": [
+     "mysk",
+     "sandelträ",
+     "vanilj",
+     "patchouli",
+     "heliotrop"
+    ]
+   },
+   "vibe": "glad och lekfull",
+   "occ": "dejtkvällar",
+   "groups": [
+    "c-notes-vanilla",
+    "c-notes-musk",
+    "c-notes-tonka",
+    "c-notes-sandalwood",
+    "c-notes-patchouli",
+    "c-notes-classic-florals"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9401665454232",
+   "no": "699",
+   "inspired": {
+    "name": "La Vie Est Belle",
+    "house": "Lancôme",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/la-vie-est-belle___250312.webp?v=1771999004&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "iris",
+     "jasmin",
+     "apelsinblom"
+    ],
+    "base": [
+     "pralin",
+     "vanilj",
+     "patchouli",
+     "tonkaböna"
+    ]
+   },
+   "vibe": "mjuk och elegant",
+   "occ": "utekvällar",
+   "groups": [
+    "c-notes-vanilla",
+    "c-notes-patchouli",
+    "c-notes-white-florals",
+    "c-notes-classic-florals"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9401665355928",
+   "no": "734",
+   "inspired": {
+    "name": "Boss Bottled",
+    "house": "Hugo Boss",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/bottled.avif?v=1789477802&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "ringblomma",
+     "geranium",
+     "kryddnejlika"
+    ],
+    "base": [
+     "cederträ",
+     "sandelträ",
+     "vetiver",
+     "olivträ"
+    ]
+   },
+   "vibe": "lugn och självsäker",
+   "occ": "",
+   "groups": [
+    "c-notes-spices",
+    "c-notes-sandalwood",
+    "c-notes-cedar-wood",
+    "c-notes-vetiver",
+    "c-notes-classic-florals",
+    "c-notes-aromatic"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224501199000",
+   "no": "223",
+   "inspired": {
+    "name": "Boss Bottled",
+    "house": "Hugo Boss",
+    "image": "https://magyx.whop.site/inspired/no-223.webp"
+   },
+   "notes": {
+    "top": [
+     "grönt äpple",
+     "mynta",
+     "lavendel"
+    ],
+    "heart": [
+     "ädelgran",
+     "grapefrukt",
+     "salvia",
+     "basilika"
+    ],
+    "base": [
+     "ceder",
+     "patchouli",
+     "geranium",
+     "rökelse",
+     "jasmin"
+    ]
+   },
+   "vibe": "skarp och fräsch",
+   "occ": "varenda dag",
+   "groups": [
+    "c-notes-smoky-incense",
+    "c-notes-cedar-wood",
+    "c-notes-patchouli",
+    "c-notes-white-florals",
+    "c-notes-aromatic"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224501002392",
+   "no": "200",
+   "inspired": {
+    "name": "Cool Water",
+    "house": "",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/images.jpg?v=1772005297&width=320"
+   },
+   "notes": {
+    "top": [
+     "havsvatten",
+     "calone",
+     "lavendel",
+     "rosmarin",
+     "neroli"
+    ],
+    "heart": [
+     "geranium",
+     "jasmin",
+     "koriander",
+     "gröna toner"
+    ],
+    "base": [
+     "cederträ",
+     "sandelträ",
+     "ekmossa",
+     "mysk",
+     "tobak"
+    ]
+   },
+   "vibe": "sval och fräsch",
+   "occ": "varenda dag",
+   "groups": [
+    "c-notes-spices",
+    "c-notes-smoky-incense",
+    "c-notes-sandalwood",
+    "c-notes-cedar-wood",
+    "c-notes-patchouli",
+    "c-notes-white-florals",
+    "c-notes-marine-aquatic",
+    "c-notes-green",
+    "c-notes-aromatic"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224500969624",
+   "no": "334",
+   "inspired": {
+    "name": "One Million Elixir",
+    "house": "Paco Rabanne",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/One_Million_Elixir.webp?v=1772007882&width=320"
+   },
+   "notes": {
+    "top": [
+     "äpple",
+     "davana"
+    ],
+    "heart": [
+     "damascenerros",
+     "ceder",
+     "osmanthus"
+    ],
+    "base": [
+     "vaniljabsolut",
+     "tonkaböna",
+     "patchouli"
+    ]
+   },
+   "vibe": "varm och magnetisk",
+   "occ": "dejtkvällar",
+   "groups": [
+    "c-notes-cedar-wood",
+    "c-notes-patchouli",
+    "c-notes-classic-florals",
+    "c-notes-stone-fruit",
+    "c-notes-orchard-fruit"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224500641944",
+   "no": "260",
+   "inspired": {
+    "name": "Code",
+    "house": "Giorgio Armani",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Giorgio_Armani_Code.jpg?v=1772006800&width=320"
+   },
+   "notes": {
+    "top": [
+     "citron",
+     "bergamott"
+    ],
+    "heart": [
+     "stjärnanis",
+     "olivblom"
+    ],
+    "base": [
+     "tonkaböna",
+     "guajakträ",
+     "rostade toner",
+     "hudackord"
+    ]
+   },
+   "vibe": "varm och magnetisk",
+   "occ": "dejtkvällar",
+   "groups": [
+    "c-notes-vanilla",
+    "c-notes-musk",
+    "c-notes-tonka",
+    "c-notes-spices",
+    "c-notes-cedar-wood",
+    "c-notes-white-florals",
+    "c-notes-citrus"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224500576408",
+   "no": "222",
+   "inspired": {
+    "name": "Allure Homme Sport",
+    "house": "Chanel",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Allure_Homme_Sport.jpg?v=1772006517&width=320"
+   },
+   "notes": {
+    "top": [
+     "apelsin",
+     "röd mandarin",
+     "aldehyder"
+    ],
+    "heart": [
+     "neroli",
+     "naturliga toner"
+    ],
+    "base": [
+     "vanilj",
+     "tonkaböna",
+     "cederträ",
+     "vit mysk",
+     "elemiharts"
+    ]
+   },
+   "vibe": "sval och fräsch",
+   "occ": "varenda dag",
+   "groups": [
+    "c-notes-musk",
+    "c-notes-cedar-wood",
+    "c-notes-citrus"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224500445336",
+   "no": "211",
+   "inspired": {
+    "name": "Homme",
+    "house": "Joop",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Joop_Homme.jpg?v=1772006185&width=320"
+   },
+   "notes": {
+    "top": [
+     "bergamott",
+     "amalficitron",
+     "mandarin",
+     "kardemumma"
+    ],
+    "heart": [
+     "apelsinblom",
+     "jasmin",
+     "liljekonvalj",
+     "kanel"
+    ],
+    "base": [
+     "vanilj",
+     "tonkaböna",
+     "sandelträ",
+     "patchouli",
+     "heliotrop"
+    ]
+   },
+   "vibe": "varm och magnetisk",
+   "occ": "dejtkvällar",
+   "groups": [
+    "c-notes-tonka",
+    "c-notes-spices",
+    "c-notes-sandalwood",
+    "c-notes-patchouli",
+    "c-notes-white-florals",
+    "c-notes-watery-florals",
+    "c-notes-citrus"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224500379800",
+   "no": "277",
+   "inspired": {
+    "name": "Homme Intense",
+    "house": "Dior",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Homme_Intense.jpg?v=1772005958&width=320"
+   },
+   "notes": {
+    "top": [
+     "lavendel",
+     "salvia"
+    ],
+    "heart": [
+     "iris",
+     "ambrette"
+    ],
+    "base": [
+     "virginiaceder",
+     "vetiver"
+    ]
+   },
+   "vibe": "lugn och självsäker",
+   "occ": "utekvällar",
+   "groups": [
+    "c-notes-cedar-wood",
+    "c-notes-vetiver",
+    "c-notes-classic-florals",
+    "c-notes-aromatic"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224500248728",
+   "no": "349",
+   "inspired": {
+    "name": "Ultra Male",
+    "house": "Jean Paul Gaultier",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Ultra_Male.jpg?v=1772005489&width=320"
+   },
+   "notes": {
+    "top": [
+     "päron",
+     "bergamott"
+    ],
+    "heart": [
+     "lavendel",
+     "kanel",
+     "salvia",
+     "spiskummin"
+    ],
+    "base": [
+     "svart vanilj",
+     "patchouli",
+     "cederträ"
+    ]
+   },
+   "vibe": "skarp och fräsch",
+   "occ": "dejtkvällar",
+   "groups": [
+    "c-notes-spices",
+    "c-notes-cedar-wood",
+    "c-notes-patchouli",
+    "c-notes-citrus",
+    "c-notes-aromatic",
+    "c-notes-orchard-fruit"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224500215960",
+   "no": "360",
+   "inspired": {
+    "name": "Uomo Born in Roma",
+    "house": "Valentino",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Uomo_Born_in_Roma.webp?v=1772004727&width=320"
+   },
+   "notes": {
+    "top": [
+     "mineralvatten",
+     "violblad",
+     "ingefära"
+    ],
+    "heart": [
+     "salvia"
+    ],
+    "base": [
+     "träiga toner",
+     "vetiver"
+    ]
+   },
+   "vibe": "lugn och självsäker",
+   "occ": "dejtkvällar",
+   "groups": [
+    "c-notes-spices",
+    "c-notes-cedar-wood",
+    "c-notes-vetiver",
+    "c-notes-marine-aquatic",
+    "c-notes-green",
+    "c-notes-aromatic"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224499953816",
+   "no": "221",
+   "inspired": {
+    "name": "Acqua Di Gio",
+    "house": "Giorgio Armani",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Acqua_Di_Gio.jpg?v=1772004313&width=320"
+   },
+   "notes": {
+    "top": [
+     "marina toner",
+     "citron",
+     "bergamott",
+     "mandarin",
+     "neroli"
+    ],
+    "heart": [
+     "jasmin",
+     "rosmarin",
+     "muskot",
+     "cyklamen",
+     "viol"
+    ],
+    "base": [
+     "cederträ",
+     "ekmossa",
+     "patchouli",
+     "vit mysk"
+    ]
+   },
+   "vibe": "sval och fräsch",
+   "occ": "varenda dag",
+   "groups": [
+    "c-notes-spices",
+    "c-notes-cedar-wood",
+    "c-notes-patchouli",
+    "c-notes-white-florals",
+    "c-notes-classic-florals",
+    "c-notes-citrus",
+    "c-notes-aromatic"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224499888280",
+   "no": "228",
+   "inspired": {
+    "name": "Invictus",
+    "house": "Paco Rabanne",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Paco_Rabanne.jpg?v=1772004054&width=320"
+   },
+   "notes": {
+    "top": [
+     "marina toner",
+     "grapefrukt",
+     "mandarin"
+    ],
+    "heart": [
+     "jasmin",
+     "lärkträdsbarr"
+    ],
+    "base": [
+     "amber",
+     "guajakträ",
+     "ekmossa",
+     "patchouli"
+    ]
+   },
+   "vibe": "sval och fräsch",
+   "occ": "varenda dag",
+   "groups": [
+    "c-notes-cedar-wood",
+    "c-notes-patchouli",
+    "c-notes-white-florals",
+    "c-notes-citrus",
+    "c-notes-green"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224499757208",
+   "no": "252",
+   "inspired": {
+    "name": "Bleu",
+    "house": "Chanel",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Bleu.jpg?v=1772002232&width=320"
+   },
+   "notes": {
+    "top": [
+     "citron",
+     "bergamott",
+     "mandarin",
+     "anis"
+    ],
+    "heart": [
+     "lavendel",
+     "jasmin",
+     "ros",
+     "gardenia"
+    ],
+    "base": [
+     "sandelträ",
+     "cederträ",
+     "vetiver",
+     "patchouli",
+     "tonkaböna",
+     "vanilj",
+     "ekmossa",
+     "mysk",
+     "bensoin"
+    ]
+   },
+   "vibe": "lugn och självsäker",
+   "occ": "varenda dag",
+   "groups": [
+    "c-notes-sandalwood",
+    "c-notes-cedar-wood",
+    "c-notes-vetiver",
+    "c-notes-patchouli",
+    "c-notes-white-florals",
+    "c-notes-classic-florals",
+    "c-notes-citrus",
+    "c-notes-aromatic"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224499691672",
+   "no": "318",
+   "inspired": {
+    "name": "Stronger With You Intensely",
+    "house": "",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Stronger-With-You-Intensely.webp?v=1772002029&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "amber",
+     "kanel",
+     "vanilj"
+    ],
+    "base": []
+   },
+   "vibe": "varm och magnetisk",
+   "occ": "dejtkvällar",
+   "groups": [
+    "c-notes-vanilla",
+    "c-notes-amber",
+    "c-notes-spices"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224499626136",
+   "no": "193",
+   "inspired": {
+    "name": "Tobacco Vanille",
+    "house": "Tom Ford",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Tobacco_Vanille.jpg?v=1772001903&width=320"
+   },
+   "notes": {
+    "top": [
+     "kryddiga toner",
+     "torkad frukt"
+    ],
+    "heart": [
+     "tobaksblad",
+     "tobaksblomma",
+     "kakao"
+    ],
+    "base": [
+     "vanilj",
+     "tonkaböna",
+     "träiga toner"
+    ]
+   },
+   "vibe": "varm och magnetisk",
+   "occ": "utekvällar",
+   "groups": [
+    "c-notes-vanilla",
+    "c-notes-spices",
+    "c-notes-smoky-incense",
+    "c-notes-cedar-wood",
+    "c-notes-stone-fruit"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224499560600",
+   "no": "206",
+   "inspired": {
+    "name": "Fahrenheit",
+    "house": "Dior",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Fahrenheit.jpg?v=1772001718&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "mysk",
+     "sandelträ",
+     "vetiver"
+    ],
+    "base": []
+   },
+   "vibe": "lugn och självsäker",
+   "occ": "varenda dag",
+   "groups": [
+    "c-notes-musk",
+    "c-notes-sandalwood",
+    "c-notes-vetiver"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224499331224",
+   "no": "234",
+   "inspired": {
+    "name": "B Classic 2020",
+    "house": "Hugo Boss",
+    "image": ""
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "kanel",
+     "sandelträ",
+     "vanilj"
+    ],
+    "base": []
+   },
+   "vibe": "varm och magnetisk",
+   "occ": "varenda dag",
+   "groups": [
+    "c-notes-vanilla",
+    "c-notes-spices",
+    "c-notes-sandalwood"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224499134616",
+   "no": "287",
+   "inspired": {
+    "name": "Oud Wood",
+    "house": "Tom Ford",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Oud_Wood.png?v=1772000246&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "oud",
+     "sandelträ",
+     "vetiver"
+    ],
+    "base": []
+   },
+   "vibe": "lugn och självsäker",
+   "occ": "utekvällar",
+   "groups": [
+    "c-notes-oud-wood",
+    "c-notes-sandalwood",
+    "c-notes-vetiver"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224499003544",
+   "no": "067",
+   "inspired": {
+    "name": "Mademoiselle Intense",
+    "house": "Chanel",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Mademoiselle.jpg?v=1771999734&width=320"
+   },
+   "notes": {
+    "top": [
+     "siciliansk apelsin",
+     "kalabrisk bergamott",
+     "citron"
+    ],
+    "heart": [
+     "ros",
+     "fruktiga toner",
+     "jasmin"
+    ],
+    "base": [
+     "patchouli",
+     "madagaskarvanilj",
+     "tonkaböna",
+     "vit mysk",
+     "labdanum"
+    ]
+   },
+   "vibe": "mjuk och elegant",
+   "occ": "dejtkvällar",
+   "groups": [
+    "c-notes-patchouli",
+    "c-notes-white-florals",
+    "c-notes-classic-florals",
+    "c-notes-citrus",
+    "c-notes-berries"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224498872472",
+   "no": "159",
+   "inspired": {
+    "name": "J'adore",
+    "house": "Dior",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/J_Adore.jpg?v=1771999923&width=320"
+   },
+   "notes": {
+    "top": [
+     "päron",
+     "melon",
+     "magnolia",
+     "persika",
+     "mandarin",
+     "bergamott"
+    ],
+    "heart": [
+     "jasmin",
+     "liljekonvalj",
+     "tuberos",
+     "fresia",
+     "ros",
+     "orkidé",
+     "viol",
+     "plommon"
+    ],
+    "base": [
+     "mysk",
+     "vanilj",
+     "ceder",
+     "björnbär"
+    ]
+   },
+   "vibe": "mjuk och elegant",
+   "occ": "varenda dag",
+   "groups": [
+    "c-notes-cedar-wood",
+    "c-notes-white-florals",
+    "c-notes-classic-florals",
+    "c-notes-berries",
+    "c-notes-stone-fruit"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224498741400",
+   "no": "275",
+   "inspired": {
+    "name": "One Million",
+    "house": "Paco Rabanne",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/One_Million.webp?v=1771999491&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "amber",
+     "kanel",
+     "mysk"
+    ],
+    "base": []
+   },
+   "vibe": "varm och magnetisk",
+   "occ": "dejtkvällar",
+   "groups": [
+    "c-notes-amber",
+    "c-notes-musk",
+    "c-notes-spices"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224498675864",
+   "no": "192",
+   "inspired": {
+    "name": "Scandal",
+    "house": "Jean Paul Gaultier",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/scandal.avif?v=1792982725&width=320"
+   },
+   "notes": {
+    "top": [
+     "mandarin",
+     "muskatellsalvia"
+    ],
+    "heart": [
+     "karamell",
+     "tonkaböna"
+    ],
+    "base": [
+     "vetiver"
+    ]
+   },
+   "vibe": "söt och oemotståndlig",
+   "occ": "dejtkvällar",
+   "groups": [
+    "c-notes-vetiver",
+    "c-notes-citrus",
+    "c-notes-aromatic"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224498577560",
+   "no": "232",
+   "inspired": {
+    "name": "Fucking Fabulous",
+    "house": "Tom Ford",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Fucking_Fabulous.png?v=1771999220&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "amber",
+     "tonkaböna",
+     "vanilj"
+    ],
+    "base": []
+   },
+   "vibe": "varm och magnetisk",
+   "occ": "utekvällar",
+   "groups": [
+    "c-notes-vanilla",
+    "c-notes-amber",
+    "c-notes-tonka"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224498512024",
+   "no": "101",
+   "inspired": {
+    "name": "La Vie Est Belle",
+    "house": "Lancome",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/la-vie-est-belle___250312.webp?v=1771999004&width=320"
+   },
+   "notes": {
+    "top": [
+     "bergamott",
+     "rosépeppar",
+     "citron"
+    ],
+    "heart": [
+     "jasmin",
+     "ros"
+    ],
+    "base": [
+     "vanilj",
+     "vit mysk",
+     "cederträ"
+    ]
+   },
+   "vibe": "söt och oemotståndlig",
+   "occ": "utekvällar",
+   "groups": [
+    "c-notes-vanilla",
+    "c-notes-musk",
+    "c-notes-spices",
+    "c-notes-cedar-wood",
+    "c-notes-white-florals",
+    "c-notes-classic-florals",
+    "c-notes-citrus"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224491335832",
+   "no": "113",
+   "inspired": {
+    "name": "Angel",
+    "house": "Thierry Mugler",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Mugler.jpg?v=1772007545&width=320"
+   },
+   "notes": {
+    "top": [
+     "mandarin",
+     "bergamott",
+     "röda bär",
+     "ananas"
+    ],
+    "heart": [
+     "jasmin",
+     "ros",
+     "orkidé",
+     "plommon",
+     "aprikos"
+    ],
+    "base": [
+     "choklad",
+     "karamell",
+     "honung",
+     "vanilj",
+     "tonkaböna",
+     "patchouli",
+     "sandelträ",
+     "mysk",
+     "kokos"
+    ]
+   },
+   "vibe": "söt och oemotståndlig",
+   "occ": "utekvällar",
+   "groups": [
+    "c-notes-vanilla",
+    "c-notes-sandalwood",
+    "c-notes-patchouli",
+    "c-notes-white-florals",
+    "c-notes-classic-florals",
+    "c-notes-citrus",
+    "c-notes-stone-fruit",
+    "c-notes-tropical-fruit"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224490025112",
+   "no": "338",
+   "inspired": {
+    "name": "Sauvage Parfum",
+    "house": "Dior",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Sauvage_Parfum.jpg?v=1772007362&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "bergamott",
+     "sandelträ",
+     "vanilj"
+    ],
+    "base": []
+   },
+   "vibe": "lugn och självsäker",
+   "occ": "varenda dag",
+   "groups": [
+    "c-notes-vanilla",
+    "c-notes-sandalwood",
+    "c-notes-citrus"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224489762968",
+   "no": "079",
+   "inspired": {
+    "name": "Coco",
+    "house": "Chanel",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/CHANEL_COCO_ERSATZ.webp?v=1772002682&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "ros",
+     "sandelträ",
+     "vanilj"
+    ],
+    "base": []
+   },
+   "vibe": "varm och magnetisk",
+   "occ": "utekvällar",
+   "groups": [
+    "c-notes-vanilla",
+    "c-notes-sandalwood",
+    "c-notes-classic-florals"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224489697432",
+   "no": "366",
+   "inspired": {
+    "name": "Sauvage Elixir",
+    "house": "Dior",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Untitled-design-45-15.png?v=1771998924&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "kanel",
+     "muskot",
+     "kardemumma",
+     "lakrits"
+    ],
+    "base": [
+     "sandelträ",
+     "amber",
+     "patchouli",
+     "haitisk vetiver"
+    ]
+   },
+   "vibe": "skarp och fräsch",
+   "occ": "dejtkvällar",
+   "groups": [
+    "c-notes-spices",
+    "c-notes-sandalwood",
+    "c-notes-vetiver",
+    "c-notes-patchouli"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224489599128",
+   "no": "248",
+   "inspired": {
+    "name": "Eros",
+    "house": "Versace",
+    "image": "https://magyx.whop.site/inspired/no-248.webp"
+   },
+   "notes": {
+    "top": [
+     "mynta",
+     "grönt äpple",
+     "citron"
+    ],
+    "heart": [
+     "tonkaböna",
+     "ambroxan",
+     "geranium"
+    ],
+    "base": [
+     "vanilj",
+     "cederträ",
+     "vetiver",
+     "ekmossa"
+    ]
+   },
+   "vibe": "lugn och självsäker",
+   "occ": "",
+   "groups": [
+    "c-notes-vanilla",
+    "c-notes-cedar-wood",
+    "c-notes-vetiver",
+    "c-notes-patchouli",
+    "c-notes-citrus",
+    "c-notes-aromatic",
+    "c-notes-orchard-fruit"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224489566360",
+   "no": "466",
+   "inspired": {
+    "name": "Rouge 540",
+    "house": "Maison Francis Kurkdjian",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/549.jpg?v=1782917126&width=320"
+   },
+   "notes": {
+    "top": [
+     "saffran",
+     "jasmin"
+    ],
+    "heart": [
+     "amberträ",
+     "amber"
+    ],
+    "base": [
+     "ädelgransharts",
+     "ceder"
+    ]
+   },
+   "vibe": "varm och magnetisk",
+   "occ": "",
+   "groups": [
+    "c-notes-amber",
+    "c-notes-spices",
+    "c-notes-cedar-wood",
+    "c-notes-white-florals"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224489533592",
+   "no": "288",
+   "inspired": {
+    "name": "Aventus",
+    "house": "Creed",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/aventus.webp?v=1772743476&width=320"
+   },
+   "notes": {
+    "top": [
+     "bergamott",
+     "citron",
+     "grapefrukt"
+    ],
+    "heart": [
+     "lavendel",
+     "ingefära",
+     "lager"
+    ],
+    "base": [
+     "ceder",
+     "vetiver",
+     "patchouli",
+     "ekmossa"
+    ]
+   },
+   "vibe": "lugn och självsäker",
+   "occ": "",
+   "groups": [
+    "c-notes-spices",
+    "c-notes-cedar-wood",
+    "c-notes-vetiver",
+    "c-notes-patchouli",
+    "c-notes-citrus",
+    "c-notes-aromatic"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224489435288",
+   "no": "150",
+   "inspired": {
+    "name": "Emporio She",
+    "house": "Giorgio Armani",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Emporio_She.webp?v=1772008301&width=320"
+   },
+   "notes": {
+    "top": [
+     "ananas",
+     "lime",
+     "päron",
+     "tuberos"
+    ],
+    "heart": [
+     "heliotrop",
+     "liljekonvalj",
+     "jasmin"
+    ],
+    "base": [
+     "vanilj",
+     "ceder",
+     "mysk",
+     "sandelträ",
+     "mandel"
+    ]
+   },
+   "vibe": "mjuk och elegant",
+   "occ": "",
+   "groups": [
+    "c-notes-vanilla",
+    "c-notes-musk",
+    "c-notes-tonka",
+    "c-notes-sandalwood",
+    "c-notes-cedar-wood",
+    "c-notes-white-florals",
+    "c-notes-watery-florals",
+    "c-notes-citrus",
+    "c-notes-orchard-fruit",
+    "c-notes-tropical-fruit"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224414789784",
+   "no": "129",
+   "inspired": {
+    "name": "Si",
+    "house": "Giorgio Armani",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/SI.webp?v=1772008397&width=320"
+   },
+   "notes": {
+    "top": [
+     "svarta vinbär"
+    ],
+    "heart": [
+     "majros",
+     "fresia"
+    ],
+    "base": [
+     "vanilj",
+     "patchouli",
+     "ambroxan",
+     "träiga toner"
+    ]
+   },
+   "vibe": "lugn och självsäker",
+   "occ": "",
+   "groups": [
+    "c-notes-cedar-wood",
+    "c-notes-patchouli",
+    "c-notes-classic-florals",
+    "c-notes-berries"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224414068888",
+   "no": "469",
+   "inspired": {
+    "name": "Born in Roma",
+    "house": "Valentino",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Born_in_Roma.jpg?v=1772009001&width=320"
+   },
+   "notes": {
+    "top": [
+     "svarta vinbär",
+     "rosépeppar",
+     "bergamott"
+    ],
+    "heart": [
+     "jasmin",
+     "sambacjasmin"
+    ],
+    "base": [
+     "vanilj",
+     "cashmeran",
+     "guajakträ"
+    ]
+   },
+   "vibe": "mjuk och elegant",
+   "occ": "varenda dag",
+   "groups": [
+    "c-notes-spices",
+    "c-notes-cedar-wood",
+    "c-notes-white-florals",
+    "c-notes-citrus",
+    "c-notes-berries"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224413905048",
+   "no": "132",
+   "inspired": {
+    "name": "Black Opium",
+    "house": "YSL",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Black_Opium.webp?v=1772009189&width=320"
+   },
+   "notes": {
+    "top": [
+     "rosépeppar",
+     "päron",
+     "apelsinblom"
+    ],
+    "heart": [
+     "kaffe",
+     "jasmin",
+     "bittermandel"
+    ],
+    "base": [
+     "vanilj",
+     "patchouli",
+     "ceder",
+     "kashmirträ"
+    ]
+   },
+   "vibe": "söt och oemotståndlig",
+   "occ": "dejtkvällar",
+   "groups": [
+    "c-notes-vanilla",
+    "c-notes-spices",
+    "c-notes-sandalwood",
+    "c-notes-cedar-wood",
+    "c-notes-patchouli",
+    "c-notes-white-florals",
+    "c-notes-orchard-fruit"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224413675672",
+   "no": "461",
+   "inspired": {
+    "name": "Good Girl Velvet Fatale",
+    "house": "Carolina Herrera",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Good_Girl.webp?v=1772009496&width=320"
+   },
+   "notes": {
+    "top": [
+     "mandel",
+     "kaffe",
+     "bergamott"
+    ],
+    "heart": [
+     "tuberos",
+     "jasmin",
+     "bulgarisk ros",
+     "iris",
+     "apelsinblom"
+    ],
+    "base": [
+     "choklad",
+     "kakao",
+     "tonkaböna",
+     "vanilj",
+     "patchouli",
+     "mysk",
+     "sandelträ",
+     "kanel",
+     "kashmirträ",
+     "ceder"
+    ]
+   },
+   "vibe": "söt och oemotståndlig",
+   "occ": "dejtkvällar",
+   "groups": [
+    "c-notes-vanilla",
+    "c-notes-spices",
+    "c-notes-sandalwood",
+    "c-notes-cedar-wood",
+    "c-notes-patchouli",
+    "c-notes-white-florals",
+    "c-notes-classic-florals"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224413544600",
+   "no": "438",
+   "inspired": {
+    "name": "Lost Cherry",
+    "house": "Tom Ford",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Lost_Cherry.jpg?v=1772009866&width=320"
+   },
+   "notes": {
+    "top": [
+     "bittermandel",
+     "körsbär",
+     "körsbärslikör"
+    ],
+    "heart": [
+     "turkisk ros",
+     "plommon",
+     "spansk jasmin"
+    ],
+    "base": [
+     "vanilj",
+     "tonkaböna",
+     "kanel",
+     "perubalsam",
+     "sandelträ",
+     "ceder",
+     "vetiver"
+    ]
+   },
+   "vibe": "varm och magnetisk",
+   "occ": "utekvällar",
+   "groups": [
+    "c-notes-tonka",
+    "c-notes-spices",
+    "c-notes-sandalwood",
+    "c-notes-cedar-wood",
+    "c-notes-vetiver",
+    "c-notes-white-florals",
+    "c-notes-classic-florals",
+    "c-notes-stone-fruit"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224413216920",
+   "no": "437",
+   "inspired": {
+    "name": "Paradoxe",
+    "house": "Prada",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Paradoxe.jpg?v=1772010009&width=320"
+   },
+   "notes": {
+    "top": [
+     "päron",
+     "tangerin",
+     "bergamott"
+    ],
+    "heart": [
+     "apelsinblom",
+     "neroli",
+     "spansk jasmin"
+    ],
+    "base": [
+     "vanilj",
+     "amber",
+     "vit mysk",
+     "bensoinharts"
+    ]
+   },
+   "vibe": "mjuk och elegant",
+   "occ": "varenda dag",
+   "groups": [
+    "c-notes-amber",
+    "c-notes-white-florals",
+    "c-notes-citrus"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224412889240",
+   "no": "034",
+   "inspired": {
+    "name": "Libre",
+    "house": "YSL",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/images_2.jpg?v=1772006839&width=320"
+   },
+   "notes": {
+    "top": [
+     "tangerin",
+     "lavendel",
+     "svarta vinbär",
+     "petitgrain"
+    ],
+    "heart": [
+     "jasmin",
+     "apelsinblom"
+    ],
+    "base": [
+     "madagaskarvanilj",
+     "ceder",
+     "amber",
+     "mysk"
+    ]
+   },
+   "vibe": "mjuk och elegant",
+   "occ": "varenda dag",
+   "groups": [
+    "c-notes-cedar-wood",
+    "c-notes-white-florals",
+    "c-notes-citrus",
+    "c-notes-green",
+    "c-notes-aromatic",
+    "c-notes-berries"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9224411316376",
+   "no": "247",
+   "inspired": {
+    "name": "Le Male",
+    "house": "Jean Paul Gaultier",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Le_Male.jpg?v=1771999834&width=320"
+   },
+   "notes": {
+    "top": [
+     "mynta",
+     "lavendel",
+     "bergamott"
+    ],
+    "heart": [
+     "kanel",
+     "apelsinblom",
+     "spiskummin"
+    ],
+    "base": [
+     "vanilj",
+     "tonkaböna",
+     "amber",
+     "sandelträ"
+    ]
+   },
+   "vibe": "varm och magnetisk",
+   "occ": "dejtkvällar",
+   "groups": [
+    "c-notes-spices",
+    "c-notes-sandalwood",
+    "c-notes-white-florals",
+    "c-notes-citrus",
+    "c-notes-aromatic"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9602682028184",
+   "no": "21",
+   "inspired": {
+    "name": "Olympéa",
+    "house": "Rabanne",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/olympea.avif?v=1790655634&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "vanilj",
+     "salt"
+    ],
+    "base": [
+     "kashmirträ",
+     "ambra",
+     "sandelträ"
+    ]
+   },
+   "vibe": "mjuk och elegant",
+   "occ": "dejtkvällar",
+   "groups": [
+    "c-notes-sandalwood",
+    "c-notes-marine-aquatic"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9602682224792",
+   "no": "51",
+   "inspired": {
+    "name": "Bloom",
+    "house": "Gucci",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Gucci_Bloom.avif?v=1790654577&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "tuberos"
+    ],
+    "base": [
+     "rangoon creeper"
+    ]
+   },
+   "vibe": "mjuk och elegant",
+   "occ": "varenda dag",
+   "groups": [
+    "c-notes-white-florals"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9602682454168",
+   "no": "55",
+   "inspired": {
+    "name": "Idôle",
+    "house": "Lancôme",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Lancome_Idole.avif?v=1790653572&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "ros",
+     "jasmin"
+    ],
+    "base": [
+     "vit mysk",
+     "vanilj",
+     "patchouli",
+     "ceder"
+    ]
+   },
+   "vibe": "mjuk och elegant",
+   "occ": "varenda dag",
+   "groups": [
+    "c-notes-vanilla",
+    "c-notes-musk",
+    "c-notes-cedar-wood",
+    "c-notes-patchouli",
+    "c-notes-white-florals",
+    "c-notes-classic-florals"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9602682683544",
+   "no": "57",
+   "inspired": {
+    "name": "Black Orchid",
+    "house": "Tom Ford",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Tom_Ford_Black_Orchid.avif?v=1790651944&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "orkidé",
+     "kryddor",
+     "gardenia",
+     "fruktiga toner",
+     "ylang-ylang",
+     "jasmin",
+     "lotus"
+    ],
+    "base": [
+     "mexikansk choklad",
+     "patchouli",
+     "vanilj",
+     "rökelse",
+     "amber",
+     "sandelträ",
+     "vetiver",
+     "vit mysk"
+    ]
+   },
+   "vibe": "mjuk och elegant",
+   "occ": "utekvällar",
+   "groups": [
+    "c-notes-vanilla",
+    "c-notes-spices",
+    "c-notes-smoky-incense",
+    "c-notes-sandalwood",
+    "c-notes-vetiver",
+    "c-notes-patchouli",
+    "c-notes-white-florals",
+    "c-notes-classic-florals",
+    "c-notes-watery-florals",
+    "c-notes-berries"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9602682847384",
+   "no": "84",
+   "inspired": {
+    "name": "Miss Dior Rose N'Roses",
+    "house": "Dior",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/rose_n_rose.avif?v=1790651633&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "ros från Grasse",
+     "damascenerros"
+    ],
+    "base": [
+     "vit mysk"
+    ]
+   },
+   "vibe": "mjuk och elegant",
+   "occ": "varenda dag",
+   "groups": [
+    "c-notes-musk",
+    "c-notes-classic-florals",
+    "c-notes-green"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9602683076760",
+   "no": "105",
+   "inspired": {
+    "name": "Si Passione Intense",
+    "house": "",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Giorgio_Armani_Si_Passione_Intense_2024.avif?v=1790650653&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "jasmin"
+    ],
+    "base": [
+     "vanilj",
+     "sandelträ"
+    ]
+   },
+   "vibe": "mjuk och elegant",
+   "occ": "dejtkvällar",
+   "groups": [
+    "c-notes-vanilla",
+    "c-notes-sandalwood",
+    "c-notes-white-florals"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9602683338904",
+   "no": "139",
+   "inspired": {
+    "name": "Coco Mademoiselle",
+    "house": "Chanel",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/coco_mademoiselle.avif?v=1790648549&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "turkisk ros",
+     "jasmin",
+     "mimosa",
+     "ylang-ylang"
+    ],
+    "base": [
+     "patchouli",
+     "vit mysk",
+     "vanilj",
+     "vetiver",
+     "tonkaböna",
+     "opoponax"
+    ]
+   },
+   "vibe": "mjuk och elegant",
+   "occ": "varenda dag",
+   "groups": [
+    "c-notes-vetiver",
+    "c-notes-patchouli",
+    "c-notes-white-florals",
+    "c-notes-classic-florals"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9602683797656",
+   "no": "372",
+   "inspired": {
+    "name": "Le Male Elixir",
+    "house": "Jean Paul Gaultier",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/le_male_elixir.avif?v=1790647258&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "vanilj",
+     "bensoin"
+    ],
+    "base": [
+     "honung",
+     "tonkaböna",
+     "tobak"
+    ]
+   },
+   "vibe": "söt och oemotståndlig",
+   "occ": "dejtkvällar",
+   "groups": [
+    "c-notes-vanilla",
+    "c-notes-tonka",
+    "c-notes-smoky-incense"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9602684092568",
+   "no": "474",
+   "inspired": {
+    "name": "Ombre Leather",
+    "house": "",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/Tom_Ford_Ombre_Leather_2018.avif?v=1790602236&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "läder",
+     "sambacjasmin"
+    ],
+    "base": [
+     "amber",
+     "mossa",
+     "patchouli"
+    ]
+   },
+   "vibe": "lugn och självsäker",
+   "occ": "dejtkvällar",
+   "groups": [
+    "c-notes-smoky-incense",
+    "c-notes-patchouli",
+    "c-notes-white-florals"
+   ]
+  },
+  {
+   "id": "gid://shopify/Product/9602684256408",
+   "no": "487",
+   "inspired": {
+    "name": "Bitter Peach",
+    "house": "Tom Ford",
+    "image": "https://cdn.shopify.com/s/files/1/0739/7048/3352/files/bitter_peach.avif?v=1790589626&width=320"
+   },
+   "notes": {
+    "top": [],
+    "heart": [
+     "rom",
+     "konjak",
+     "davana",
+     "jasmin"
+    ],
+    "base": [
+     "vanilj",
+     "patchouli",
+     "tonkaböna",
+     "sandelträ",
+     "bensoin",
+     "cashmeran",
+     "labdanum",
+     "styrax",
+     "vetiver"
+    ]
+   },
+   "vibe": "varm och magnetisk",
+   "occ": "dejtkvällar",
+   "groups": [
+    "c-notes-amber",
+    "c-notes-spices",
+    "c-notes-sandalwood",
+    "c-notes-vetiver",
+    "c-notes-patchouli",
+    "c-notes-white-florals",
+    "c-notes-stone-fruit"
    ]
   }
  ]

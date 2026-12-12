@@ -366,6 +366,26 @@ test("offer results: best match, deal tile with the set's price, only the perks 
   assert.equal((parts[".cq-perks"].innerHTML.match(/class="cq-perk"/g) || []).length, 2);
 });
 
+test("offer results: quiz.scents adds Inspired by, the notes and a 'why' line from the shopper's answers", async () => {
+  const q = offerQuiz();
+  q.questions = q.questions.map((qq) => ({ ...qq, blocks: qq.blocks.map((b) => (b.preferences?.choices
+    ? { ...b, preferences: { ...b.preferences, choices: b.preferences.choices.map((c) => ({ ...c, why: { trait: "you keep it fresh and easy" } })) } } : b)) }));
+  q.scents = [1, 2, 3, 4, 5, 6, 7].map((n) => ({
+    id: gid(n), no: String(200 + n), inspired: { name: `Designer ${n}`, house: "", image: `https://cdn.example/d${n}.jpg` },
+    notes: { top: ["sea water", "calone"], heart: ["geranium"], base: ["cedarwood", "musk"] }, vibe: "cool and fresh", occ: "every day", groups: [],
+  }));
+  const { C, cards } = bootOffer(q, 30000);
+  finishMen(C);
+  await flush(); await flush();
+  const best = cards.find((c) => c.getAttribute("data-view") === "best").innerHTML;
+  assert.match(best, /class="cq-ib cq-ib--lg"><img src="https:\/\/cdn\.example\/d\d\.jpg"[^>]*>.*Inspired by<\/span><b>Designer \d<\/b>/);
+  assert.match(best, /<p class="cq-why">You keep it fresh and easy\. No\. 20\d gets you there: sea water, cedarwood and geranium that keep you cool and fresh, made for every day\.<\/p>/);
+  assert.match(best, /<div class="cq-pyr"><div class="cq-pyr-row"><span>Top<\/span><span>Sea water, Calone<\/span>/);
+  const pick = cards.find((c) => c.getAttribute("data-view") === "pick" && c.getAttribute("data-slot") === "1").innerHTML;
+  assert.match(pick, /class="cq-ib"><img/);
+  assert.doesNotMatch(pick, /cq-why|cq-pyr/, "the set list shows the Inspired by line only");
+});
+
 test("offer results: swap replaces a slot and 'Check out now' carries the new set to the bundle page", async () => {
   const { C, ctx } = bootOffer(offerQuiz(), 60000);
   finishMen(C);

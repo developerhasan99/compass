@@ -34,7 +34,9 @@ test("feminine, feminine-only path: profile copy + 6 picks, no unisex or men's s
 });
 
 // dev/magyx-scent-quiz.{sv,da,fi}.json (dev/magyx-scent-quiz.translate.cjs): same quiz, native copy per market.
-const strip = (def) => JSON.stringify(def, (k, v) => (["name", "content", "label", "imageAltText", "errorMessage", "heading", "description", "body"].includes(k) ? undefined : v));
+// Translated: copy fields, choice.why phrases, scents' notes / vibe / occasion (designer names, ids and groups stay).
+const strip = (def) => JSON.stringify(def, (k, v) =>
+  ["name", "content", "label", "imageAltText", "errorMessage", "heading", "description", "body", "why", "notes", "vibe", "occ"].includes(k) ? undefined : v);
 const englishLines = new Set(JSON.stringify(quiz).match(/<p>[^<]{12,}<\/p>/g));
 for (const lang of ["sv", "da", "fi"]) {
   const t = JSON.parse(readFileSync(new URL(`../../dev/magyx-scent-quiz.${lang}.json`, import.meta.url), "utf8"));
@@ -43,7 +45,12 @@ for (const lang of ["sv", "da", "fi"]) {
     assert.equal(strip(t), strip(quiz));
     const left = (JSON.stringify(t).match(/<p>[^<]{12,}<\/p>/g) || []).filter((p) => englishLines.has(p));
     assert.deepEqual(left, []);
-    for (const k of ["next", "add_to_cart", "bundle_cta", "proceed_to_cart"]) assert.ok(t.content[k].value);
+    for (const k of ["next", "add_to_cart", "bundle_cta", "proceed_to_cart", "inspired_by", "why_proof"]) assert.ok(t.content[k].value);
+    // designer names are proper names: never translated
+    assert.deepEqual(t.scents.map((s) => s.inspired.name), quiz.scents.map((s) => s.inspired.name));
+    const why = (d) => d.questions.flatMap((q) => q.blocks.flatMap((b) => (b.preferences.choices || []).filter((c) => c.why)));
+    assert.equal(why(t).length, why(quiz).length);
+    assert.ok(why(t).length > 0 && why(t).every((c) => Object.values(c.why).every((v) => !why(quiz).some((e) => Object.values(e.why).includes(v)))));
   });
 }
 

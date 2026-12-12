@@ -56,7 +56,7 @@ const is = (key, id) => ({ sourceType: "questionChoice", blockRef: `qbc-${key}`,
 const jump = (to, ...conditions) => ({ conditions, destinationRef: to });
 // description / body: the card's second line and its longer line on wide screens (Compass extensions, design.skin).
 const pic = (key, a, g) => choice(`c-${key}-${a.id}`, a.title, {
-  imageUrl: img(a.image, g), imageAltText: a.title,
+  imageUrl: img(a.image, g), imageAltText: a.title, ...why(key, g, a),
   ...(a.description ? { description: a.description } : {}), ...(a.body ? { body: a.body } : {}),
 });
 const G = { female: "f", male: "m" };
@@ -79,6 +79,16 @@ const slug = (p) => `${G[p.g]}-${p.k.replace(/\./g, "-")}`;
 // so "feminine/masculine only" (results section excludes unisex) still has 6+ to show.
 // Also the scorer's own "% match" per scent (choice.matches, shown on the results' cards).
 const catalog = { ...D.catalog, products };
+// magyx's scale runs 72..99; the store never claims more than 95%, so the same curve is squeezed into 72..95 (order kept).
+const cap95 = (m) => Math.round(72 + ((Math.min(99, m) - 72) * 23) / 27);
+// "why" phrases (magyx personality): feel answers say how the shopper wants to feel, scents/mood/energy answers a trait.
+const P = D.quiz.personality;
+const why = (key, g, a) => {
+  const k = key.split("-")[0];
+  if (k === "feel") return P.feel[g]?.[a.id] ? { why: { feel: P.feel[g][a.id] } } : {};
+  const t = ["scents", "mood", "energy"].includes(k) && P.trait[g]?.[`${k}.${a.id}`];
+  return t ? { why: { trait: t } } : {};
+};
 const want = { female: "women", male: "men" };
 function ranked(p, feel) {
   const r = S.recommend({ gender: p.g, unisex: "yes", ...p.a, habit: "shifter", feel, notes: [] }, catalog, D.profiles, D.quiz, null);
@@ -86,7 +96,7 @@ function ranked(p, feel) {
   const top = all.slice(0, 12);
   const strict = all.filter((x) => x.gender.includes(want[p.g])).slice(0, 8);
   const keep = [...new Set([...top, ...strict])].sort((a, b) => all.indexOf(a) - all.indexOf(b));
-  return { ids: keep.map(gidOf), matches: keep.map((x) => ({ id: gidOf(x), match: x.match })) };
+  return { ids: keep.map(gidOf), matches: keep.map((x) => ({ id: gidOf(x), match: cap95(x.match) })) };
 }
 
 // ---- questions (array order = tie-break order in the engine: feel lists before notes, so rank breaks ties) ----
@@ -193,6 +203,13 @@ const def = {
     },
     sections,
   }],
+  // Per scent: the original it is inspired by, its notes, and the bits of the "why" line that belong to the scent.
+  scents: products.map((p) => ({
+    id: gidOf(p), no: p.number,
+    inspired: { name: p.inspiredBy?.name || "", house: p.inspiredBy?.house || "", image: p.inspiredBy?.image || "" },
+    notes: p.notes, vibe: P.vibe[S.primary(p.familyVec)] || "", occ: P.occasion[p.occasion.find((o) => P.occasion[o])] || "",
+    groups: Q.notes.answers.filter((a) => (p.noteGroups[a.id] || 0) >= 0.3).map((a) => `c-notes-${a.id}`),
+  })),
 };
 fs.writeFileSync(outF, JSON.stringify(def, null, 1) + "\n");
 console.log(`questions ${qs.length}, products ${products.length}, bytes ${JSON.stringify(def).length}`);
