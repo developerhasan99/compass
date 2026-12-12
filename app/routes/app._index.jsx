@@ -4,7 +4,7 @@ import { Badge, BlockStack, Button, Card, Checkbox, Divider, EmptyState, IndexTa
 import { TitleBar, useAppBridge } from "@shopify/app-bridge-react";
 import { authenticate } from "../shopify.server";
 import { gql } from "../services/gql.server";
-import { assignMarket, createQuiz, deleteQuiz, duplicateQuiz, importFile, importRevenueHunt, listQuizzes, publish, setArchetype, setLeads, setRemap } from "../services/quizzes.server";
+import { assignMarket, createQuiz, deleteQuiz, duplicateQuiz, exportQuiz, importFile, importRevenueHunt, linkQuiz, listQuizzes, publish, setArchetype, setLeads, setRemap, storeReader } from "../services/quizzes.server";
 import { quizVariables, referencedIds } from "../services/remap";
 
 export const loader = async ({ request }) => {
@@ -13,8 +13,13 @@ export const loader = async ({ request }) => {
     listQuizzes(session.shop),
     gql(admin, `{ markets(first: 50) { nodes { id name } } }`).catch(() => ({ markets: { nodes: [] } })),
   ]);
-  // Every gid a quiz points at, plus what it's mapped to: look them all up in this store.
-  const refs = quizzes.map((q) => [...referencedIds(q.definition)].map(([id, labels]) => ({ id, labels: [...labels], to: q.remap?.[id] || null })));
+  // Every gid a quiz points at, plus what it runs with here (found automatically or picked by the admin): look them all up in this store.
+  const getStore = storeReader(admin);
+  const links = await Promise.all(quizzes.map((q) => linkQuiz(q, q.definition, getStore).catch(() => ({ remap: q.remap || {}, report: {} }))));
+  const refs = quizzes.map((q, i) => [...referencedIds(q.definition)].map(([id, labels]) => ({
+    id, labels: [...labels], to: links[i].remap[id] || null, manual: !!q.remap?.[id],
+    link: q.remap?.[id] ? null : links[i].report[id] || null, source: q.definition.sources?.[id]?.title || null,
+  })));
   const archetypeIds = quizzes.flatMap((q) => Object.values(q.archetypes || {}).flat());
   const gids = [...new Set(refs.flat().flatMap((r) => [r.id, r.to]).concat(archetypeIds).filter(Boolean))];
   const titles = {};
@@ -56,6 +61,7 @@ export const action = async ({ request }) => {
     if (intent === "create") return { ok: true, open: (await createQuiz(session.shop, form.get("name"))).id };
     if (intent === "duplicate") return { ok: true, open: (await duplicateQuiz(session.shop, form.get("id"))).id };
     if (intent === "importFile") return { ok: true, open: (await importFile(session.shop, String(form.get("json") || ""))).id };
+    if (intent === "export") return { ok: true, file: await exportQuiz(admin, session.shop, form.get("id")) };
     if (intent === "import") {
       const from = String(form.get("from") || "").trim().toLowerCase();
       await importRevenueHunt(session.shop, String(form.get("rhId")).trim(), from || undefined);
@@ -81,6 +87,7 @@ export default function Quizzes() {
   const [rhId, setRhId] = useState("");
   const [newName, setNewName] = useState("");
   const [from, setFrom] = useState("");
+  const [allRefs, setAllRefs] = useState({});
   const busy = fetcher.state !== "idle";
   const submit = (data) => fetcher.submit(data, { method: "post" });
   const pick = async (q, r) => {
@@ -96,6 +103,16 @@ export default function Quizzes() {
   useEffect(() => {
     if (fetcher.data?.open) {
       navigate(`/app/quizzes/${fetcher.data.open}`);
+      return;
+    }
+    if (fetcher.data?.file) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([fetcher.data.file.json], { type: "application/json" }));
+      a.download = `${fetcher.data.file.name.replace(/[^\w-]+/g, "-") || "quiz"}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000); // some browsers cancel a download whose link is gone at once
       return;
     }
     if (fetcher.data) shopify.toast.show(fetcher.data.message, { isError: !fetcher.data.ok });
@@ -150,7 +167,7 @@ export default function Quizzes() {
               </Button>
             </InlineStack>
             <InlineStack gap="200" blockAlign="center">
-              <Text as="span" tone="subdued">Or import a quiz file (.json), e.g. one copied from another store:</Text>
+              <Text as="span" tone="subdued">Or import a quiz file (.json), e.g. one exported from another store. Its products are matched to this store by scent number:</Text>
               <input
                 type="file"
                 accept=".json,application/json"
@@ -200,6 +217,7 @@ export default function Quizzes() {
                     <Button variant="plain" onClick={() => navigate(`/app/quizzes/${q.id}`)}>Edit</Button>
                     <Button variant="plain" onClick={() => navigate(`/app/cards/${q.id}`)}>Result cards</Button>
                     <Button variant="plain" disabled={busy} onClick={() => submit({ intent: "duplicate", id: q.id })}>Duplicate</Button>
+                    <Button variant="plain" disabled={busy} onClick={() => submit({ intent: "export", id: q.id })}>Export</Button>
                     <Button tone="critical" variant="plain" disabled={busy} onClick={() => confirm(`Delete "${q.name}"? Its responses stay.`) && submit({ intent: "delete", id: q.id })}>
                       Delete
                     </Button>
@@ -258,31 +276,51 @@ export default function Quizzes() {
             </BlockStack>
           </Card>
         ))}
-        {quizzes.filter((q) => q.refs.length).map((q) => (
+        {quizzes.filter((q) => q.refs.length).map((q) => {
+          // Rows that need a look: nothing found here, or one of several look-alikes was taken. The rest stay folded on long lists.
+          const check = (r) => !r.title || r.link === "picked";
+          const found = q.refs.filter((r) => r.link === "linked" || r.link === "picked").length;
+          const missing = q.refs.filter((r) => !r.title).length;
+          const folded = q.refs.length > 12 && !allRefs[q.id];
+          return (
           <Card key={q.id}>
             <BlockStack gap="300">
               <BlockStack gap="100">
                 <Text as="h2" variant="headingMd">{q.name}: products to recommend</Text>
-                <Text as="p" tone="subdued">Pick this store's collection or product for each answer. Saving republishes the quiz.</Text>
+                <Text as="p" tone="subdued">
+                  {found > 0 && `${found} of ${q.refs.length} were found in this store automatically (same scent number). `}
+                  {missing > 0 && `${missing} ${missing === 1 ? "isn't" : "aren't"} sold here: the quiz skips ${missing === 1 ? "it" : "them"} and shows the next best match. `}
+                  Pick this store&apos;s collection or product to change one. Saving republishes the quiz.
+                </Text>
               </BlockStack>
-              {q.refs.map((r) => (
+              {q.refs.filter((r) => !folded || check(r)).map((r) => (
                 <InlineStack key={r.id} align="space-between" blockAlign="center" gap="200">
                   <BlockStack gap="050">
-                    <Text as="span" fontWeight="semibold">{r.labels.join(", ") || r.id}</Text>
+                    <Text as="span" fontWeight="semibold">{r.source || r.labels.join(", ") || r.id}</Text>
                     <InlineStack gap="200" blockAlign="center">
-                      {r.title ? <Text as="span">{r.title}</Text> : <Badge tone="critical">Not in this store, so nothing is recommended</Badge>}
-                      {r.to && <Badge>Mapped</Badge>}
+                      {r.title ? <Text as="span">{r.title}</Text> : <Badge tone="critical">{r.link === "missing" ? "Not sold in this store, so the quiz skips it" : "Not in this store, so nothing is recommended"}</Badge>}
+                      {r.manual && <Badge>Chosen by you</Badge>}
+                      {r.link === "linked" && <Badge tone="success">Found automatically</Badge>}
+                      {r.link === "picked" && <Badge tone="attention">Several look-alikes here, please check</Badge>}
                     </InlineStack>
                   </BlockStack>
                   <InlineStack gap="200">
-                    {r.to && <Button variant="plain" disabled={busy} onClick={() => submit({ intent: "remap", id: q.id, from: r.id, to: "" })}>Reset</Button>}
+                    {r.manual && <Button variant="plain" disabled={busy} onClick={() => submit({ intent: "remap", id: q.id, from: r.id, to: "" })}>Reset</Button>}
                     <Button disabled={busy} onClick={() => pick(q, r)}>{r.type === "product" ? "Choose product" : "Choose collection"}</Button>
                   </InlineStack>
                 </InlineStack>
               ))}
+              {q.refs.length > 12 && (
+                <InlineStack>
+                  <Button variant="plain" onClick={() => setAllRefs((s) => ({ ...s, [q.id]: !s[q.id] }))}>
+                    {folded ? `Show all ${q.refs.length}` : "Show only the ones to check"}
+                  </Button>
+                </InlineStack>
+              )}
             </BlockStack>
           </Card>
-        ))}
+          );
+        })}
       </BlockStack>
     </Page>
   );

@@ -37,8 +37,15 @@ Sister app of `~/Desktop/ribbon` — same stack, same patterns, same hosting (Ra
 - Logic extensions the engine reads (all optional, RevenueHunt imports unaffected): `rule.match: "any"`, conditions with
   `sourceType: "variable"` (score compare) / `"winner"` (top archetype), results `section.logic.showLogic` (hidden sections take no products),
   `def.variables: [{ref, name}]`. `app/services/quiz-builder.js` validates (errors block save) and lays out the flow map.
-- One app, many stores: a quiz imported from another store keeps its definition as-is; `Quiz.remap` ({fromGid: toGid}, set with the
-  collection/product picker on the Quizzes page) swaps in this store's ids at publish (`app/services/remap.js`).
+- One app, many stores: a quiz from another store keeps its definition as-is and finds this store's products by itself.
+  The file carries `def.sources` ({gid: {type, code, title, handle, skus}}; written by Export on the Quizzes page and by
+  `dev/magyx-scent-quiz.gen.cjs`). At publish `linkQuiz` reads this store's active Online Store products and `linkSources`
+  (`app/services/remap.js`) matches each source id: scent number first (SKU `469w05`, else title `No. 469`; single bottle, never a
+  pack or special edition), then SKU, handle, title. `Quiz.remap` ({fromGid: toGid}, picker on the Quizzes page) is the admin's own
+  pick and wins over the automatic match. Matching runs on every publish, nothing is stored: a product added later links on the
+  next publish. `sources` never reaches the storefront metafield.
+- A product the store doesn't sell is never shown: the engine drops ids missing from `catalog.products`, so the next best one
+  takes the slot (the Quizzes page lists them as "Not sold in this store").
 - Result cards (`Quiz.cards`, page `app.cards.$id.jsx`, per store like `remap`): subtitle per product = typed line, else the chosen
   product metafields joined with " · " (text types only, read at publish → `def.cards.subtitles`, so a metafield edit shows after the
   next publish); `def.cards.bundle` = linked bundle product. The results' bundle button tags the cart (`_compass`) and opens
@@ -60,6 +67,7 @@ npm run dev -- --store <dev-store>.myshopify.com
 ```
 Dev store: import with Source store = globisoft.myshopify.com. Its collection/product ids don't exist on a dev store,
 so results stay empty until you map each answer to this store's collections on the Quizzes page; or use globisoft (deploy like Ribbon, test via an unpublished theme copy).
+A quiz file with `sources` (`dev/magyx-scent-quiz*.json`, or any Export) needs no mapping: import it and its products link by scent number.
 
 ## Tests
 ```bash

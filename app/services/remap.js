@@ -129,3 +129,96 @@ export function applyCards(def, cards, fieldText) {
   if (!Object.keys(subtitles).length && !bundle) return def;
   return { ...def, cards: { subtitles, bundle } };
 }
+
+// ---- the same quiz on another store (def.sources) ----
+// A quiz file carries def.sources = { gid: { type, code, title, handle, skus } } for everything it recommends (written by
+// Export and by dev/*.gen.cjs). On a store where those gids don't exist, the same item is found by what the owner's stores
+// share: the scent number (SKU "469w05", else title "… No. 469"), then SKU, handle, title. Nothing here is per store.
+const SKU_CODE = /^0*(\d{1,4})[wmu](?![a-z])/i; // 469w05, 270m_24; not "50ML-469" (a size, not a scent number)
+const SKU_PLAIN = /^\d{1,4}[wmu]\d{0,3}$/i; // 469w, 469w05 = the regular bottle; 469w05I (Intense) and 469w05-3PK are not
+const TITLE_CODE = /(?:\bNo|\bNr|\bN[°º])\s*\.?\s*(\d{1,4})[a-z]?(?![a-z0-9])/gi;
+const PACK = /\d\s*[x×]\s*\d|\b[x×]\s*\d|\d\s*-?\s*pack\b|\dpk\b/i; // 3 x 50 ml, x 3, 3-pack, …-3PK
+
+// p = { title, skus } → { code: "469" | null, pack, plain }.
+const list = (v) => (Array.isArray(v) ? v : []); // a hand-edited quiz file can hold anything
+export function productKey(p) {
+  const skus = list(p?.skus).filter(Boolean).map(String);
+  let code = null;
+  for (const s of skus) {
+    const m = s.match(SKU_CODE);
+    if (m) { code = String(Number(m[1])); break; }
+  }
+  if (!code) {
+    // "Chanel No. 5 – No. 077": the product's own number is the longest (padded) one, the last on a tie.
+    let best = null;
+    for (const m of String(p?.title || "").matchAll(TITLE_CODE)) if (!best || m[1].length >= best.length) best = m[1];
+    if (best) code = String(Number(best));
+  }
+  return { code, pack: PACK.test(p?.title || "") || skus.some((s) => PACK.test(s)), plain: skus.some((s) => SKU_PLAIN.test(s)) };
+}
+
+const words = (s) => new Set(String(s || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean));
+function overlap(a, b) {
+  const A = words(a), B = words(b);
+  let n = 0;
+  A.forEach((w) => B.has(w) && n++);
+  return n / (A.size + B.size - n || 1);
+}
+const same = (a, b) => !!a && !!b && String(a).toLowerCase() === String(b).toLowerCase();
+const tail = (gid) => Number(String(gid).split("/").pop()) || 0;
+
+// store = { products: [{ id, title, handle, skus }], collections: [{ id, title, handle }] }: what this store sells now.
+// → { map: { fromGid: toGid }, report: { fromGid: "linked" | "picked" | "missing" } } for every id the quiz recommends that has
+// a source entry and isn't this store's own. "picked" = several look-alikes here, the closest one was taken.
+export function linkSources(def, store) {
+  const sources = def?.sources || {};
+  const products = store?.products || [], collections = store?.collections || [];
+  const own = new Set([...products, ...collections].map((x) => x.id));
+  const keyed = products.map((p) => ({ p, k: productKey(p) }));
+  const map = {}, report = {};
+  for (const id of referencedIds(def || {}).keys()) {
+    const src = sources[id];
+    if (!src || typeof src !== "object" || own.has(id)) continue;
+    let found;
+    if (id.includes("/Collection/")) {
+      found = collections.filter((c) => same(c.handle, src.handle));
+      if (!found.length) found = collections.filter((c) => same(c.title, src.title));
+    } else {
+      const sk = productKey(src);
+      const code = src.code != null ? String(Number(src.code)) : sk.code;
+      const skus = list(src.skus).map((s) => String(s).toLowerCase());
+      const sameSku = (x) => list(x.p.skus).some((s) => s && skus.includes(String(s).toLowerCase()));
+      const tiers = [
+        (x) => code && x.k.code === code && x.k.pack === sk.pack,
+        sameSku,
+        (x) => same(x.p.handle, src.handle),
+        (x) => same(x.p.title, src.title),
+      ];
+      let hit = [];
+      for (const t of tiers) if ((hit = keyed.filter(t)).length) break;
+      // Several listings of one scent: the very same SKU first (an Intense stays an Intense), else the regular bottle.
+      if (hit.some(sameSku)) hit = hit.filter(sameSku);
+      else if (hit.some((x) => x.k.plain)) hit = hit.filter((x) => x.k.plain);
+      found = hit.map((x) => x.p);
+    }
+    if (!found.length) { report[id] = "missing"; continue; }
+    found.sort((a, b) => overlap(b.title, src.title) - overlap(a.title, src.title) || tail(a.id) - tail(b.id));
+    map[id] = found[0].id;
+    report[id] = found.length > 1 ? "picked" : "linked";
+  }
+  return { map, report };
+}
+
+// Export: the definition plus a source entry for everything it recommends, so another store can find the same items.
+// items = { gid: { title, handle, skus } } for the ids that exist in this store; ids from elsewhere keep the entry they came with.
+export function withSources(def, items) {
+  const sources = {};
+  for (const id of referencedIds(def).keys()) {
+    const it = items?.[id];
+    if (!it) { if (def.sources?.[id]) sources[id] = def.sources[id]; continue; }
+    const type = id.includes("/Collection/") ? "collection" : "product";
+    const code = type === "product" ? productKey(it).code : null;
+    sources[id] = { type, ...(code ? { code } : {}), title: it.title, handle: it.handle, ...(it.skus?.length ? { skus: it.skus } : {}) };
+  }
+  return { ...def, sources };
+}

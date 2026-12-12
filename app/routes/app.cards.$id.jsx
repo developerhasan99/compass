@@ -3,7 +3,7 @@ import { useFetcher, useLoaderData, useNavigate } from "react-router";
 import { BlockStack, Button, Card, ChoiceList, IndexTable, InlineStack, Page, Text, TextField, Thumbnail } from "@shopify/polaris";
 import { TitleBar, useAppBridge } from "@shopify/app-bridge-react";
 import { authenticate } from "../shopify.server";
-import { getQuiz, productTextFields, publish, resolveCatalog, setCards } from "../services/quizzes.server";
+import { getQuiz, linkQuiz, productTextFields, publish, resolveCatalog, setCards, storeReader } from "../services/quizzes.server";
 import { applyArchetypes, applyRemap } from "../services/remap";
 
 // Result cards of one quiz: the line under each recommended product (store metafields or typed per product)
@@ -13,7 +13,8 @@ export const loader = async ({ request, params }) => {
   const q = await getQuiz(session.shop, params.id);
   const cards = q.cards || {};
   // The live definition (not the draft): these are the products the storefront can show right now.
-  const def = applyArchetypes(applyRemap(q.definition, q.remap), q.archetypes);
+  const { remap } = await linkQuiz(q, q.definition, storeReader(admin)).catch(() => ({ remap: q.remap || {} }));
+  const def = applyArchetypes(applyRemap(q.definition, remap), q.archetypes);
   const [options, catalog] = await Promise.all([
     productTextFields(admin).catch(() => []),
     resolveCatalog(admin, [def], cards.fields || []),

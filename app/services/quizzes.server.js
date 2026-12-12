@@ -1,7 +1,7 @@
 import { Prisma } from "@prisma/client";
 import prisma from "../db.server";
 import { gql } from "./gql.server";
-import { FIELD_RE, applyArchetypes, applyCards, applyRemap, isTextField, metafieldText, quizVariables, referencedIds } from "./remap";
+import { FIELD_RE, applyArchetypes, applyCards, applyRemap, isTextField, linkSources, metafieldText, quizVariables, referencedIds, withSources } from "./remap";
 import { blankQuiz, validate } from "./quiz-builder";
 
 export const listQuizzes = (shop) => prisma.quiz.findMany({ where: { shop }, orderBy: { createdAt: "asc" } });
@@ -80,6 +80,60 @@ export async function setArchetype(shop, id, variableRef, ids) {
   return prisma.quiz.update({ where: { id: q.id }, data: { archetypes } });
 }
 
+// ---- one quiz, any store: find this store's products for a quiz made elsewhere (def.sources, see remap.js) ----
+// On the Online Store now. Not onlineStoreUrl: Shopify leaves that empty for every product while the store has a password page.
+const published = (p) => !!p.publishedAt && new Date(p.publishedAt) <= new Date();
+// What this store sells on the Online Store right now; read once per request (reader) and only when a quiz needs it.
+// ponytail: 2,000 products / 250 collections, page further if a store outgrows that.
+async function storeItems(admin) {
+  const products = [];
+  let after = null;
+  for (let page = 0; page < 20; page++) {
+    const d = await gql(
+      admin,
+      `query($after:String){ products(first:100, after:$after, query:"status:active"){ pageInfo{ hasNextPage endCursor }
+        nodes { id title handle publishedAt variants(first:5){ nodes { sku } } } } }`,
+      { after },
+    );
+    for (const p of d.products.nodes)
+      if (published(p)) products.push({ id: p.id, title: p.title, handle: p.handle, skus: p.variants.nodes.map((v) => v.sku).filter(Boolean) });
+    if (!d.products.pageInfo.hasNextPage) break;
+    after = d.products.pageInfo.endCursor;
+  }
+  const c = await gql(admin, `{ collections(first:250){ nodes { id title handle } } }`);
+  return { products, collections: c.collections.nodes };
+}
+export function storeReader(admin) {
+  let items;
+  return () => (items ||= storeItems(admin));
+}
+
+// The ids one quiz runs with on this store: found automatically from its source entries, the admin's own picks on top.
+// report = { sourceGid: "linked" | "picked" | "missing" }. A quiz without source entries costs no API call.
+export async function linkQuiz(q, def, getStore) {
+  if (!def?.sources || !Object.keys(def.sources).length) return { remap: q.remap || {}, report: {} };
+  const { map, report } = linkSources(def, await getStore());
+  return { remap: { ...map, ...(q.remap || {}) }, report };
+}
+
+// A quiz as a file another store can import: the live definition with this store's ids and a source entry for each.
+export async function exportQuiz(admin, shop, id) {
+  const q = await getQuiz(shop, id);
+  const { remap } = await linkQuiz(q, q.definition, storeReader(admin));
+  const def = applyRemap(q.definition, remap);
+  const ids = [...referencedIds(def).keys()];
+  const items = {};
+  for (let i = 0; i < ids.length; i += 100) {
+    const d = await gql(
+      admin,
+      `query($ids:[ID!]!){ nodes(ids:$ids){ ... on Collection { id title handle } ... on Product { id title handle variants(first:5){ nodes { sku } } } } }`,
+      { ids: ids.slice(i, i + 100) },
+    );
+    for (const n of d.nodes) if (n?.id) items[n.id] = { title: n.title, handle: n.handle, skus: n.variants?.nodes.map((v) => v.sku).filter(Boolean) };
+  }
+  return { name: q.name, json: JSON.stringify(withSources(def, items), null, 1) + "\n" };
+}
+
 // Collections → product ids (collection sort order = tie-break order), products → handles.
 // Used by publish and by the builder preview, so both see the same results.
 // fields ("ns.key"): product metafields to read for the result-card subtitles → fieldText {gid: {"ns.key": text}}.
@@ -92,14 +146,16 @@ export async function resolveCatalog(admin, defs, fields = []) {
     const data = await gql(
       admin,
       `query($ids:[ID!]!){ nodes(ids:$ids){
-        ... on Collection { id products(first:250, sortKey: COLLECTION_DEFAULT){ nodes { id handle title } } }
-        ... on Product { id handle title } } }`,
+        ... on Collection { id products(first:250, sortKey: COLLECTION_DEFAULT){ nodes { id handle title status publishedAt } } }
+        ... on Product { id handle title status publishedAt } } }`,
       { ids: ids.slice(i, i + 100) },
     );
     for (const n of data.nodes) {
       if (!n?.id) continue;
-      for (const p of n.products ? n.products.nodes : [n]) (products[p.id] = p.handle), (titles[p.id] = p.title);
-      if (n.products) collections[n.id] = n.products.nodes.map((p) => p.id);
+      // Only what a shopper can open: a draft, archived or unpublished product would take a result slot and show nothing.
+      const sold = (n.products ? n.products.nodes : [n]).filter((p) => p.status === "ACTIVE" && published(p));
+      for (const p of sold) (products[p.id] = p.handle), (titles[p.id] = p.title);
+      if (n.products) collections[n.id] = sold.map((p) => p.id);
     }
   }
   const fieldText = await readFields(admin, Object.keys(products), fields);
@@ -139,7 +195,13 @@ export async function productTextFields(admin) {
 // Reads `definition` only: builder drafts never reach the storefront until publishDraft.
 export async function publish(admin, shop) {
   // shortcut: no lock; two publishes at the same moment (two admin tabs) can let the older one win. Fine for one admin.
-  const quizzes = (await listQuizzes(shop)).filter((q) => q.publishedAt).map((q) => ({ ...q, definition: applyArchetypes(applyRemap(q.definition, q.remap), q.archetypes) }));
+  const getStore = storeReader(admin);
+  const quizzes = [];
+  for (const q of (await listQuizzes(shop)).filter((x) => x.publishedAt)) {
+    const { remap } = await linkQuiz(q, q.definition, getStore);
+    // Source entries are for the app (matching, export): the storefront never needs them.
+    quizzes.push({ ...q, definition: { ...applyArchetypes(applyRemap(q.definition, remap), q.archetypes), sources: undefined } });
+  }
   const { collections, products } = await resolveCatalog(admin, quizzes.map((q) => q.definition));
   // Per quiz: its own products and fields, so one quiz's subtitles never leak into another's.
   for (const q of quizzes) {

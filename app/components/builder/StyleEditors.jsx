@@ -48,7 +48,9 @@ export function DesignEditor() {
 // The UI strings the storefront renderer uses (compass.js DEFAULTS), per quiz = per language.
 const TEXTS = [
   ["next", "Next button", "Next"],
-  ["x_complete", "Progress ({{percent}} = number)", "{{percent}}% complete"],
+  ["x_of_y", "Question count ({{current}}, {{total}} = numbers)", "{{current}} / {{total}}"],
+  ["x_complete", "Progress, for screen readers ({{percent}} = number)", "{{percent}}% complete"],
+  ["back", "Back button", "Back"],
   ["add_to_cart", "Add to cart", "Add to cart"],
   ["sold_out", "Sold out", "Sold out"],
   ["count_in_cart", "After adding ({{count}} = number)", "{{count}} in cart"],
@@ -56,7 +58,7 @@ const TEXTS = [
   ["retake_quiz", "Retake button", "Retake quiz"],
   ["proceed_to_cart", "Continue to cart", "Continue to cart"],
   ["proceed_to_checkout", "Continue to checkout", "Proceed to checkout"],
-  ["ada_previous_question", "Back button (screen readers)", "Previous question"],
+  ["ada_previous_question", "Back button, for screen readers", "Previous question"],
 ];
 
 export function TextsEditor() {
