@@ -109,6 +109,10 @@
    "value": "{{count}} × 50 ml flaskor utvalda åt dig",
    "category": "general"
   },
+  "you_save": {
+   "value": "Du sparar {{amount}}",
+   "category": "general"
+  },
   "perk_shipping": {
    "value": "Fri frakt",
    "category": "general"

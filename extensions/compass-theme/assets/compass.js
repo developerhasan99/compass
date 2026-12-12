@@ -84,7 +84,7 @@
     analyzing_done_title: "We found your perfect match", analyzing_done_body: "Your match and your set are ready, with a deal reserved for you.",
     analyzing_cta: "Reveal my match",
     match_eyebrow: "Your perfect match", best_match: "Best match", match_pct: "{{percent}}% match",
-    offer_label: "Your set", offer_value: "{{count}} bottles picked for you",
+    offer_label: "Your set", offer_value: "{{count}} bottles picked for you", you_save: "You save {{amount}}",
     perk_shipping: "Free shipping", perk_guarantee: "60-day money-back", perk_guarantee_note: "guarantee",
     perk_gift: "Free mystery gift", perk_gift_note: "in your order",
     reserved_for: "Reserved for", checkout_now: "Check out now",
@@ -554,7 +554,7 @@
   function viewDeal(o) {
     var min = Number(o.offer.timerMinutes) || 0;
     return '<div class="cq-timer cq-deal" role="timer"><span class="cq-timer-label">' + esc(T("offer_label")) + "</span>" +
-      '<p class="cq-cta-price"><strong class="cq-deal-price"></strong></p>' +
+      '<p class="cq-cta-price"><s class="cq-deal-was"></s><strong class="cq-deal-price"></strong></p><span class="cq-deal-save" hidden></span>' +
       '<p class="cq-value-note">' + esc(T("offer_value", { count: o.max })) + '</p><ul class="cq-perks"></ul>' +
       (min ? '<span class="cq-deal-clock"><span class="cq-deal-k">' + esc(T("reserved_for")) + '</span><strong class="cq-timer-clock" aria-hidden="true">' +
         (min < 10 ? "0" : "") + min + ":00.00</strong></span>" : "") +
@@ -588,6 +588,11 @@
       var priceEl = el(".cq-deal-price"), list = el(".cq-perks"), note = el(".cq-timer-note");
       if (!priceEl) return; // results closed meanwhile
       if (price) priceEl.textContent = money(price);
+      var was = v ? Number(v.compare_at_price) : 0, save = el(".cq-deal-save");
+      if (price && was > price) {
+        el(".cq-deal-was").textContent = money(was);
+        if (save) { save.textContent = T("you_save", { amount: money(was - price) }); save.hidden = false; }
+      }
       var pk = perks(o, price);
       if (list) { list.innerHTML = pk.html; list.style.setProperty("--n", String(pk.n)); }
       countdown(pk.gift, note);

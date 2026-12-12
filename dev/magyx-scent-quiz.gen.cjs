@@ -183,7 +183,7 @@ const UI_EN = {
   x_of_y: "{{current}} of {{total}}",
   analyzing_title: D.quiz.analyzingUS.title, analyzing_body: D.quiz.analyzingUS.body,
   analyzing_done_title: D.quiz.analyzingUS.doneTitle, analyzing_done_body: D.quiz.analyzingUS.doneBody, analyzing_cta: D.quiz.analyzingUS.cta,
-  offer_label: "Your scent wardrobe", offer_value: "{{count}} × 50 ml bottles picked for you",
+  offer_label: "Your scent wardrobe", offer_value: "{{count}} × 50 ml bottles picked for you", you_save: "You save {{amount}}",
   pack_title: "Your {{count}} scents", pack_sub: "Tap Swap on any bottle to choose another scent.",
   picker_sub: "Pick another scent for your set.", picker_search: "Search a scent or perfume", picker_empty: "No scents found.",
 };
