@@ -8,6 +8,14 @@ embedded = true
 [build]
 automatically_update_urls_on_dev = true
 
+[network_access]
+allowed_sources = [
+  "https://www.magyx.co",
+  "https://magyx.whop.site",
+  "https://fonts.googleapis.com",
+  "https://fonts.gstatic.com"
+]
+
 [webhooks]
 api_version = "2027-01"
 
