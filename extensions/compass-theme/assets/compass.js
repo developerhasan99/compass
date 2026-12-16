@@ -191,9 +191,10 @@
   }
   function report() {
     if (PREVIEW) return;
-    var s = E.score(quiz, pathAnswers());
+    var answers = pathAnswers();
+    var s = E.score(quiz, answers);
     var body = {
-      id: state.id, quizId: ctx.quizId, marketId: ctx.marketId, path: state.path, answers: pathAnswers(),
+      id: state.id, quizId: ctx.quizId, marketId: ctx.marketId, path: state.path, answers: answers,
       scores: s.scores, tags: s.tags, email: state.email, completed: state.completed, recommended: state.recommended, carted: !!state.carted,
     };
     try {
@@ -301,14 +302,16 @@
     var q = question(ref);
     var btn = null;
     q.blocks.forEach(function (b) { if (b.type === "button") btn = b.preferences && b.preferences.content; });
-    var nextBtn = '<button type="button" class="cq-btn cq-next" data-act="next">' + esc(btn || T("next")) + "</button>";
     var cb = choiceBlock(q), kind = cb ? choiceKind(cb.preferences) : "";
+    var chips = SKIN && kind === "chips";
+    var n = chips && (state.answers[cb.ref] || []).length;
+    var nextBtn = '<button type="button" class="cq-btn cq-next" data-act="next"' + (chips && !n ? " hidden" : "") + '>' + esc(btn || T("next")) + "</button>";
     var actions = needsNext(q) ? nextBtn : "";
-    if (SKIN && kind === "chips") {
+    if (chips) {
       // Count of picks, Continue once something is picked, and a skip link when the question is optional.
-      var p = cb.preferences, n = (state.answers[cb.ref] || []).length;
+      var p = cb.preferences;
       actions = '<div class="cq-actions"><p class="cq-count">' + (n ? esc(T("picked_count", { count: n, max: p.maxSelected || "" })) : "") + "</p>" +
-        (n ? nextBtn : "") +
+        nextBtn +
         (p.optional ? '<button type="button" class="cq-link" data-act="skip">' + esc(T("skip_question")) + "</button>" : "") + "</div>";
     }
     return viewTop(true) + '<div class="cq-body"><div class="cq-question' + (SKIN && kind ? " cq-q-" + kind : "") + '">' +
@@ -790,6 +793,7 @@
   }
 
   function render() {
+    clearTimeout(choose.t);
     if (!root) return;
     if (analyzing && !(state.completed && analyzingPrefs())) analyzing = false;
     root.querySelector(".cq-screen").innerHTML = !state.completed ? viewQuestion() : analyzing ? viewAnalyzing() : viewResults();
@@ -819,14 +823,25 @@
       var i = cur.indexOf(choiceRef);
       if (i >= 0) cur.splice(i, 1);
       else if (cur.length < (p.maxSelected || 99)) cur.push(choiceRef);
-      state.answers[blockRef] = cur;
-      save();
-      render();
     } else {
-      state.answers[blockRef] = [choiceRef];
-      save();
-      if (needsNext(q)) return render();
-      render(); // show the selection, then move on
+      cur = [choiceRef];
+    }
+    state.answers[blockRef] = cur;
+    save();
+    error("");
+    var chips = SKIN && p.multipleSelection;
+    Array.prototype.forEach.call(root.querySelectorAll('[data-act="choose"]'), function (btn) {
+      if (btn.getAttribute("data-block") !== blockRef) return;
+      var on = cur.indexOf(btn.getAttribute("data-choice")) !== -1;
+      btn.setAttribute("aria-pressed", on);
+      if (chips) btn.disabled = !on && cur.length >= (p.maxSelected || 99);
+      else btn.classList.toggle("is-on", on);
+    });
+    if (chips) {
+      root.querySelector(".cq-count").textContent = cur.length ? T("picked_count", { count: cur.length, max: p.maxSelected || "" }) : "";
+      root.querySelector(".cq-next").hidden = !cur.length;
+    }
+    if (!needsNext(q)) {
       clearTimeout(choose.t);
       choose.t = setTimeout(next, 250);
     }
@@ -1005,6 +1020,7 @@
   }
 
   function close() {
+    clearTimeout(choose.t);
     if (!root) return;
     root.classList.remove("is-open");
     document.documentElement.classList.remove("compass-open");

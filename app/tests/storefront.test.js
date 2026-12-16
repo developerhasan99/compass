@@ -23,11 +23,13 @@ function boot({ quiz = sweden, context = {} } = {}) {
   const screen = el();
   const input = el({ value: "" });
   const error = el();
+  const count = el(), next = el(), choices = [];
   const cards = [];
   const root = el({
-    querySelector: (s) => (s === ".cq-screen" ? screen : s === ".cq-input" ? input : s === ".cq-error" ? error : null),
+    querySelector: (s) => (s === ".cq-screen" ? screen : s === ".cq-input" ? input : s === ".cq-error" ? error : s === ".cq-count" ? count : s === ".cq-next" ? next : null),
     // one stub card per element the selector's classes match (".a[data-handle], .b[data-handle]"), with an add button
     querySelectorAll: (s) => {
+      if (s === '[data-act="choose"]') return choices;
       const want = [...s.matchAll(/\.([\w-]+)\[data-handle\]/g)].map((m) => m[1]);
       return [...screen.innerHTML.matchAll(/<div class="([^"]*)" (data-handle="[^"]+"[^>]*)>/g)]
         .filter(([, cls]) => want.some((w) => cls.split(" ").includes(w)))
@@ -65,10 +67,32 @@ function boot({ quiz = sweden, context = {} } = {}) {
   vm.createContext(ctx);
   vm.runInContext(asset("compass-engine.js"), ctx);
   vm.runInContext(asset("compass.js"), ctx);
-  return { C: ctx.Compass, ctx, screen, input, posts, cards, store };
+  return { C: ctx.Compass, ctx, screen, input, posts, cards, store, choices, count, next };
 }
 
 const flush = () => new Promise((r) => setTimeout(r, 0));
+
+test("single choice keeps its question until advance and cancels on close or back", () => {
+  const { C, ctx, screen, posts } = boot();
+  let pending;
+  ctx.setTimeout = (fn) => (pending = fn);
+  ctx.clearTimeout = (fn) => { if (pending === fn) pending = null; };
+  C.open();
+  let paints = 0;
+  Object.defineProperty(screen, "innerHTML", { set() { paints++; } });
+  C.choose(choiceBlock("q-start").ref, "qbcc-male");
+  assert.equal(paints, 0);
+  C.close();
+  assert.equal(pending, null);
+  C.open();
+  C.choose(choiceBlock("q-start").ref, "qbcc-male");
+  pending();
+  assert.equal(paints, 2, "one render on reopen and one on advance");
+  C.choose(choiceBlock("q-m-1").ref, choiceBlock("q-m-1").preferences.choices[0].ref);
+  C.back();
+  assert.equal(pending, null);
+  assert.equal(posts.length, 3, "start, advance and back");
+});
 
 test("men's path: fork, path progress, optional email, results, add to cart with attribution", async () => {
   const { C, screen, posts, cards } = boot();
@@ -295,7 +319,7 @@ test("bundle page: ?compass_bundle preselects the products in the theme's builde
 test("magyx look: logo header, no pill or back on question 1, then 'x av y' pill, chips with a picked counter and skip", () => {
   const ids = new Set(JSON.stringify(magyx).match(/gid:\/\/shopify\/Product\/\d+/g));
   const cat = { collections: {}, products: Object.fromEntries([...ids].map((g, i) => [g, `p${i}`])) };
-  const { ctx, screen } = boot({ quiz: magyx });
+  const { ctx, screen, choices, count, next } = boot({ quiz: magyx });
   ctx.document.getElementById = (id) => ({ textContent: JSON.stringify(id === "compass-quiz" ? magyx : cat) });
   vm.runInContext(asset("compass.js"), ctx);
   const M = ctx.Compass;
@@ -310,14 +334,28 @@ test("magyx look: logo header, no pill or back on question 1, then 'x av y' pill
   assert.equal(M.state().path.at(-1), "q-notes");
   assert.match(screen.innerHTML, /class="cq-q-img"/, "notes photo under the title");
   assert.match(screen.innerHTML, /class="cq-chip"/);
-  assert.doesNotMatch(screen.innerHTML, /data-act="next"/, "Continue only after a pick");
+  assert.match(screen.innerHTML, /data-act="next" hidden/, "Continue only after a pick");
   assert.match(screen.innerHTML, /data-act="skip"[^>]*>Hoppa över frågan</);
   const notes = magyx.questions.find((q) => q.ref === "q-notes").blocks.find((b) => b.preferences?.choices);
   const max = notes.preferences.maxSelected;
+  const before = screen.innerHTML;
+  for (const c of notes.preferences.choices) {
+    choices.push({
+      getAttribute: (key) => key === "data-block" ? notes.ref : c.ref,
+      setAttribute(key, value) { this[key] = String(value); },
+    });
+  }
   notes.preferences.choices.slice(0, max).forEach((c) => M.choose(notes.ref, c.ref));
-  assert.match(screen.innerHTML, new RegExp(`${max} av ${max} valda`));
-  assert.match(screen.innerHTML, /data-act="next"/);
-  assert.equal((screen.innerHTML.match(/class="cq-chip"[^>]*disabled/g) || []).length, notes.preferences.choices.length - max, "the rest fade at the max");
+  assert.equal(screen.innerHTML, before, "selection never replaces the question");
+  assert.equal(count.textContent, `${max} av ${max} valda`);
+  assert.equal(next.hidden, false);
+  assert.equal(choices.filter(c => c.disabled).length, choices.length - max);
+  assert.equal(choices[0]["aria-pressed"], "true");
+  notes.preferences.choices.slice(0, max).forEach((c) => M.choose(notes.ref, c.ref));
+  assert.equal(choices[0]["aria-pressed"], "false");
+  assert.equal(choices.some(c => c.disabled), false);
+  assert.equal(next.hidden, true);
+  assert.equal(count.textContent, "");
 });
 
 test("no skin: TryScent's quiz keeps its old header (no logo, step pill from question 1)", () => {
