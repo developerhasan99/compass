@@ -201,13 +201,11 @@ element is not shown.
   "eligibleIds": ["<gid of every scent whose pid is in set-builder-ids.json>"],
   "offer": {
     "layout": "set", "endsAt": "2026-12-18 23:59:59", "checkout": false, "guarantee": false,
-    "termsUrl": "/policies/refund-policy", "bestSize": ["50", "100", "30"], "more": 6,
-    "firstWhen": { "match": "any", "conditions": [ is(b-su,c-su-no),
-      { "sourceType": "variable", "variableRef": "v-idk", "operator": "gte", "value": 2 } ] } } } }
+    "termsUrl": "/policies/refund-policy", "bestSize": ["50", "100", "30"], "more": 6, "sprintSeconds": 150 } } }
 ```
 `handle` and `endsAt` come from standalone `CFG.setHandle` / `CFG.offerEnd`. NEW keys: `eligibleIds`, `offer.layout`,
 `offer.endsAt`, `offer.checkout`, `offer.termsUrl`, `offer.bestSize`, `offer.more`, `offer.firstWhen` (§2.6).
-(`firstWhen` = standalone "unsure giver": `sure=no` or 2+ don't-know answers on the path; self path can never meet it.)
+(The gift quiz sets no `firstWhen`: its results always open on the perfume match. The renderer still supports it.)
 
 ---
 
@@ -291,8 +289,8 @@ Email block preferences NEW: `consentLabel` → unchecked checkbox under the inp
 ### 2.6 Results: `cards.bundle.offer.layout === "set"` (new view; the classic offer view is untouched)
 Candidates = `E.recommend(..., uncut)` order, minus `gone` (sold out / not sold). Analyzing: `analyzing.auto` reveals
 results when `ms` elapses (no done screen, no button). `state.recommended` = best + set + more (unique).
-DOM order: header (`match_eyebrow`, `match_title` as h1, `profile_pill`), then BEST + SET, or SET + BEST when
-`offer.firstWhen` is met, then guarantee line, more matches, retake link.
+DOM order: header (`match_eyebrow`, `match_title` as h1, `profile_pill`), then BEST + reviews + SET + guarantee line,
+or SET + guarantee line + BEST + reviews when `offer.firstWhen` is met (the gift quiz sets none), then more matches, retake link.
 - **Photo** (best, set tiles, more): the product's own image only. Under the name, tryscent.co's card line `.cq-dmeta`:
   `inspired.image` (the store's already-blurred file, no CSS blur) in a small white box + `inspired_by` + ": " + **name**.
 - **BEST** = first candidate. Badge `match_pct` when match > `matchShowAbove`. Name = `scents[].name` or product title.
@@ -450,9 +448,9 @@ Preview params: `?quiz=sweden|gift-sv|gift-en` (default sweden = today), `&mode=
 Flows, each at 375 and 1440 wide (screenshots to the scratchpad, not the repo), top 7 in `#log` = `FLOW_x` of §4:
 - **A, gift with favourite**: `#quiz-doftguide=gift` → En vän → Feminina → first chip → Jul → Ganska säker → skip email.
   Expect: eyebrow "Bästa matchen för din vän", h1 "För den som älskar <insp>", best = favourite 95%, no pill, no why line,
-  BEST before SET, gift guarantee wording, CTA URL without `compass_checkout`.
+  BEST, reviews, then SET, gift guarantee wording, CTA URL without `compass_checkout`.
 - **B, gift vibe unsure**: `#quiz-doftguide=gift` → Min partner → Maskulina → skip favourite → Vet inte (sc) → Vet inte (mo) →
-  any feel → Födelsedag → Ganska säker → email. Expect SET before BEST (2 idk), no pill (both style answers were
+  any feel → Födelsedag → Ganska säker → email. Expect BEST, reviews, then SET (no firstWhen), no pill (both style answers were
   "Vet inte"), feel labels normal (partner). Repeat with Inte så säker and no idk: SET first too. Repeat with Mamma eller pappa: soft label "Självsäker och karismatisk" on the feel screen.
 - **C, self full path**: `#quiz-doftguide=me` → Feminina → skip → Varm → Lekfull → Mjuk → Lekfull och flörtig →
   notes Vanilj + Mysk → dislike Rökiga → email + tick consent. Expect pill "Varm · Lekfull · Mjuk", why
@@ -515,15 +513,16 @@ results are unchanged: the new questions only carry `customerTags`.
    Back skips auto screens. Used by `q-l-me`, `q-l-gift` (3000 ms) and `q-s3-variety` (5000 ms); the button block stays as fallback.
 2. **Reviews carousel**: `def.reviews = { rating, count, items: [{ stars 1..5, text, name }] }` from
    `dev/magyx-gift-quiz.reviews.json` (`{ sv, en, meta }`, generator copies `reviews[lang]` and fails on a missing language or
-   a broken item). Block `{ type: "reviews" }` on stop screens; on set results right after the guarantee line. Content keys
+   a broken item). Block `{ type: "reviews" }` on stop screens; on set results right after the best match, before the set. Content keys
    `reviews_title`, `reviews_summary` (`{{rating}}`, `{{count}}`). No Trustpilot name, logo or link anywhere.
 3. **Sprint timer**: `cards.bundle.offer.sprintSeconds` (10..3600, here 150) turns the set's clock (same look: minute and
    second cells) into a 2:30 countdown from the moment results first show; kept across a refresh, restarted on a new result. `endsAt` stays for old renderers.
 4. **Swap in the set**: every set tile has a swap button (`data-act="swap"`); the picker offers bundle-eligible scents
    only; the swaps live in `state.setPack` (dropped on Back from results and on a new run) and go to the bundle page.
 
-### 7.3 Set first
-`firstWhen` (any): how sure = no, 2+ "don't know", **ritual = variety**, **blind buy = no / not sure**.
+### 7.3 Results order
+Perfume match first, then the reviews carousel, then the set (with its clock and guarantee line), then more matches.
+`firstWhen` was dropped from the gift quiz (18.12.2026), so no answer moves the set above the match.
 
 ### 7.4 Copy rules the generator enforces
 No em dash, no space before %, no "dupe", "pengarna tillbaka", "money back", "Trustpilot" in anything the storefront shows

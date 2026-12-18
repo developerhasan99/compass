@@ -1075,15 +1075,16 @@ test("reviews block: the cards twice (copy aria-hidden), stars, escaped text, su
   assert.doesNotMatch(b.screen.innerHTML, /cq-reviews-sum/, "no valid rating and count = no summary");
 });
 
-test("set results: reviews with their title sit between the guarantee line and more matches", async () => {
+test("set results: best match, reviews with their title, then the set and its guarantee line, then more matches", async () => {
   const def = giftQuiz();
   def.reviews = REVIEWS;
   const { C, screen } = await bootGift({ def });
   finishSelf(C);
   const h = screen.innerHTML;
   const at = (s) => h.indexOf(s);
-  assert.ok(at('class="cq-guar"') > -1 && at('class="cq-guar"') < at('class="cq-reviews"'));
-  assert.ok(at('class="cq-reviews"') < at('class="cq-h2 cq-more-h"'));
+  assert.ok(at('class="cq-sbest-wrap"') > -1 && at('class="cq-sbest-wrap"') < at('class="cq-reviews"'));
+  assert.ok(at('class="cq-reviews"') < at('class="cq-set"') && at('class="cq-set"') < at('class="cq-guar"'));
+  assert.ok(at('class="cq-guar"') < at('class="cq-h2 cq-more-h"'));
   assert.match(h, /<section class="cq-reviews"><h2 class="cq-h2 cq-reviews-h">What customers say<\/h2><p class="cq-reviews-sum">/);
   const plain = await bootGift();
   finishSelf(plain.C);

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift quiz schema</title>
+<!-- Dev only: draws the quiz map from dev/magyx-gift-quiz.<lang>.json (the file Compass imports). ?lang=sv|en -->
+<style>
+  :root { --ink:#141414; --mute:#6b6b6b; --line:#e6e3de; --bg:#f7f5f2; --card:#fff;
+    --q:#1f4fd6; --stop:#a86b00; --proof:#0f7a4a; --load:#6b3fc9; --mail:#b3261e; --res:#141414; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  header.top { padding:28px 32px 8px; max-width:1360px; margin:0 auto; }
+  h1 { font-size:26px; margin:0 0 4px; letter-spacing:-.01em; }
+  .sub { color:var(--mute); margin:0 0 14px; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; margin:0 0 6px; }
+  .bar a { color:var(--ink); }
+  .lang a { padding:3px 10px; border:1px solid var(--line); border-radius:99px; text-decoration:none; margin-right:4px; background:#fff; }
+  .lang a.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .legend { display:flex; flex-wrap:wrap; gap:6px; }
+  .stats { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 0; }
+  .stat { background:#fff; border:1px solid var(--line); border-radius:10px; padding:8px 12px; }
+  .stat b { font-size:18px; display:block; }
+  .stat span { color:var(--mute); font-size:12px; }
+  main { max-width:1360px; margin:0 auto; padding:8px 32px 48px; }
+  .start { max-width:520px; margin:18px auto 0; }
+  .split { display:flex; justify-content:center; gap:8px; color:var(--mute); font-size:12px; margin:6px 0; }
+  .lanes { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:6px; }
+  .lane h2 { font-size:15px; text-transform:uppercase; letter-spacing:.06em; margin:0 0 2px; }
+  .lane .ln { color:var(--mute); font-size:12px; margin:0 0 12px; }
+  .step { position:relative; background:var(--card); border:1px solid var(--line); border-left:4px solid var(--c, var(--q)); border-radius:10px; padding:12px 14px; }
+  .flow > .step + .step { margin-top:22px; }
+  .flow > .step + .step::before { content:""; position:absolute; left:28px; top:-23px; height:22px; border-left:2px solid #cfcac2; }
+  .n { position:absolute; right:12px; top:10px; color:#b3aea6; font-size:12px; font-variant-numeric:tabular-nums; }
+  .tags { display:flex; flex-wrap:wrap; gap:5px; margin:0 0 6px; }
+  .tag { font-size:11px; font-weight:600; letter-spacing:.02em; padding:2px 8px; border-radius:99px; color:#fff; background:var(--c, var(--q)); }
+  .tag.ghost { background:none; color:var(--mute); border:1px solid var(--line); font-weight:500; }
+  .k-q { --c:var(--q); } .k-stop { --c:var(--stop); } .k-proof { --c:var(--proof); } .k-load { --c:var(--load); } .k-mail { --c:var(--mail); } .k-res { --c:var(--res); }
+  .step h3 { font-size:15px; margin:0 24px 4px 0; }
+  .body { color:#3d3d3d; margin:0 0 6px; font-size:13px; }
+  .opts { display:flex; flex-wrap:wrap; gap:5px; margin:6px 0 2px; padding:0; list-style:none; }
+  .opts li { background:#f2f0ec; border-radius:6px; padding:3px 8px; font-size:12.5px; }
+  .opts li small { color:var(--mute); }
+  details { margin-top:6px; }
+  summary { cursor:pointer; color:var(--mute); font-size:12.5px; }
+  .vars { margin:6px 0 0; padding:0; list-style:none; }
+  .vars > li { border-top:1px dashed var(--line); padding:6px 0; }
+  .vars b { font-size:12.5px; }
+  .when { color:var(--mute); font-size:12px; }
+  .jump { margin:6px 0 0; padding:6px 8px; background:#fff7e6; border-radius:6px; font-size:12.5px; }
+  .jump + .jump { margin-top:4px; }
+  .res { max-width:640px; margin:30px auto 0; }
+  .res > h2 { font-size:15px; text-transform:uppercase; letter-spacing:.06em; margin:0 0 10px; text-align:center; }
+  .sec { display:flex; gap:12px; align-items:flex-start; }
+  .sec .no { flex:0 0 30px; height:30px; border-radius:50%; background:var(--ink); color:#fff; display:grid; place-items:center; font-weight:700; }
+  .sec .step { flex:1; }
+  .flow.results > .step + .step::before, .flow.results > .sec + .sec::before { display:none; }
+  .flow.results > .sec + .sec { margin-top:12px; }
+  .kv { margin:4px 0 0; padding:0; list-style:none; font-size:12.5px; }
+  .kv li { padding:2px 0; }
+  .kv span { color:var(--mute); }
+  .walks { max-width:1360px; margin:36px auto 0; }
+  .walks h2 { font-size:15px; text-transform:uppercase; letter-spacing:.06em; margin:0 0 10px; }
+  .walk { background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:10px; }
+  .walk p { margin:0 0 6px; font-size:12.5px; color:var(--mute); }
+  .chips { display:flex; flex-wrap:wrap; gap:4px; align-items:center; }
+  .chips span { font-size:12px; padding:2px 7px; border-radius:5px; color:#fff; background:var(--c, var(--q)); }
+  .chips i { color:#b3aea6; font-style:normal; }
+  .err { background:#fde8e6; color:var(--mail); padding:12px; border-radius:8px; }
+  @media (max-width: 860px) {
+    header.top, main { padding-left:16px; padding-right:16px; }
+    .lanes { grid-template-columns:1fr; gap:36px; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Gift quiz schema</h1>
+  <p class="sub">Every screen of the quiz, in order, drawn from the quiz file Compass imports. Versions of one screen (by gender, scent profile or who the gift is for) are folded into one card.</p>
+  <div class="bar">
+    <span class="lang"><a href="?lang=en" data-l="en">English</a><a href="?lang=sv" data-l="sv">Svenska</a></span>
+    <span class="legend">
+      <span class="tag k-q">Question</span><span class="tag k-stop">Info stop</span><span class="tag k-proof">Social proof</span>
+      <span class="tag k-load">Loading</span><span class="tag k-mail">Email</span><span class="tag k-res">Results</span>
+    </span>
+    <a id="live" href="#">Open the quiz preview</a>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+<main id="app"><p class="sub">Loading…</p></main>
+<script>
+(function () {
+  "use strict";
+  var LANG = /[?&]lang=sv\b/.test(location.search) ? "sv" : "en";
+  document.querySelector('.lang [data-l="' + LANG + '"]').className = "on";
+  document.getElementById("live").href = "preview.html?quiz=gift-" + LANG + "&mode=inline#quiz";
+  var app = document.getElementById("app");
+
+  var esc = function (s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
+  };
+  var parser = new DOMParser();
+  var text = function (html) {
+    var s = String(html || "").replace(/<\/(p|li|div|h\d)>/gi, "$& "); // keep list items apart
+    return (parser.parseFromString(s, "text/html").body.textContent || "").replace(/\s+/g, " ").trim();
+  };
+  var cut = function (s, n) { return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : s; };
+  // Refs follow q-<family>-<version>: q-fav-gift-f, q-fe-me-m-sporty-clean, q-s1-often. One card per family.
+  var fam = function (ref) { return ref === "results" ? "results" : ref.replace(/^q-/, "").split("-")[0]; };
+  var TOK = { me: "self", gift: "gift", giftsoft: "gift, non-partner wording", f: "feminine", m: "masculine" };
+  var version = function (ref) {
+    var rest = ref.replace(/^q-[^-]+-?/, "");
+    return rest ? rest.split("-").map(function (t) { return TOK[t] || t; }).join(" · ") : "";
+  };
+
+  Promise.all([
+    fetch("magyx-gift-quiz." + LANG + ".json").then(function (r) { if (!r.ok) throw new Error("quiz file " + r.status); return r.json(); }),
+    fetch("magyx-gift-quiz.flows.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+  ]).then(function (res) { draw(res[0].definition || res[0], res[1]); })
+    .catch(function (e) { app.innerHTML = '<p class="err">Could not read the quiz file: ' + esc(e.message) + "</p>"; });
+
+  function draw(def, flows) {
+    var Q = {}, order = [];
+    def.questions.forEach(function (q) { Q[q.ref] = q; order.push(q.ref); });
+    var blockOf = {}, choiceOf = {};
+    def.questions.forEach(function (q) {
+      q.blocks.forEach(function (b) {
+        blockOf[b.ref] = q;
+        ((b.preferences || {}).choices || []).forEach(function (c) { choiceOf[c.ref] = c; });
+      });
+    });
+    var vars = {};
+    (def.variables || []).forEach(function (v) { vars[v.ref] = v.name; });
+
+    var heading = function (q) {
+      var h = q.blocks.filter(function (b) { return b.type === "heading"; }).map(function (b) { return text(b.preferences.content); }).filter(Boolean);
+      return h[h.length - 1] || q.name || q.ref;
+    };
+    var bodyText = function (q) {
+      return q.blocks.filter(function (b) { return b.type === "text"; }).map(function (b) { return text(b.preferences.content); }).join(" ");
+    };
+    var choiceBlock = function (q) { return q.blocks.filter(function (b) { return b.type === "choice"; })[0]; };
+    var kinds = function (q) {
+      var k = [], t = q.blocks.map(function (b) { return b.type; }), auto = (q.preferences || {}).autoMs;
+      if (t.indexOf("input") > -1) k.push("mail");
+      else if (t.indexOf("choice") > -1) k.push("q");
+      else if (!auto) k.push("stop");
+      if (t.indexOf("reviews") > -1) k.push("proof");
+      if (auto) k.push("load");
+      return k;
+    };
+    var KIND = { q: "Question", stop: "Info stop", proof: "Social proof", load: "Loading", mail: "Email" };
+    var cond = function (c, dest) {
+      if (c.sourceType === "questionChoice") {
+        var ch = choiceOf[c.value], q = blockOf[c.blockRef];
+        return "“" + (ch ? ch.label : c.value) + "”" + (q ? " on “" + cut(heading(q), 48) + "”" : "");
+      }
+      if (c.sourceType === "variable") {
+        if (c.variableRef === "v-prof") return "scent profile = " + (version(dest).split(" · ").slice(2).join(" ") || c.value);
+        if (c.variableRef === "v-fav" && c.operator === "gte" && c.value === 1) return "a favourite perfume is picked";
+        if (c.variableRef === "v-idk" && c.operator === "gte") return c.value + "+ “Don't know” answers";
+        return (vars[c.variableRef] || c.variableRef) + " " + ({ gte: "≥", lte: "≤", eq: "=", gt: ">", lt: "<" }[c.operator] || c.operator) + " " + c.value;
+      }
+      return JSON.stringify(c);
+    };
+    var edges = function (ref) {
+      var L = Q[ref].logic || {}, out = [];
+      (L.jumpLogic || []).forEach(function (r) { out.push({ to: r.destinationRef, when: (r.conditions || []).map(function (c) { return cond(c, r.destinationRef); }).join(" and ") }); });
+      if (L.defaultDestinationRef) out.push({ to: L.defaultDestinationRef, when: "" });
+      return out;
+    };
+
+    // fewest and most screens from a ref to the results (the graph has no loops)
+    var memo = {};
+    var span = function (ref) {
+      if (ref === "results") return [0, 0];
+      if (memo[ref]) return memo[ref];
+      memo[ref] = [Infinity, 0];
+      var lo = Infinity, hi = 0;
+      edges(ref).forEach(function (e) { var s = span(e.to); lo = Math.min(lo, s[0] + 1); hi = Math.max(hi, s[1] + 1); });
+      return (memo[ref] = [lo, hi]);
+    };
+
+    // lanes: one per way out of the first screen
+    var first = def.questions[0], fb = choiceBlock(first), firstOut = edges(first.ref);
+    var used = {};
+    firstOut.forEach(function (e) { if (e.when) Q[first.ref].logic.jumpLogic.forEach(function (r) { r.conditions.forEach(function (c) { used[c.value] = 1; }); }); });
+    var lanes = firstOut.map(function (e) {
+      var label = e.when ? e.when.replace(/ on “.*$/, "") : (fb ? fb.preferences.choices.filter(function (c) { return !used[c.ref]; }).map(function (c) { return "“" + c.label + "”"; }).join(" / ") : "otherwise");
+      return { start: e.to, label: label };
+    });
+    // gift lane first
+    lanes.sort(function (a, b) { return (/gift|present/i.test(b.label) ? 1 : 0) - (/gift|present/i.test(a.label) ? 1 : 0); });
+
+    var lane = function (start) {
+      var seen = {}, queue = [start], nodes = [];
+      while (queue.length) {
+        var r = queue.shift();
+        if (seen[r] || r === "results" || !Q[r]) continue;
+        seen[r] = 1; nodes.push(r);
+        edges(r).forEach(function (e) { queue.push(e.to); });
+      }
+      // families in topological order (ties: first seen)
+      var fams = [], members = {}, inc = {}, out = {};
+      nodes.sort(function (a, b) { return order.indexOf(a) - order.indexOf(b); }); // versions in file order
+      nodes.forEach(function (r) { var f = fam(r); if (!members[f]) { members[f] = []; fams.push(f); inc[f] = {}; out[f] = {}; } members[f].push(r); });
+      nodes.forEach(function (r) { edges(r).forEach(function (e) { var a = fam(r), b = fam(e.to); if (a !== b && members[b]) { out[a][b] = 1; inc[b][a] = 1; } }); });
+      var sorted = [], left = fams.slice();
+      while (left.length) {
+        var i = 0;
+        for (var j = 0; j < left.length; j++) if (!Object.keys(inc[left[j]]).some(function (p) { return left.indexOf(p) > -1; })) { i = j; break; }
+        sorted.push(left.splice(i, 1)[0]);
+      }
+      // incoming conditions per node, from inside the lane
+      var into = {};
+      nodes.forEach(function (r) { edges(r).forEach(function (e) { (into[e.to] = into[e.to] || []).push(e.when); }); });
+      return { fams: sorted, members: members, into: into, span: span(start) };
+    };
+
+    var optsHtml = function (q, limit) {
+      var b = choiceBlock(q);
+      if (!b) return "";
+      var cs = b.preferences.choices || [], show = cs.slice(0, limit);
+      var li = function (c) { return "<li>" + esc(c.label) + (c.description ? " <small>" + esc(c.description) + "</small>" : "") + "</li>"; };
+      return '<ul class="opts">' + show.map(li).join("") + "</ul>" +
+        (cs.length > limit ? "<details><summary>+" + (cs.length - limit) + " more options</summary><ul class=\"opts\">" + cs.slice(limit).map(li).join("") + "</ul></details>" : "");
+    };
+    var formatTag = function (q) {
+      var b = choiceBlock(q), t = [];
+      if (b) {
+        t.push(b.preferences.multipleSelection ? "multi-select" : "single choice");
+        if (b.preferences.type === "picture_choice") t.push("pictures");
+        t.push(b.preferences.choices.length + " options");
+      }
+      var auto = (q.preferences || {}).autoMs;
+      if (auto) t.push("auto " + auto / 1000 + " s");
+      if (q.blocks.some(function (b) { return b.type === "input" && b.preferences.optional; })) t.push("optional, can skip");
+      return t.map(function (x) { return '<span class="tag ghost">' + esc(x) + "</span>"; }).join("");
+    };
+    var sameOpts = function (refs) {
+      var key = function (r) { var b = choiceBlock(Q[r]); return b ? b.preferences.choices.map(function (c) { return c.label; }).join("|") : ""; };
+      return refs.every(function (r) { return key(r) === key(refs[0]); });
+    };
+
+    var stepNo = 0;
+    var card = function (L, f, idx) {
+      var refs = L.members[f], q0 = Q[refs[0]], ks = {};
+      refs.forEach(function (r) { kinds(Q[r]).forEach(function (k) { ks[k] = 1; }); });
+      var kl = Object.keys(ks), main = kl[0];
+      var heads = refs.map(function (r) { return heading(Q[r]); }), oneHead = heads.every(function (h) { return h === heads[0]; });
+      var body = bodyText(q0);
+      var h = '<div class="step k-' + main + '"><span class="n">' + (idx + 1) + "</span>" +
+        '<div class="tags">' + kl.map(function (k) { return '<span class="tag k-' + k + '">' + KIND[k] + "</span>"; }).join("") + formatTag(q0) + "</div>" +
+        "<h3>" + esc(heads[0]) + "</h3>" + (body ? '<p class="body">' + esc(cut(body, 240)) + "</p>" : "");
+      if (refs.length === 1 || sameOpts(refs)) h += optsHtml(q0, 12);
+      if (refs.length > 1) {
+        var diff = !oneHead || !sameOpts(refs) || refs.some(function (r) { return bodyText(Q[r]) !== body; });
+        h += "<details" + (refs.length <= 3 ? " open" : "") + "><summary>" + refs.length + " versions" + (diff ? " (wording or options differ)" : "") + "</summary><ul class=\"vars\">" +
+          refs.map(function (r) {
+            var w = (L.into[r] || []).filter(function (x, i, a) { return a.indexOf(x) === i; });
+            var whenTxt = w.length ? w.map(function (x) { return x || "otherwise"; }).join(" · or · ") : "";
+            return "<li><b>" + esc(version(r) || r) + "</b>" + (whenTxt ? ' <span class="when">when ' + esc(whenTxt) + "</span>" : "") +
+              (heading(Q[r]) !== heads[0] ? "<div>" + esc(heading(Q[r])) + "</div>" : "") +
+              (bodyText(Q[r]) !== body && bodyText(Q[r]) ? '<div class="when">' + esc(cut(bodyText(Q[r]), 200)) + "</div>" : "") +
+              (sameOpts(refs) ? "" : optsHtml(Q[r], 8)) + "</li>";
+          }).join("") + "</ul></details>";
+      }
+      // jumps past the next card, grouped by target: a version that never reaches the next card is one line
+      var next = L.fams[idx + 1], byTarget = {}, tOrder = [];
+      refs.forEach(function (r) {
+        var es = edges(r), skip = es.filter(function (e) { var t = fam(e.to); return t !== next && t !== f && !(e.to === "results" && !next); });
+        if (!skip.length) return;
+        var t0 = fam(skip[0].to), all = skip.length === es.length && skip.every(function (e) { return fam(e.to) === t0; });
+        (all ? [{ to: skip[0].to, line: refs.length > 1 ? "the " + version(r) + " version" : "always" }] : skip.map(function (e) { return { to: e.to, line: e.when }; }))
+          .forEach(function (x) {
+            var t = fam(x.to);
+            if (!byTarget[t]) { byTarget[t] = { to: x.to, lines: [] }; tOrder.push(t); }
+            if (byTarget[t].lines.indexOf(x.line) < 0) byTarget[t].lines.push(x.line);
+          });
+      });
+      tOrder.forEach(function (t) {
+        var x = byTarget[t], name = x.to === "results" ? "the results" : "“" + cut(heading(Q[x.to]), 50) + "”";
+        h += '<p class="jump">Skips to ' + esc(name) + ": " + esc(x.lines.join("; or ")) + "</p>";
+      });
+      return h + "</div>";
+    };
+
+    var C = def.content || {};
+    var val = function (k, gift) {
+      var c = C[k];
+      if (!c) return "";
+      if (gift) {
+        var v = (c.variants || []).filter(function (x) { return x.when.conditions.some(function (y) { return y.value === "c-start-gift"; }); })[0];
+        if (v) return v.value;
+      }
+      return c.value;
+    };
+    var both = function (k) {
+      var a = val(k, false), b = val(k, true);
+      return a === b ? "“" + a + "”" : "Self: “" + a + "” · Gift: “" + b + "”";
+    };
+    var B = (def.cards || {}).bundle || {}, O = B.offer || {}, R = def.reviews || {};
+    var secs = O.sprintSeconds ? Math.floor(O.sprintSeconds / 60) + ":" + ("0" + (O.sprintSeconds % 60)).slice(-2) : "";
+    var an = ((def.results || [])[0] || {}).preferences || {};
+    var sec = function (n, kind, title, rows) {
+      return '<div class="sec"><span class="no">' + n + '</span><div class="step k-' + kind + '"><h3>' + esc(title) + '</h3><ul class="kv">' +
+        rows.filter(function (r) { return r[1]; }).map(function (r) { return "<li><span>" + esc(r[0]) + ":</span> " + esc(r[1]) + "</li>"; }).join("") + "</ul></div></div>";
+    };
+    var results = '<section class="res"><h2>Results page, top to bottom</h2>' +
+      (an.analyzing ? '<p class="sub" style="text-align:center">After the email screen: “' + esc(val("analyzing_title")) + "” for " + an.analyzing.ms / 1000 + " s, then the results open by themselves.</p>" : "") +
+      '<div class="flow results">' +
+      sec(1, "res", "Perfume match", [["Eyebrow", both("match_eyebrow")], ["Title", both("match_title").replace(/\{\{inspired\}\}/g, "<favourite>")],
+        ["Card", "product photo, match %, “" + val("inspired_by") + ": <original>” line with the blurred designer bottle, scent notes, size buttons, add to cart"],
+        ["Picked from", (def.scents || []).length + " scents"]]) +
+      sec(2, "proof", "Social proof", [["Title", both("reviews_title")], ["Summary", String(val("reviews_summary")).replace("{{rating}}", R.rating).replace("{{count}}", R.count)],
+        ["Carousel", (R.items || []).length + " reviews, scrolling"]]) +
+      sec(3, "stop", "Bundle", [["Title", both("set_title")], ["Sub", both("set_sub")],
+        ["Offer", (B.max || "?") + " × 50 ml (" + B.handle + "), price and saving from the bundle product"],
+        ["Clock", secs ? "“" + val("ends_in") + "” " + secs + " countdown from the moment results show" : (O.endsAt ? "until " + O.endsAt : "")],
+        ["Tiles", "each with a swap button; " + (B.eligibleIds || []).length + " scents can go in the set"],
+        ["Button", "“" + String(val("set_cta")).replace("{{count}}", B.max) + "”"], ["Under it", both("guarantee_line")]]) +
+      sec(4, "q", "More matches", [["Title", both("more_title")], ["Cards", (O.more || 0) + " more scents with add to cart"]]) +
+      sec(5, "q", "Retake link", [["Text", "“" + val("retake_quiz") + "”"]]) +
+      (O.firstWhen ? '<p class="jump">The bundle moves above the match when ' + esc(O.firstWhen.conditions.map(function (c) { return cond(c, ""); }).join(" or ")) + ".</p>" : "") +
+      "</div></section>";
+
+    var startCard = '<div class="start"><div class="flow">' +
+      '<div class="step k-q"><span class="n">1</span><div class="tags"><span class="tag k-q">Question</span>' + formatTag(first) + "</div><h3>" + esc(heading(first)) + "</h3>" +
+      (bodyText(first) ? '<p class="body">' + esc(bodyText(first)) + "</p>" : "") + optsHtml(first, 12) + "</div></div></div>";
+    var Ls = lanes.map(function (l) { return { label: l.label, L: lane(l.start) }; });
+    var html = startCard + '<div class="split">splits into</div><div class="lanes">' + Ls.map(function (x) {
+      return '<section class="lane"><h2>' + esc(x.label) + '</h2><p class="ln">' + x.L.fams.length + " steps · " + (x.L.span[0] + 1) + "–" + (x.L.span[1] + 1) +
+        " screens on one run, counting the first</p><div class=\"flow\">" + x.L.fams.map(function (f, i) { return card(x.L, f, i); }).join("") + "</div></section>";
+    }).join("") + "</div>" + results;
+
+    if (flows) {
+      html += '<section class="walks"><h2>Example walks (from the generator’s test flows)</h2>' + Object.keys(flows).map(function (k) {
+        var w = flows[k], st = w.state || {};
+        return '<div class="walk"><p><b>' + esc(k) + "</b> · " + esc(Object.keys(st).map(function (s) { return s + "=" + (typeof st[s] === "object" ? JSON.stringify(st[s]) : st[s]); }).join(", ")) + '</p><div class="chips">' +
+          (w.path || []).map(function (r) { return Q[r] ? '<span class="k-' + (kinds(Q[r]).indexOf("load") > -1 ? "load" : kinds(Q[r])[0]) + '" title="' + esc(r) + '">' + esc(cut(heading(Q[r]), 34)) + "</span>" : ""; }).join("<i>›</i>") + "<i>›</i><span class=\"k-res\">Results</span></div></div>";
+      }).join("") + "</section>";
+    }
+    app.innerHTML = html;
+
+    var n = function (k) { return def.questions.filter(function (q) { return kinds(q).indexOf(k) > -1; }).length; };
+    document.getElementById("stats").innerHTML = [
+      [def.questions.length, "screens in the file"], [n("q"), "question screens"], [n("stop") + n("proof") - def.questions.filter(function (q) { var k = kinds(q); return k.indexOf("stop") > -1 && k.indexOf("proof") > -1; }).length, "info and proof stops"],
+      [n("load"), "loading screens"], [(def.scents || []).length, "scents ranked"], [R.rating ? R.rating + " · " + R.count : "", "review score · count"],
+    ].filter(function (s) { return s[0] !== ""; }).map(function (s) { return '<div class="stat"><b>' + esc(s[0]) + "</b><span>" + esc(s[1]) + "</span></div>"; }).join("");
+  }
+})();
+</script>
+</body>
+</html>

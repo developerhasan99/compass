@@ -929,7 +929,7 @@
 
   // ---- set results (cards.bundle.offer.layout "set"): best match with size pills and add to cart, the set as one offer
   // (save %, a clock to offer.endsAt then to each local midnight, CTA to the bundle page), the guarantee line with its
-  // terms link, more matches. Order: best then set, or set first when offer.firstWhen is met. ----
+  // terms link, more matches. Order: best + reviews, then set + guarantee; set first when offer.firstWhen is met. ----
   function setOn() {
     var b = bundleOffer();
     return !!(b && b.offer && b.offer.layout === "set");
@@ -976,13 +976,14 @@
     var first = !!(x.firstWhen && E.ruleMet(x.firstWhen, answers, E.score(quiz, answers)));
     var terms = typeof x.termsUrl === "string" && /^\/[A-Za-z0-9_\/-]{1,100}$/.test(x.termsUrl) ? x.termsUrl : "";
     var line = T("guarantee_line"), link = terms ? T("terms_link") : "", more = T("more_title");
+    // the guarantee line belongs to the set; reviews follow the best match, so the set comes after the proof
+    set += line || link ? '<p class="cq-guar">' + ICON.guarantee + "<span>" + esc(line) + (link ? (line ? " " : "") + '<a href="' + esc(terms) +
+      '" target="_blank" rel="noopener">' + esc(link) + "</a>" : "") + "</span></p>" : "";
+    best += viewReviews(true);
     return viewTop(false) + '<div class="cq-body"><div class="cq-results cq-setres">' +
       '<header class="cq-set-head">' + (eyebrow ? '<p class="cq-eyebrow">' + esc(eyebrow) + "</p>" : "") +
       (title ? '<h1 class="cq-title">' + esc(title) + "</h1>" : "") + (pill ? '<span class="cq-set-pill">' + esc(pill) + "</span>" : "") + "</header>" +
       (first ? set + best : best + set) +
-      (line || link ? '<p class="cq-guar">' + ICON.guarantee + "<span>" + esc(line) + (link ? (line ? " " : "") + '<a href="' + esc(terms) +
-        '" target="_blank" rel="noopener">' + esc(link) + "</a>" : "") + "</span></p>" : "") +
-      viewReviews(true) +
       (parts.more.length ? (more ? '<h2 class="cq-h2 cq-more-h">' + esc(more) + "</h2>" : "") +
         '<div class="cq-more">' + parts.more.map(function (g) { return slot("cq-smore", g); }).join("") + "</div>" : "") +
       '<p class="cq-retake"><button type="button" class="cq-link" data-act="retake">' + esc(T("retake_quiz")) + "</button></p></div></div>";

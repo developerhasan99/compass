@@ -190,17 +190,8 @@ for (const [lang, def] of Object.entries(DEFS)) {
     for (const k of [".cq-question{animation:cq-in", ".mx-ic{", ".mx-tick", "prefers-reduced-motion"]) assert.ok(css.includes(k), k);
   });
 
-  test(`${lang}: set first (firstWhen) also for ritual variety and blind-buy no / not sure`, () => {
-    const o = def.cards.bundle.offer;
-    const first = (a) => E.ruleMet(o.firstWhen, a, E.score(def, a));
-    assert.equal(first({ "b-rit": ["c-rit-variety"] }), true);
-    assert.equal(first({ "b-rit": ["c-rit-signature"] }), false);
-    assert.equal(first({ "b-rit": ["c-rit-unsure"] }), false);
-    assert.equal(first({ "b-bb": ["c-bb-no"] }), true);
-    assert.equal(first({ "b-bb": ["c-bb-idk"] }), true);
-    assert.equal(first({ "b-bb": ["c-bb-yes"] }), false);
-    assert.equal(first({ "b-su": ["c-su-no"] }), true, "existing condition kept");
-    assert.equal(first({ "b-su": ["c-su-yes"], "b-bb": ["c-bb-yes"] }), false);
+  test(`${lang}: no firstWhen, so the perfume match always leads the results`, () => {
+    assert.equal(def.cards.bundle.offer.firstWhen, undefined);
   });
 }
 

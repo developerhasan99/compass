@@ -471,8 +471,7 @@ function build(lang) {
         offer: {
           layout: "set", endsAt: CFG.offerEnd, checkout: false, guarantee: false, termsUrl: "/policies/refund-policy",
           bestSize: ["50", "100", "30"], more: 6, // standalone defaultSize() order; 6 more matches
-          // set first: unsure giver, 2+ "don't know", wants variety, or would not blind-buy / isn't sure
-          firstWhen: { match: "any", conditions: [is("b-su", "c-su-no"), variable("v-idk", "gte", 2), is("b-rit", "c-rit-variety"), is("b-bb", "c-bb-no"), is("b-bb", "c-bb-idk")] },
+          // no firstWhen: the perfume match always leads, then reviews, then the set (Adrian, 18.12.2026)
           sprintSeconds: 150, // contract §7.3: 2:30 sprint clock from the moment results show; old renderers keep endsAt
         },
       },
