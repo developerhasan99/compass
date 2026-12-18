@@ -4,8 +4,9 @@ import { Badge, BlockStack, Button, Card, Checkbox, Divider, EmptyState, IndexTa
 import { TitleBar, useAppBridge } from "@shopify/app-bridge-react";
 import { authenticate } from "../shopify.server";
 import { gql } from "../services/gql.server";
-import { assignMarket, createQuiz, deleteQuiz, duplicateQuiz, exportQuiz, importFile, importRevenueHunt, linkQuiz, listQuizzes, publish, setArchetype, setLeads, setRemap, storeReader } from "../services/quizzes.server";
+import { assignMarket, createQuiz, deleteQuiz, duplicateQuiz, exportQuiz, importFile, importRevenueHunt, linkQuiz, listQuizzes, publish, setArchetype, setHandleAndPublish, setLeads, setRemap, storeReader } from "../services/quizzes.server";
 import { quizVariables, referencedIds } from "../services/remap";
+import { choiceBlock } from "../services/quiz-builder";
 
 export const loader = async ({ request }) => {
   const { admin, session } = await authenticate.admin(request);
@@ -36,6 +37,9 @@ export const loader = async ({ request }) => {
       questions: q.definition.questions?.length ?? 0,
       hasDraft: !!q.draft,
       published: !!q.publishedAt,
+      handle: q.handle || "",
+      // First-question answers a link can pre-pick (#quiz-<handle>=<link>), from the published version.
+      linkKeys: (choiceBlock(q.definition.questions?.[0])?.preferences?.choices || []).map((c) => c.link).filter((l) => typeof l === "string" && /^[a-z0-9-]{1,32}$/.test(l)),
       updatedAt: q.updatedAt,
       // Unmapped + not in this store = the quiz recommends nothing for that answer.
       refs: refs[i].map((r) => ({ ...r, type: r.id.includes("/Product/") ? "product" : "collection", title: titles[r.to || r.id] || null })),
@@ -60,7 +64,10 @@ export const action = async ({ request }) => {
     // New and copied quizzes have no market yet, so the storefront is unchanged: open the builder, no publish.
     if (intent === "create") return { ok: true, open: (await createQuiz(session.shop, form.get("name"))).id };
     if (intent === "duplicate") return { ok: true, open: (await duplicateQuiz(session.shop, form.get("id"))).id };
-    if (intent === "importFile") return { ok: true, open: (await importFile(session.shop, String(form.get("json") || ""))).id };
+    if (intent === "importFile") {
+      const { quiz, updated } = await importFile(session.shop, String(form.get("json") || ""));
+      return { ok: true, open: quiz.id, message: updated ? `This file updated the draft of "${quiz.name}" (same link). Publish it in the builder.` : "" };
+    }
     if (intent === "export") return { ok: true, file: await exportQuiz(admin, session.shop, form.get("id")) };
     if (intent === "import") {
       const from = String(form.get("from") || "").trim().toLowerCase();
@@ -72,12 +79,44 @@ export const action = async ({ request }) => {
     else if (intent === "archetype") await setArchetype(session.shop, form.get("id"), String(form.get("ref")), JSON.parse(String(form.get("ids") || "[]")));
     else if (intent === "remap") await setRemap(session.shop, form.get("id"), String(form.get("from")), String(form.get("to") || ""));
     // Any change reaches the storefront only through publish, so always republish.
-    const r = await publish(admin, session.shop);
-    return { ok: true, message: `Published ${r.quizzes} quiz(zes)` };
+    const r = intent === "handle" ? await setHandleAndPublish(admin, session.shop, form.get("id"), form.get("handle")) : await publish(admin, session.shop);
+    return { ok: true, message: `Published ${r.quizzes} quiz(zes) (storefront index ${Math.ceil(r.bytes / 1000)} KB of 125)` };
   } catch (e) {
     return { ok: false, message: e.message };
   }
 };
+
+// Link handle: opens this quiz on its own links (#quiz-<handle>), next to the market quiz that #quiz opens.
+function HandleField({ quiz, busy, onSave }) {
+  const [value, setValue] = useState(quiz.handle);
+  const clean = value.trim().toLowerCase();
+  const valid = !clean || /^[a-z0-9][a-z0-9-]{0,40}$/.test(clean);
+  const links = quiz.handle ? [`#quiz-${quiz.handle}`, ...quiz.linkKeys.map((k) => `#quiz-${quiz.handle}=${k}`)] : [];
+  return (
+    <BlockStack gap="100">
+      <InlineStack gap="200" blockAlign="end">
+        <div style={{ flex: 1 }}>
+          <TextField
+            label="Link handle"
+            value={value}
+            onChange={setValue}
+            autoComplete="off"
+            placeholder="e.g. doftguide"
+            error={valid ? undefined : "Lowercase letters, numbers and dashes only"}
+            helpText={quiz.published ? "Opens this quiz on links ending in #quiz-<handle>, next to the market quiz. Empty = no link. Saving republishes." : "Publish the quiz in the builder before its link works."}
+          />
+        </div>
+        <Button loading={busy} disabled={!valid || clean === quiz.handle} onClick={() => onSave(clean)}>Save link</Button>
+      </InlineStack>
+      {links.length > 0 && (
+        <InlineStack gap="200" blockAlign="center">
+          <Text as="span" tone="subdued">Links:</Text>
+          {links.map((l) => <Badge key={l}>{l}</Badge>)}
+        </InlineStack>
+      )}
+    </BlockStack>
+  );
+}
 
 export default function Quizzes() {
   const { quizzes, markets } = useLoaderData();
@@ -102,6 +141,7 @@ export default function Quizzes() {
 
   useEffect(() => {
     if (fetcher.data?.open) {
+      if (fetcher.data.message) shopify.toast.show(fetcher.data.message);
       navigate(`/app/quizzes/${fetcher.data.open}`);
       return;
     }
@@ -231,7 +271,9 @@ export default function Quizzes() {
         {quizzes.map((q) => (
           <Card key={`${q.id}-leads`}>
             <BlockStack gap="300">
-              <Text as="h2" variant="headingMd">{q.name}: leads and archetypes</Text>
+              <Text as="h2" variant="headingMd">{q.name}: link, leads and archetypes</Text>
+              <HandleField key={`${q.id}:${q.handle}`} quiz={q} busy={busy} onSave={(handle) => submit({ intent: "handle", id: q.id, handle })} />
+              <Divider />
               <Checkbox
                 label="Send quiz emails to Shopify customers"
                 helpText="On the results page, the email becomes a customer (or an existing one is found) with the answer tags and quiz-lead."
@@ -241,7 +283,7 @@ export default function Quizzes() {
               />
               <Checkbox
                 label="Also subscribe them to email marketing"
-                helpText="Uses the email step's consent setting (from RevenueHunt); if the step doesn't ask for consent, nobody is subscribed. Customers who unsubscribed are never changed."
+                helpText="An email step with a consent checkbox subscribes only visitors who tick it. Without a checkbox it uses the step's consent setting (from RevenueHunt); if the step doesn't ask for consent, nobody is subscribed. Customers who unsubscribed are never changed."
                 checked={q.subscribeLeads}
                 disabled={busy || !q.pushLeads}
                 onChange={(v) => submit({ intent: "leads", id: q.id, push: "true", subscribe: String(v) })}

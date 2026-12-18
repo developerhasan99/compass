@@ -14,11 +14,14 @@ const catalog = {
 };
 const choiceBlock = (ref) => sweden.questions.find((q) => q.ref === ref).blocks.find((b) => b.preferences?.choices);
 
-function boot({ quiz = sweden, context = {} } = {}) {
+// links: #compass-links; market: #compass-quiz when it differs from `quiz` (null = no element); parts: extra elements
+// root.querySelector finds; all: extra lists root.querySelectorAll finds; routes(url, opts): a fake response or undefined.
+function boot({ quiz = sweden, context = {}, links = null, market, cat = catalog, hash = "", parts = {}, all = {}, routes = () => undefined, globals = {} } = {}) {
   const posts = [];
+  const listeners = {}, docListeners = {}, timers = [], intervals = [];
   const el = (extra = {}) => ({
     innerHTML: "", textContent: "", style: { setProperty() {} }, classList: { add() {}, remove() {} },
-    setAttribute() {}, getAttribute() { return null; }, addEventListener() {}, appendChild() {}, ...extra,
+    setAttribute() {}, getAttribute() { return null; }, addEventListener: (t, fn) => (listeners[t] = fn), appendChild() {}, ...extra,
   });
   const screen = el();
   const input = el({ value: "" });
@@ -26,9 +29,10 @@ function boot({ quiz = sweden, context = {} } = {}) {
   const count = el(), next = el(), choices = [];
   const cards = [];
   const root = el({
-    querySelector: (s) => (s === ".cq-screen" ? screen : s === ".cq-input" ? input : s === ".cq-error" ? error : s === ".cq-count" ? count : s === ".cq-next" ? next : null),
+    querySelector: (s) => (s in parts ? parts[s] : s === ".cq-screen" ? screen : s === ".cq-input" ? input : s === ".cq-error" ? error : s === ".cq-count" ? count : s === ".cq-next" ? next : null),
     // one stub card per element the selector's classes match (".a[data-handle], .b[data-handle]"), with an add button
     querySelectorAll: (s) => {
+      if (s in all) return all[s];
       if (s === '[data-act="choose"]') return choices;
       const want = [...s.matchAll(/\.([\w-]+)\[data-handle\]/g)].map((m) => m[1]);
       return [...screen.innerHTML.matchAll(/<div class="([^"]*)" (data-handle="[^"]+"[^>]*)>/g)]
@@ -45,6 +49,8 @@ function boot({ quiz = sweden, context = {} } = {}) {
   });
   const fetch = async (url, opts = {}) => {
     posts.push({ url, body: opts.body ? JSON.parse(opts.body) : null });
+    const routed = routes(url, opts);
+    if (routed !== undefined) return routed;
     const m = url.match(/products\/(h\d)\.js$/);
     const json = m ? { title: m[1], featured_image: "//cdn/x.jpg", variants: [{ id: 999, title: "30ml", price: 16999, compare_at_price: 34900, available: true }] } : {};
     return { ok: true, json: async () => json };
@@ -53,21 +59,30 @@ function boot({ quiz = sweden, context = {} } = {}) {
   const ctx = {
     CompassContext: { quizId: "q1", marketId: "gid://shopify/Market/1", locale: "sv-SE", currency: "SEK", root: "/sv-se", endpoint: "/apps/compass/event", ...context },
     document: {
-      getElementById: (id) => ({ textContent: JSON.stringify(id === "compass-quiz" ? quiz : catalog) }),
+      getElementById: (id) => {
+        if (id === "compass-links") return links ? { textContent: JSON.stringify(links) } : null;
+        if (id === "compass-quiz") return market === null ? null : { textContent: JSON.stringify(market === undefined ? quiz : market) };
+        return { textContent: JSON.stringify(cat) };
+      },
       createElement: () => root,
-      addEventListener() {}, dispatchEvent() {},
+      addEventListener: (t, fn) => (docListeners[t] = fn), dispatchEvent() {},
       body: { appendChild() {} }, documentElement: { classList: { add() {}, remove() {} } },
     },
     localStorage: { getItem: (k) => store[k] ?? null, setItem: (k, v) => (store[k] = v) },
-    location: { hash: "", pathname: "/", search: context.search || "", href: "" },
-    fetch, setTimeout: (fn) => fn(), clearTimeout() {}, Intl, CustomEvent: class { constructor(t, o) { this.type = t; this.detail = o?.detail; } },
+    location: { hash, pathname: "/", search: context.search || "", href: "" },
+    history: { replaceState(a, b, url) { const i = url.indexOf("#"); ctx.location.hash = i < 0 ? "" : url.slice(i); ctx.replaced = url; } },
+    // short delays (auto-advance) run at once; long ones (the 10 s file timeout, toasts) wait in `timers`
+    fetch, setTimeout: (fn, ms) => (ms >= 1000 ? timers.push(fn) : fn()), clearTimeout() {},
+    setInterval: (fn) => intervals.push(fn), clearInterval: (i) => { if (i) intervals[i - 1] = null; },
+    Intl, CustomEvent: class { constructor(t, o) { this.type = t; this.detail = o?.detail; } },
     addEventListener() {}, Uint8Array, crypto: { getRandomValues: (a) => a.map(() => Math.floor(Math.random() * 256)) },
+    ...globals,
   };
   ctx.window = ctx;
   vm.createContext(ctx);
   vm.runInContext(asset("compass-engine.js"), ctx);
   vm.runInContext(asset("compass.js"), ctx);
-  return { C: ctx.Compass, ctx, screen, input, posts, cards, store, choices, count, next };
+  return { C: ctx.Compass, ctx, root, screen, input, posts, cards, store, choices, count, next, listeners, docListeners, timers, intervals };
 }
 
 const flush = () => new Promise((r) => setTimeout(r, 0));
@@ -492,4 +507,477 @@ test("offer results: a sold-out scent leaves the set and the next best one takes
   assert.equal(after.length, 3);
   assert.ok(!after.includes(soldOut), "sold-out scent is out of the set");
   assert.equal(new Set(after).size, 3);
+});
+
+// ---- gift quiz: linked quizzes (#quiz-<handle>), lazy quiz files, content variants, set results, consent ----
+const G = (n) => `gid://shopify/Product/${100 + n}`;
+const is = (blockRef, value) => ({ sourceType: "questionChoice", blockRef, operator: "is", value });
+const FAV = { sourceType: "variable", variableRef: "v-fav", operator: "gte", value: 1 };
+const giftQuiz = ({ eligible = [1, 2, 3, 4, 5, 6].map(G), checkout = false, endsAt = "2026-12-18 23:59:59" } = {}) => ({
+  name: "Hitta rätt doft", handle: "doftguide",
+  preferences: { matchCap: 95, matchShowAbove: 72 },
+  design: { skin: "magyx", logoText: "MAGYX" },
+  variables: [{ ref: "v-idk", name: "idk" }, { ref: "v-fav", name: "fav" }],
+  content: {
+    match_eyebrow: { value: "Din bästa match", variants: [{ when: { conditions: [is("b-rel", "c-rel-friend")] }, value: "Bästa matchen för din vän" }] },
+    match_title: { value: "Det här är din doft", variants: [
+      { when: { conditions: [is("b-start", "c-start-gift"), FAV] }, value: "För den som älskar {{inspired}}" },
+      { when: { conditions: [FAV] }, value: "För dig som älskar {{inspired}}" },
+      { when: { conditions: [is("b-start", "c-start-gift")] }, value: "Det här är presenten" }] },
+    profile_pill: { value: "{{pills}}", variants: [{ when: { conditions: [FAV] }, blank: true }] },
+    why_set_feel: { value: "Du vill känna dig {{feel}}.", variants: [{ when: { conditions: [FAV] }, blank: true }, { when: { conditions: [is("b-start", "c-start-gift")] }, value: "Gjord för någon som är {{feel}}." }] },
+    why_set_vibe: { value: "Doften känns {{vibe}}.", variants: [{ when: { conditions: [is("b-start", "c-start-gift")] }, blank: true }] },
+    set_title: { value: "Kan du inte välja? Ta alla tre" }, guarantee_line: { value: "60 dagars doftgaranti." }, terms_link: { value: "Villkor" },
+    scent_no: { value: "Nr {{no}}" }, inspired_by: { value: "Inspirerad av" }, add_to_cart: { value: "Lägg i varukorgen" }, best_quality: { value: "Håller 12+ timmar." },
+    match_pct: { value: "{{percent}}% match" }, was_prefix: { value: "ord." }, save_pct: { value: "Spara {{percent}}%" }, ends_in: { value: "Erbjudandet går ut om" },
+    unit_d: { value: "Dag" }, picked_count: { value: "", blank: true }, offer_label: { value: "", blank: true },
+  },
+  questions: [
+    { ref: "q-start", blocks: [{ ref: "b-start", type: "choice", preferences: { type: "multiple_choice", choices: [
+      { ref: "c-start-me", label: "Till mig själv", link: "me", customerTags: ["quiz-self"] },
+      { ref: "c-start-gift", label: "Som present", link: "gift", customerTags: ["quiz-gift"] }] } }],
+      logic: { jumpLogic: [{ conditions: [is("b-start", "c-start-gift")], destinationRef: "q-rel" }], defaultDestinationRef: "q-g" } },
+    { ref: "q-rel", blocks: [{ ref: "b-rel", type: "choice", preferences: { type: "multiple_choice", choices: [
+      { ref: "c-rel-partner", label: "Min partner" }, { ref: "c-rel-friend", label: "En vän" }] } }], logic: { defaultDestinationRef: "q-g" } },
+    { ref: "q-g", blocks: [{ ref: "b-g", type: "choice", preferences: { type: "picture_choice", choices: [
+      { ref: "c-g-f", label: "Feminina", matches: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ id: G(n), match: 0, tier: 0 })) },
+      { ref: "c-g-m", label: "Maskulina", matches: [] }] } }], logic: { defaultDestinationRef: "q-fav" } },
+    { ref: "q-fav", blocks: [{ ref: "b-fav", type: "choice", preferences: {
+      type: "multiple_choice", multipleSelection: true, maxSelected: 1, optional: true, searchPlaceholder: "Sök parfym", initialCount: 2,
+      moreLabel: "Visa alla", emptyText: "Inga träffar", skipLabel: "Vet inte, fortsätt",
+      choices: [1, 2, 3].map((n) => ({ ref: `c-fav-${n}`, label: `Orig ${n}`, description: `House ${n}`, calculations: [{ variableRef: "v-fav", operation: "add", value: 1 }],
+        matches: [{ id: G(n), match: 95, tier: 3, pin: true }], similar: { id: G(n), tier: 1, base: 78, span: 12 } })) } }],
+      logic: { jumpLogic: [{ conditions: [FAV, is("b-start", "c-start-gift")], destinationRef: "q-su" }], defaultDestinationRef: "q-sc" } },
+    { ref: "q-sc", blocks: [{ ref: "b-sc", type: "choice", preferences: { type: "picture_choice", choices: [
+      { ref: "c-sc-warm", label: "Varm", pill: "Varm" }, { ref: "c-sc-fresh", label: "Fräsch", pill: "Fräsch" },
+      { ref: "c-sc-idk", label: "Vet inte", asLink: true, calculations: [{ variableRef: "v-idk", operation: "add", value: 1 }] }] } }],
+      logic: { defaultDestinationRef: "q-fe" } },
+    { ref: "q-fe", blocks: [{ ref: "b-fe", type: "choice", preferences: { type: "picture_choice", choices: [
+      { ref: "c-fe-flirty", label: "Lekfull och flörtig", why: { feel: "lekfull och flörtig" }, matches: [[4, 91], [3, 90], [6, 88], [2, 80]].map(([n, m]) => ({ id: G(n), match: m, tier: 2 })) },
+      { ref: "c-fe-idk", label: "Vet inte", asLink: true, calculations: [{ variableRef: "v-idk", operation: "add", value: 1 }], matches: [[5, 85]].map(([n, m]) => ({ id: G(n), match: m, tier: 2 })) }] } }],
+      logic: { jumpLogic: [{ conditions: [is("b-start", "c-start-gift")], destinationRef: "q-su" }], defaultDestinationRef: "q-em" } },
+    { ref: "q-su", blocks: [{ ref: "b-su", type: "choice", preferences: { type: "multiple_choice", choices: [
+      { ref: "c-su-yes", label: "Ganska säker" }, { ref: "c-su-no", label: "Inte så säker" }] } }], logic: { defaultDestinationRef: "q-em" } },
+    { ref: "q-em", blocks: [
+      { ref: "e-1", type: "input", preferences: { type: "email", optional: true, inputPlaceholder: "Din e-postadress", errorMessage: "Kontrollera e-postadressen.", consentLabel: "Ja, skicka mig erbjudanden.", skipLabel: "Hoppa över, visa resultatet" } },
+      { ref: "n-em", type: "button", preferences: { content: "Visa resultatet" } }], logic: { defaultDestinationRef: "results" } },
+  ],
+  results: [{ ref: "r-main", preferences: { showBar: false, retakeQuiz: true }, sections: [{ ref: "rs", logic: {}, blocks: [{ ref: "sb", type: "slots",
+    preferences: { recommendationSystem: "rank", slots: [{ maxRecommendedItems: 7, includedProductsIds: [], excludedProductsIds: [] }] } }] }] }],
+  scents: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({
+    id: G(n), no: `02${n}`, name: `Doft ${n}`, inspired: { name: `Orig ${n}`, house: `House ${n}`, image: `https://cdn.shopify.com/s/files/dz-${n}.webp?v=1` },
+    compare: n === 4 ? "https://cdn.shopify.com/s/files/cmp-4.jpg?v=1" : "", chips: ["vanilj", "amber", "mysk", "ros", "extra"], vibe: "mjuk och varm",
+    groups: n % 2 ? ["vanilla", "amber"] : ["citrus"],
+  })),
+  cards: { bundle: { handle: "set6", productId: "77", max: 3, eligibleIds: eligible, offer: {
+    layout: "set", endsAt, checkout, guarantee: false, termsUrl: "/policies/refund-policy", bestSize: ["50", "100", "30"], more: 4,
+    firstWhen: { match: "any", conditions: [is("b-su", "c-su-no"), { sourceType: "variable", variableRef: "v-idk", operator: "gte", value: 2 }] } } } },
+});
+const giftCat = { collections: {}, products: Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8].map((n) => [G(n), `g${n}`])) };
+const SRC = "https://cdn.shopify.com/s/files/1/0001/files/compass-gift-0123456789ab.json";
+const LINKS = [{ handle: "doftguide", id: "gift-sv", src: SRC, hash: "0123456789ab", retry: "Försök igen" }];
+const fileOf = (def) => ({ version: 2, id: "gift-sv", handle: "doftguide", definition: def, catalog: giftCat });
+// the gift quiz's products: 30/50/100 ml (soldOut: every size sold out), the set: 540 kr, was 1 050 kr
+const giftRoutes = ({ def = giftQuiz(), soldOut = [], file = () => ({ ok: true, text: async () => JSON.stringify(fileOf(def)) }) } = {}) => (url) => {
+  if (url === SRC) return file();
+  if (/products\/set6\.js$/.test(url)) return { ok: true, json: async () => ({ title: "Set", variants: [{ id: 5, title: "Default Title", price: 54000, compare_at_price: 105000, available: true }] }) };
+  const m = url.match(/products\/g(\d)\.js$/);
+  if (!m) return undefined;
+  const n = Number(m[1]), ok = !soldOut.includes(n);
+  return { ok: true, json: async () => ({ title: `Product ${n}`, featured_image: `//cdn/g${n}.jpg`, variants: [
+    { id: n * 10 + 1, title: "30ml", price: 16999, available: ok }, { id: n * 10 + 2, title: "50ml", price: 21499, available: ok },
+    { id: n * 10 + 3, title: "100ml", price: 26999, available: ok }] }) };
+};
+// Boots the page with the Sweden market quiz and the gift quiz as a linked file, opens it and waits for the file.
+async function bootGift({ def, hash = "", soldOut, file, parts, all, globals } = {}) {
+  const b = boot({ links: LINKS, hash, parts, all, globals, routes: giftRoutes({ def, soldOut, file }) });
+  if (!hash) b.C.open("doftguide");
+  await flush(); await flush();
+  return b;
+}
+const events = (posts) => posts.filter((p) => p.url === "/apps/compass/event").map((p) => p.body);
+const walk = (C, picks) => picks.forEach(([block, choice]) => (choice ? C.choose(block, choice) : C.next()));
+const cardOf = (cards, view) => cards.filter((c) => c.getAttribute("data-view") === view);
+
+test("#quiz-doftguide=gift on load: the quiz file is fetched, a fresh run starts with the first question answered", async () => {
+  const { C, posts, store, screen } = await bootGift({ hash: "#quiz-doftguide=gift" });
+  assert.deepEqual(posts.filter((p) => p.url === SRC).length, 1, "one fetch of the quiz file");
+  assert.deepEqual([...C.state().path], ["q-start", "q-rel"]);
+  assert.deepEqual([...C.state().answers["b-start"]], ["c-start-gift"]);
+  assert.match(screen.innerHTML, /Min partner/);
+  const start = events(posts).at(-1);
+  assert.equal(start.quizId, "gift-sv", "reported under the linked quiz's id");
+  assert.deepEqual(start.answers, { "b-start": ["c-start-gift"] });
+  assert.ok(store["compass:gift-sv"], "run stored per quiz");
+  assert.equal(store["compass:q1"], undefined, "the market quiz's run is untouched");
+});
+
+test("#quiz-<handle>=<link>: the link part leaves the URL, so a reload or Back resumes the run", async () => {
+  const a = await bootGift({ hash: "#quiz-doftguide=gift" });
+  assert.equal(a.ctx.location.hash, "#quiz-doftguide");
+  a.C.choose("b-rel", "c-rel-partner");
+  const path = [...a.C.state().path];
+  assert.equal(path.length, 3);
+  const b = await bootGift({ hash: a.ctx.location.hash, globals: { localStorage: a.ctx.localStorage } });
+  assert.deepEqual([...b.C.state().path], path, "same run after reload");
+  assert.equal(b.C.state().id, a.C.state().id);
+});
+
+test("#quiz still opens the inline market quiz next to a linked quiz; each keeps its own run", async () => {
+  const { C, posts, screen, store } = await bootGift();
+  C.choose("b-start", "c-start-me");
+  assert.deepEqual([...C.state().path], ["q-start", "q-g"]);
+  C.open();
+  assert.match(screen.innerHTML, /Vilka dofter letar du efter just nu\?/, "Sweden quiz");
+  assert.equal(posts.filter((p) => p.url === SRC).length, 1, "the market quiz needs no file");
+  C.choose(choiceBlock("q-start").ref, "qbcc-male");
+  assert.equal(C.state().path.at(-1), "q-m-1");
+  C.open("doftguide");
+  assert.deepEqual([...C.state().path], ["q-start", "q-g"], "gift run resumed");
+  assert.equal(posts.filter((p) => p.url === SRC).length, 1, "the file is cached for the page");
+  C.open("doftguide", "gift");
+  assert.deepEqual([...C.state().path], ["q-start", "q-rel"], "=gift link: a fresh run");
+  assert.ok(store["compass:q1"].includes("q-m-1") && store["compass:gift-sv"].includes("q-rel"));
+});
+
+test("link clicks: #quiz-<handle>=<link> opens on click (capture, default prevented); an unknown handle is ignored", async () => {
+  const { C, docListeners } = await bootGift();
+  C.close();
+  const click = (href) => {
+    let prevented = false;
+    docListeners.click({ target: { closest: (s) => (s === "a[href]" ? { getAttribute: () => href } : null) }, preventDefault: () => (prevented = true) });
+    return prevented;
+  };
+  assert.equal(click("/pages/present#quiz-doftguide=me"), true);
+  assert.deepEqual([...C.state().path], ["q-start", "q-g"]);
+  assert.equal(click("#quiz-nope"), false);
+  assert.equal(click("#quiz-doftguide=nolink"), true, "a link no choice carries opens the quiz normally");
+  assert.deepEqual([...C.state().path], ["q-start", "q-g"], "resumed, not restarted");
+  assert.equal(click("#quizzes"), false);
+});
+
+test("quiz file sources: only Shopify's CDN or a same-origin path; anything else never loads", () => {
+  for (const src of ["https://evil.example/q.json", "//evil.example/q.json", "/\\evil.example/q.json", "http://cdn.shopify.com/s/files/q.json", "javascript:alert(1)"]) {
+    const { C, posts } = boot({ links: [{ handle: "doftguide", id: "x", src, hash: "a" }] });
+    assert.equal(C.open("doftguide"), false, src);
+    assert.equal(posts.length, 0, src);
+  }
+  const { C } = boot({ links: [{ handle: "doftguide", id: "x", src: "/cdn/shop/files/compass-x-0123456789ab.json", hash: "a" }], routes: () => new Promise(() => {}) });
+  assert.equal(C.open("doftguide"), true, "same-origin /cdn/shop/files path is fine");
+});
+
+test("lazy load failure (network, non-2xx, bad JSON, not a quiz, 10 s timeout): retry button, a retry loads it", async () => {
+  const fails = [
+    () => Promise.reject(new TypeError("Failed to fetch")),
+    () => ({ ok: false, status: 404, text: async () => "" }),
+    () => ({ ok: true, text: async () => "{nope" }),
+    () => ({ ok: true, text: async () => JSON.stringify({ version: 2, definition: { questions: [] } }) }),
+    () => new Promise(() => {}), // never answers: the timeout fires
+  ];
+  for (const fail of fails) {
+    let n = 0;
+    const { C, root, listeners, timers, posts } = await bootGift({ file: () => (n++ ? { ok: true, text: async () => JSON.stringify(fileOf(giftQuiz())) } : fail()) });
+    timers.forEach((t) => t());
+    await flush();
+    assert.match(root.innerHTML, /aria-busy="false"/);
+    assert.match(root.innerHTML, /data-act="retry"[^>]*><span aria-hidden="true">&#8635;<\/span> Försök igen<\/button>/);
+    assert.match(root.innerHTML, /data-act="close"/);
+    assert.equal(C.state(), undefined, "no quiz open");
+    listeners.click({ target: { closest: () => ({ getAttribute: () => "retry" }) } });
+    await flush(); await flush();
+    assert.equal(posts.filter((p) => p.url === SRC).length, 2, "fetched again");
+    assert.deepEqual([...C.state().path], ["q-start"]);
+  }
+});
+
+test("loading: the overlay opens at once with a spinner; closing it while loading never opens the quiz", async () => {
+  let answer;
+  const { C, root } = boot({ links: LINKS, routes: giftRoutes({ file: () => new Promise((r) => (answer = r)) }) });
+  C.open("doftguide");
+  assert.match(root.innerHTML, /class="cq-load" aria-busy="true"[^>]*><span class="cq-spin"><\/span>/);
+  C.close();
+  answer({ ok: true, text: async () => JSON.stringify(fileOf(giftQuiz())) });
+  await flush(); await flush();
+  assert.equal(C.state(), undefined);
+});
+
+test("question UI: one-pick chips swap the pick, search + show-all markup, description, 'Don't know' as a link, skip label", async () => {
+  const { C, screen } = await bootGift();
+  walk(C, [["b-start", "c-start-me"], ["b-g", "c-g-f"]]);
+  const h = screen.innerHTML;
+  assert.match(h, /class="cq-chip-search" data-act="chip-search"[^>]*placeholder="Sök parfym"/);
+  assert.match(h, /data-choice="c-fav-1"[^>]*>Orig 1 <small>House 1<\/small>/);
+  assert.match(h, /data-choice="c-fav-3" data-i="2" data-s="orig 3 house 3" hidden>/, "past initialCount: hidden");
+  assert.match(h, /data-act="chip-more">Visa alla</);
+  assert.match(h, /class="cq-chip-empty" hidden>Inga träffar</);
+  assert.match(h, /data-act="skip">Vet inte, fortsätt</);
+  C.choose("b-fav", "c-fav-1");
+  C.choose("b-fav", "c-fav-2");
+  assert.deepEqual([...C.state().answers["b-fav"]], ["c-fav-2"]);
+  C.skip();
+  assert.equal(C.state().path.at(-1), "q-sc");
+  assert.match(screen.innerHTML, /<\/div><button type="button" class="cq-link cq-aslink" aria-pressed="false" data-act="choose" data-block="b-sc" data-choice="c-sc-idk">Vet inte</);
+  assert.equal((screen.innerHTML.match(/class="cq-choice"/g) || []).length, 2, "the link is not a card");
+});
+
+test("chip search filters by label + description, show all reveals the rest, no hit shows the empty text", async () => {
+  const chip = (i, s) => ({ hidden: i >= 2, attrs: { "data-i": String(i), "data-s": s, "aria-pressed": "false" }, getAttribute(a) { return this.attrs[a]; } });
+  const chips = [chip(0, "orig 1 house 1"), chip(1, "orig 2 house 2"), chip(2, "orig 3 house 3")];
+  const more = { hidden: false }, empty = { hidden: true };
+  const { C, listeners } = await bootGift({ parts: { ".cq-chip-more": more, ".cq-chip-empty": empty }, all: { ".cq-chip": chips } });
+  walk(C, [["b-start", "c-start-me"], ["b-g", "c-g-f"]]);
+  const type = (v) => listeners.input({ target: { value: v, getAttribute: () => "chip-search" } });
+  type("HOUSE 3");
+  assert.deepEqual(chips.map((c) => c.hidden), [true, true, false]);
+  assert.equal(more.hidden, true);
+  type("zzz");
+  assert.deepEqual([chips.every((c) => c.hidden), empty.hidden], [true, false]);
+  type("");
+  assert.deepEqual(chips.map((c) => c.hidden), [false, false, true]);
+  listeners.click({ target: { closest: () => ({ getAttribute: () => "chip-more" }) } });
+  assert.deepEqual([chips.map((c) => c.hidden), more.hidden], [[false, false, false], true]);
+});
+
+test("email step: consent box and skip link; report sends consent only when ticked on the path's email step", async () => {
+  const box = { checked: true };
+  const { C, screen, posts, input } = await bootGift({ parts: { ".cq-consent-box": box } });
+  walk(C, [["b-start", "c-start-me"], ["b-g", "c-g-f"]]);
+  C.skip();
+  walk(C, [["b-sc", "c-sc-warm"], ["b-fe", "c-fe-flirty"]]);
+  assert.match(screen.innerHTML, /<label class="cq-consent"><input type="checkbox" class="cq-consent-box"><span>Ja, skicka mig erbjudanden\.<\/span><\/label>/);
+  assert.match(screen.innerHTML, /data-act="next">Visa resultatet<\/button><button type="button" class="cq-link" data-act="skip-email">Hoppa över, visa resultatet</);
+  input.value = "anna@example.se";
+  C.next();
+  let done = events(posts).at(-1);
+  assert.deepEqual([done.completed, done.email, done.consent], [true, "anna@example.se", true]);
+  C.back();
+  assert.equal(events(posts).at(-1).consent, true, "still on the path");
+  C.back();
+  assert.equal(events(posts).at(-1).consent, false, "email step left the path");
+  C.choose("b-fe", "c-fe-flirty");
+  box.checked = false;
+  input.value = "anna@example.se";
+  C.next();
+  assert.equal(events(posts).at(-1).consent, false, "unticked");
+});
+
+test("email skip link: drops email and consent and shows the results", async () => {
+  const { C, posts, listeners } = await bootGift({ parts: { ".cq-consent-box": { checked: true } } });
+  walk(C, [["b-start", "c-start-me"], ["b-g", "c-g-f"]]);
+  C.skip();
+  walk(C, [["b-sc", "c-sc-warm"], ["b-fe", "c-fe-flirty"]]);
+  C.state().email = "x@y.se";
+  C.state().consent = true;
+  listeners.click({ target: { closest: () => ({ getAttribute: () => "skip-email" }) } });
+  const done = events(posts).at(-1);
+  assert.deepEqual([done.completed, done.email, done.consent], [true, "", false]);
+});
+
+test("Sweden reports consent: false (no consent box on its email step)", () => {
+  const { C, posts } = boot();
+  finishMen(C);
+  assert.equal(events(posts).at(-1).consent, false);
+});
+
+test("set results, self path: eyebrow, title, profile pill, best (compare photo, sizes, why) before the set, guarantee, more", async () => {
+  const { C, screen, cards, posts } = await bootGift();
+  walk(C, [["b-start", "c-start-me"], ["b-g", "c-g-f"]]);
+  C.skip();
+  walk(C, [["b-sc", "c-sc-warm"], ["b-fe", "c-fe-flirty"], ["e-1"]]);
+  assert.equal(C.state().completed, true);
+  const h = screen.innerHTML;
+  assert.match(h, /<p class="cq-eyebrow">Din bästa match<\/p><h1 class="cq-title">Det här är din doft<\/h1><span class="cq-set-pill">Varm<\/span>/);
+  assert.ok(h.indexOf('class="cq-sbest') < h.indexOf('class="cq-set"'), "best before the set");
+  assert.match(h, /<h2 class="cq-set-h">Kan du inte välja\? Ta alla tre<\/h2>/);
+  assert.match(h, /<p class="cq-guar"><svg[^]*<span>60 dagars doftgaranti\. <a href="\/policies\/refund-policy" target="_blank" rel="noopener">Villkor<\/a><\/span><\/p>/);
+  assert.match(h, /class="cq-clock" role="timer"><span class="cq-clock-k">Erbjudandet går ut om<\/span>/);
+  // ranking: feel list 4, 3, 6, 2 then the gender top-up 1, 5, 7, 8
+  assert.deepEqual([...h.matchAll(/class="cq-sbest is-loading" data-handle="(g\d)"/g)].map((m) => m[1]), ["g4"]);
+  assert.deepEqual([...h.matchAll(/class="cq-stile is-loading" data-handle="(g\d)"/g)].map((m) => m[1]), ["g4", "g3", "g6"], "first 3 eligible in ranking order");
+  assert.deepEqual([...h.matchAll(/class="cq-smore is-loading" data-handle="(g\d)"/g)].map((m) => m[1]), ["g3", "g6", "g2", "g1"], "next 4 after the best");
+  assert.deepEqual([...C.state().recommended], [4, 3, 6, 2, 1].map(G), "best + set + more, unique");
+  await flush(); await flush();
+  const best = cardOf(cards, "sbest")[0].innerHTML;
+  assert.match(best, /<img class="cq-sp" src="https:\/\/cdn\.shopify\.com\/s\/files\/cmp-4\.jpg\?v=1&amp;width=720" alt="Doft 4">/, "compare photo");
+  assert.doesNotMatch(best, /cq-dz/);
+  assert.match(best, /<span class="cq-badge">91% match<\/span>/);
+  assert.match(best, /<h2 class="cq-sb-nm">Doft 4<\/h2><p class="cq-sb-no">Nr 024<\/p><p class="cq-sb-insp">Inspirerad av <b>Orig 4<\/b> · House 4<\/p>/);
+  assert.match(best, /<p class="cq-sb-chips"><span>vanilj<\/span><span>amber<\/span><span>mysk<\/span><span>ros<\/span><\/p>/, "max 4 chips");
+  assert.match(best, /<p class="cq-why">Du vill känna dig lekfull och flörtig\. Doften känns mjuk och varm\.<\/p>/);
+  assert.match(best, /class="cq-size is-on" aria-pressed="true" data-act="size" data-variant="42">50ml<small>214,99[\s ]kr<\/small>/, "50 ml first by bestSize");
+  assert.match(best, /data-act="add" data-go="cart" data-variant="42">Lägg i varukorgen · 214,99[\s ]kr<\/button><p class="cq-sb-qual">Håller 12\+ timmar\.<\/p><a class="cq-sb-view" href="\/sv-se\/products\/g4">Read more<\/a>/);
+  const tile = cardOf(cards, "stile")[1].innerHTML;
+  assert.match(tile, /<img class="cq-sp" src="\/\/cdn\/g3\.jpg\?width=360" alt="Doft 3" loading="lazy"><img class="cq-dz" src="https:\/\/cdn\.shopify\.com\/s\/files\/dz-3\.webp\?v=1&amp;width=160"/, "product photo + blurred original in the corner");
+  assert.match(tile, /<b>Doft 3<\/b><small>Orig 3<\/small>/);
+  const more = cardOf(cards, "smore");
+  assert.match(more[0].innerHTML, /<span class="cq-badge">90%<\/span>/);
+  assert.match(more[2].innerHTML, /<span class="cq-badge">80%<\/span>/);
+  assert.doesNotMatch(more[3].innerHTML, /cq-badge/, "a top-up (no match %) shows no badge");
+  assert.match(more[0].innerHTML, /<span class="cq-sm-pr">50ml · 214,99[\s ]kr<\/span><span class="cq-sm-ac"><button type="button" class="cq-sm-add" data-act="add" data-go="cart" data-variant="32">Add<\/button><a class="cq-sm-view" href="\/sv-se\/products\/g3">View<\/a>/);
+  assert.equal(posts.filter((p) => p.url.endsWith("set6.js")).length, 1, "set price fetched");
+});
+
+const finishSelf = (C) => {
+  walk(C, [["b-start", "c-start-me"], ["b-g", "c-g-f"]]);
+  C.skip();
+  walk(C, [["b-sc", "c-sc-warm"], ["b-fe", "c-fe-flirty"], ["e-1"]]);
+};
+const order = (h) => (h.indexOf('class="cq-set"') < h.indexOf('class="cq-sbest') ? "set first" : "best first");
+
+test("gift with a favourite: gift wording, no pill, no why line, favourite first at 95%, set CTA without compass_checkout", async () => {
+  const { C, ctx, screen, cards, posts } = await bootGift({ hash: "#quiz-doftguide=gift" });
+  walk(C, [["b-rel", "c-rel-friend"], ["b-g", "c-g-f"], ["b-fav", "c-fav-1"]]);
+  C.next();
+  assert.equal(C.state().path.at(-1), "q-su", "a known favourite skips the style questions");
+  walk(C, [["b-su", "c-su-yes"], ["e-1"]]);
+  const h = screen.innerHTML;
+  assert.match(h, /<p class="cq-eyebrow">Bästa matchen för din vän<\/p><h1 class="cq-title">För den som älskar Orig 1<\/h1><\/header>/, "no pill");
+  assert.equal(order(h), "best first");
+  // favourite, then the closest scents (shared groups) in scents order
+  assert.deepEqual([...h.matchAll(/class="cq-stile is-loading" data-handle="(g\d)"/g)].map((m) => m[1]), ["g1", "g3", "g5"]);
+  await flush(); await flush();
+  const best = cardOf(cards, "sbest")[0].innerHTML;
+  assert.match(best, /<span class="cq-badge">95% match<\/span>/);
+  assert.doesNotMatch(best, /cq-why/, "FAV blanks the feel part, GIFT blanks the vibe part");
+  assert.match(best, /<img class="cq-sp" src="\/\/cdn\/g1\.jpg\?width=720" alt="Doft 1"><img class="cq-dz"/);
+  await C.bundle();
+  assert.equal(ctx.location.href, "/sv-se/products/set6?compass_bundle=101,103,105");
+  assert.equal(posts.filter((p) => p.url.endsWith("cart/update.js")).at(-1).body.attributes._compass, C.state().id);
+  assert.deepEqual(events(posts).at(-1).tags, ["quiz-gift"]);
+});
+
+test("offer.checkout true keeps compass_checkout=1 on the set CTA", async () => {
+  const { C, ctx } = await bootGift({ def: giftQuiz({ checkout: true }) });
+  finishSelf(C);
+  await C.bundle();
+  assert.match(ctx.location.href, /\?compass_bundle=104,103,106&compass_checkout=1$/);
+});
+
+test("set first for an unsure giver: 'not that sure', or two 'Don't know' answers; gift why line has no vibe part", async () => {
+  const a = await bootGift({ hash: "#quiz-doftguide=gift" });
+  walk(a.C, [["b-rel", "c-rel-partner"], ["b-g", "c-g-f"]]);
+  a.C.skip();
+  walk(a.C, [["b-sc", "c-sc-warm"], ["b-fe", "c-fe-flirty"], ["b-su", "c-su-no"], ["e-1"]]);
+  assert.equal(order(a.screen.innerHTML), "set first");
+  assert.match(a.screen.innerHTML, /<h1 class="cq-title">Det här är presenten<\/h1><span class="cq-set-pill">Varm<\/span>/);
+  await flush(); await flush();
+  assert.match(cardOf(a.cards, "sbest")[0].innerHTML, /<p class="cq-why">Gjord för någon som är lekfull och flörtig\.<\/p>/);
+
+  const b = await bootGift({ hash: "#quiz-doftguide=gift" });
+  walk(b.C, [["b-rel", "c-rel-partner"], ["b-g", "c-g-f"]]);
+  b.C.skip();
+  walk(b.C, [["b-sc", "c-sc-idk"], ["b-fe", "c-fe-idk"], ["b-su", "c-su-yes"], ["e-1"]]);
+  assert.equal(order(b.screen.innerHTML), "set first");
+  assert.doesNotMatch(b.screen.innerHTML, /cq-set-pill/, "'Don't know' answers carry no pill: no pill at all");
+  await flush(); await flush();
+  assert.doesNotMatch(cardOf(b.cards, "sbest")[0].innerHTML, /cq-why/, "no feel picked, gift has no vibe part");
+
+  const c = await bootGift({ hash: "#quiz-doftguide=gift" });
+  walk(c.C, [["b-rel", "c-rel-partner"], ["b-g", "c-g-f"]]);
+  c.C.skip();
+  walk(c.C, [["b-sc", "c-sc-idk"], ["b-fe", "c-fe-flirty"], ["b-su", "c-su-yes"], ["e-1"]]);
+  assert.equal(order(c.screen.innerHTML), "best first", "one 'Don't know' is not enough");
+});
+
+test("set hidden when fewer than `max` candidates are in eligibleIds; the CTA has nothing to send", async () => {
+  const { C, ctx, screen } = await bootGift({ def: giftQuiz({ eligible: [G(1), G(2)] }) });
+  finishSelf(C);
+  assert.doesNotMatch(screen.innerHTML, /class="cq-set"|data-act="bundle"/);
+  assert.match(screen.innerHTML, /class="cq-sbest is-loading"/);
+  await C.bundle();
+  assert.equal(ctx.location.href, "");
+});
+
+test("offer clock: to offer.endsAt (visitor-local), then to each next local midnight without the day cell; stops on close", async () => {
+  let now = new Date(2026, 11, 17, 22, 0, 0).getTime();
+  class FakeDate extends Date {
+    constructor(...a) { super(...(a.length ? a : [now])); }
+    static now() { return now; }
+  }
+  const cells = ["d", "h", "m", "s"].map((u) => ({ hidden: false, b: { textContent: "00" }, getAttribute: () => u, querySelector() { return this.b; } }));
+  const clock = { isConnected: true, querySelectorAll: () => cells };
+  const { C, intervals } = await bootGift({ parts: { ".cq-clock": clock }, globals: { Date: FakeDate } });
+  finishSelf(C);
+  const read = () => cells.map((c) => (c.hidden ? "-" : c.b.textContent)).join(":");
+  const i = intervals.findLastIndex(Boolean);
+  const tick = intervals[i];
+  assert.equal(read(), "01:01:59:59", "1 day 1:59:59 to 18.12 23:59:59");
+  now += 61_000; tick();
+  assert.equal(read(), "01:01:58:58");
+  now = new Date(2026, 11, 19, 20, 30, 15).getTime(); tick();
+  assert.equal(read(), "-:03:29:45", "deadline passed: to midnight, day cell hidden");
+  now = new Date(2026, 11, 20, 0, 0, 1).getTime(); tick();
+  assert.equal(read(), "-:23:59:59", "a new day, a new countdown");
+  C.close();
+  assert.equal(intervals[i], null, "interval cleared on close");
+  C.open("doftguide");
+  const j = intervals.findLastIndex(Boolean);
+  clock.isConnected = false;
+  intervals[j]();
+  assert.equal(intervals[j], null, "a detached clock stops itself");
+});
+
+test("offer clock: an invalid endsAt shows no clock", async () => {
+  const { C, screen } = await bootGift({ def: giftQuiz({ endsAt: "18 december" }) });
+  finishSelf(C);
+  assert.doesNotMatch(screen.innerHTML, /cq-clock/);
+  assert.match(screen.innerHTML, /class="cq-set"/);
+});
+
+test("set price row: whole amounts, 'was' price and the save % from the bundle product", async () => {
+  const now = { textContent: "" }, was = { textContent: "" }, save = { textContent: "", hidden: true };
+  const { C } = await bootGift({ parts: { ".cq-set-now": now, ".cq-set-was": was, ".cq-set-save": save } });
+  finishSelf(C);
+  await flush(); await flush();
+  assert.match(now.textContent, /^540[\s ]kr$/);
+  assert.match(was.textContent, /^ord\. 1[\s ]050[\s ]kr$/);
+  assert.deepEqual([save.textContent, save.hidden], ["Spara 49%", false]);
+});
+
+test("best match: a size pill moves the add button to that variant; add to cart tags the cart, adds it and goes to the cart", async () => {
+  const { C, ctx, cards, posts, listeners } = await bootGift();
+  finishSelf(C);
+  await flush(); await flush();
+  const attrs = (o) => ({ attrs: o, getAttribute(a) { return this.attrs[a] ?? null; }, setAttribute(a, v) { this.attrs[a] = String(v); }, classList: { toggle() {} } });
+  const addBtn = { ...attrs({ "data-go": "cart", "data-variant": "42" }), disabled: false, textContent: "", closest: () => null };
+  const sizes = [41, 42, 43].map((id) => attrs({ "data-act": "size", "data-variant": String(id) }));
+  const card = { __product: cardOf(cards, "sbest")[0].__product, querySelectorAll: () => sizes, querySelector: () => addBtn };
+  sizes.forEach((b) => (b.closest = (s) => (s === ".cq-sbest" ? card : b)));
+  listeners.click({ target: sizes[2] });
+  assert.deepEqual(sizes.map((b) => b.attrs["aria-pressed"]), ["false", "false", "true"]);
+  assert.equal(addBtn.attrs["data-variant"], "43");
+  assert.match(addBtn.textContent, /^Lägg i varukorgen · 269,99[\s ]kr$/);
+  await C.add(addBtn);
+  const cart = posts.filter((p) => p.url.includes("/cart/"));
+  assert.deepEqual(cart.map((p) => p.url), ["/sv-se/cart/update.js", "/sv-se/cart/add.js"]);
+  assert.deepEqual(cart[1].body.items, [{ id: 43, quantity: 1 }]);
+  assert.equal(ctx.location.href, "/sv-se/cart");
+});
+
+test("set results: a sold-out best match drops out, the next one moves up in best, set and more", async () => {
+  const { C, screen } = await bootGift({ soldOut: [4] });
+  finishSelf(C);
+  await flush(); await flush(); await flush();
+  const h = screen.innerHTML;
+  assert.deepEqual([...h.matchAll(/class="cq-sbest[^"]*" data-handle="(g\d)"/g)].map((m) => m[1]), ["g3"]);
+  assert.deepEqual([...h.matchAll(/class="cq-stile[^"]*" data-handle="(g\d)"/g)].map((m) => m[1]), ["g3", "g6", "g2"]);
+  assert.doesNotMatch(h, /data-handle="g4"/);
+});
+
+test("analyzing.auto: the results appear when the time is up, without a 'done' screen or button", async () => {
+  let now = Date.now();
+  class FakeDate extends Date { static now() { return now; } }
+  const frames = [];
+  const def = giftQuiz();
+  def.results[0].preferences.analyzing = { ms: 1600, auto: true };
+  const { C, screen } = await bootGift({ def, globals: { Date: FakeDate, requestAnimationFrame: (f) => frames.push(f) },
+    parts: { ".cq-an-pct": { textContent: "" }, ".cq-an-fill": { style: {} } } });
+  finishSelf(C);
+  assert.match(screen.innerHTML, /class="cq-analyzing"/);
+  now += 800;
+  frames.shift()();
+  assert.match(screen.innerHTML, /class="cq-analyzing"/, "still analyzing halfway");
+  now += 900;
+  frames.shift()();
+  assert.match(screen.innerHTML, /class="cq-results cq-setres"/);
 });

@@ -1,44 +1,124 @@
 <!doctype html>
-<!-- Dev harness: real compass assets + TryScent's Sweden quiz, fake Shopify cart/product endpoints.
-     Serve the repo root (python3 -m http.server 4310) and open /dev/preview.html. Not deployed. -->
+<!-- Dev harness: real compass assets, fake Shopify cart/product endpoints. Not deployed.
+     Serve the repo root (python3 -m http.server 4310) and open /dev/preview.html.
+     ?quiz=sweden|gift-sv|gift-en (default sweden)   &mode=lazy|inline (default lazy)   &soldout=<scent no>   &fail=1
+     lazy:   TryScent's Sweden quiz is the market quiz (#quiz); the gift quizzes are linked quiz files (#quiz-doftguide,
+             #quiz-scent-finder) answered by the fake fetch after 400 ms (&fail=1: the first load fails, retry works).
+     inline: the chosen quiz is the market quiz itself (#quiz), as an inline definition.
+     The gift quizzes come from dev/magyx-gift-quiz.<sv|en>.json (node dev/magyx-gift-quiz.gen.cjs <standaloneDir>). -->
 <html lang="sv">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Compass preview</title>
   <link rel="stylesheet" href="../extensions/compass-theme/assets/compass.css">
-  <style>body { font-family: system-ui, sans-serif; margin: 40px; } #log { font: 12px monospace; white-space: pre-wrap; }</style>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; }
+    nav a { display: inline-block; margin: 0 12px 8px 0; }
+    #log { font: 12px monospace; white-space: pre-wrap; }
+  </style>
 </head>
 <body>
-  <a href="#quiz">Hitta din favoritparfym</a>
+  <nav>
+    <a href="#quiz">#quiz</a>
+    <a href="#quiz-doftguide">#quiz-doftguide</a>
+    <a href="#quiz-doftguide=gift">#quiz-doftguide=gift</a>
+    <a href="#quiz-doftguide=me">#quiz-doftguide=me</a>
+    <a href="#quiz-scent-finder=me">#quiz-scent-finder=me</a>
+  </nav>
   <div id="log"></div>
   <script>
+    var P = new URLSearchParams(location.search);
+    var QUIZ = P.get("quiz") || "sweden", MODE = P.get("mode") || "lazy", SOLDOUT = parseInt(P.get("soldout"), 10) || 0, FAIL = P.get("fail") === "1";
+    var log = function (s) { document.getElementById("log").textContent += s + "\n"; };
+    var get = function (u) { var x = new XMLHttpRequest(); x.open("GET", u, false); x.send(); return x.status === 200 ? x.responseText : null; };
+    var script = function (id, v) { document.write('<script type="application/json" id="' + id + '">' + JSON.stringify(v).replace(/</g, "\\u003c") + "<\/script>"); };
+
+    // Gift quiz files as the server publishes them: { version: 2, id, handle, definition (no sources), catalog }.
+    var gift = {}, byHandle = {}, noOf = {};
+    ["sv", "en"].forEach(function (lang) {
+      var txt = get("magyx-gift-quiz." + lang + ".json");
+      if (!txt) return log("dev/magyx-gift-quiz." + lang + ".json is missing: run node dev/magyx-gift-quiz.gen.cjs <standaloneDir>");
+      var def = JSON.parse(txt), sources = def.sources || {}, products = {};
+      delete def.sources;
+      Object.keys(sources).forEach(function (g) {
+        var s = sources[g];
+        if (!s || !s.handle) return;
+        products[g] = s.handle;
+        noOf[g] = s.code || "";
+        byHandle[s.handle] = { title: (def.scents || []).filter(function (x) { return x.id === g; }).map(function (x) { return x.name; })[0] || s.title, pid: Number(g.split("/").pop()), no: parseInt(s.code, 10) || 0 };
+      });
+      gift[lang] = { version: 2, id: "gift-" + lang, handle: def.handle, definition: def, catalog: { collections: {}, products: products } };
+    });
+
+    // Sweden (TryScent's live market quiz) with its two gender collections.
     var MEN = "gid://shopify/Collection/300524699718", WOMEN = "gid://shopify/Collection/307431276614";
     var ids = function (a) { return a.map(function (n) { return "gid://shopify/Product/" + n; }); };
-    var catalog = { collections: {}, products: {} };
-    catalog.collections[MEN] = ids([260, 232, 222, 287, 334, 101]);
-    catalog.collections[WOMEN] = ids([349, 193, 11, 12, 13]);
-    [260, 232, 222, 287, 334, 101, 349, 193, 11, 12, 13].forEach(function (n) { catalog.products["gid://shopify/Product/" + n] = "no-" + n; });
-    var x = new XMLHttpRequest(); x.open("GET", "../app/tests/fixtures/sweden.json", false); x.send();
-    document.write('<script type="application/json" id="compass-quiz">' + x.responseText.replace(/</g, "\\u003c") + "<\/script>");
-    document.write('<script type="application/json" id="compass-catalog">' + JSON.stringify(catalog) + "<\/script>");
-    window.CompassContext = { quizId: "dev", marketId: "gid://shopify/Market/29010526278", locale: "sv-SE", currency: "SEK", root: "/sv-se", endpoint: "/apps/compass/event" };
+    var sweden = { collections: {}, products: {} };
+    sweden.collections[MEN] = ids([260, 232, 222, 287, 334, 101]);
+    sweden.collections[WOMEN] = ids([349, 193, 11, 12, 13]);
+    [260, 232, 222, 287, 334, 101, 349, 193, 11, 12, 13].forEach(function (n) { sweden.products["gid://shopify/Product/" + n] = "no-" + n; });
 
-    var log = function (s) { document.getElementById("log").textContent += s + "\n"; };
-    var colors = ["#c9a27e", "#9b7ab8", "#f0a35e", "#8a6a4f", "#e58fa0"];
+    var inline = MODE === "inline" && /^gift-(sv|en)$/.test(QUIZ) && gift[QUIZ.slice(5)];
+    if (inline) {
+      script("compass-quiz", inline.definition);
+      script("compass-catalog", inline.catalog);
+    } else {
+      document.write('<script type="application/json" id="compass-quiz">' + get("../app/tests/fixtures/sweden.json").replace(/</g, "\\u003c") + "<\/script>");
+      script("compass-catalog", sweden);
+      if (MODE === "lazy") script("compass-links", [
+        { handle: "doftguide", id: "gift-sv", src: "/dev/__gift-sv.json", hash: "dev" },
+        { handle: "scent-finder", id: "gift-en", src: "/dev/__gift-en.json", hash: "dev" },
+      ]);
+    }
+    window.CompassContext = { quizId: inline ? inline.id : "dev", marketId: "gid://shopify/Market/29010526278", locale: "sv-SE", currency: "SEK", root: "/sv-se", endpoint: "/apps/compass/event" };
+
+    var colors = ["#c9a27e", "#9b7ab8", "#f0a35e", "#8a6a4f", "#e58fa0", "#5f8f8b"];
+    var svg = function (c, label) {
+      return "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="' + c +
+        '"/><text x="50" y="56" font-size="14" text-anchor="middle" fill="#fff" font-family="sans-serif">' + label + "</text></svg>");
+    };
+    var reply = function (json, ms) {
+      return new Promise(function (r) {
+        setTimeout(function () { r({ ok: true, status: 200, json: function () { return Promise.resolve(json); }, text: function () { return Promise.resolve(JSON.stringify(json)); } }); }, ms || 150);
+      });
+    };
+    var failed = false;
     window.fetch = function (url, opts) {
       var body = opts && opts.body ? JSON.parse(opts.body) : null;
       log((opts && opts.method || "GET") + " " + url + (body ? " " + JSON.stringify(body).slice(0, 160) : ""));
-      var m = /products\/no-(\d+)\.js$/.exec(url), json = {};
-      if (m) {
-        var c = colors[m[1] % colors.length];
-        var img = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="' + c + '"/></svg>');
-        json = { title: "Doft No. " + m[1] + " – inspirerad av en klassiker", featured_image: img, variants: [
-          { id: +m[1] * 10, title: "30ml", price: 16999, compare_at_price: 34900, available: true },
-          { id: +m[1] * 10 + 1, title: "50ml", price: 24999, compare_at_price: 49900, available: m[1] % 2 === 0 } ] };
+      if (/\/apps\/compass\/event$/.test(url) && body) {
+        if (body.email || body.consent) log("  email " + JSON.stringify(body.email) + " consent " + body.consent);
+        var f = body.quizId === "gift-sv" ? gift.sv : body.quizId === "gift-en" ? gift.en : null;
+        if (f && body.completed) {
+          var r = CompassEngine.recommend(f.definition, body.answers, f.catalog, true);
+          log("  top7 " + [].concat.apply([], r.slots).slice(0, 7).map(function (g) { return noOf[g]; }).join(","));
+        }
       }
-      return new Promise(function (r) { setTimeout(function () { r({ ok: true, json: function () { return Promise.resolve(json); } }); }, 150); });
+      var file = /\/dev\/__gift-(sv|en)\.json$/.exec(url);
+      if (file) {
+        if (FAIL && !failed) { failed = true; return new Promise(function (_, no) { setTimeout(function () { no(new TypeError("Failed to fetch")); }, 400); }); }
+        return gift[file[1]] ? reply(gift[file[1]], 400) : Promise.resolve({ ok: false, status: 404 });
+      }
+      var m = /products\/([^/?]+)\.js$/.exec(url), json = {};
+      if (m && m[1] === "6-x-50ml-parfymflasko") {
+        json = { title: "6 x 50 ml parfymflaska", featured_image: svg("#100f0d", "SET"), variants: [{ id: 1, title: "Default Title", price: 54000, compare_at_price: 105000, available: true }] };
+      } else if (m && byHandle[m[1]]) {
+        var p = byHandle[m[1]], ok = p.no !== SOLDOUT;
+        json = { title: p.title, featured_image: svg(colors[p.no % colors.length], "Nr " + p.no), variants: [
+          { id: p.pid * 10 + 1, title: "30ml", price: 16999, compare_at_price: 0, available: ok },
+          { id: p.pid * 10 + 2, title: "50ml", price: 21499, compare_at_price: 0, available: ok },
+          { id: p.pid * 10 + 3, title: "100ml", price: 26999, compare_at_price: 0, available: ok } ] };
+      } else if (m && /^no-\d+$/.test(m[1])) {
+        var n = +m[1].slice(3);
+        json = { title: "Doft No. " + n + " – inspirerad av en klassiker", featured_image: svg(colors[n % colors.length], "No " + n), variants: [
+          { id: n * 10, title: "30ml", price: 16999, compare_at_price: 34900, available: true },
+          { id: n * 10 + 1, title: "50ml", price: 24999, compare_at_price: 49900, available: n % 2 === 0 } ] };
+      }
+      return reply(json);
     };
+    document.addEventListener("compass:bundle", function (e) { log("compass:bundle " + JSON.stringify(e.detail)); });
+    document.addEventListener("compass:added", function (e) { log("compass:added " + JSON.stringify(e.detail)); });
   </script>
   <script src="../extensions/compass-theme/assets/compass-engine.js"></script>
   <script src="../extensions/compass-theme/assets/compass.js"></script>

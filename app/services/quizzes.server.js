@@ -1,8 +1,10 @@
 import { Prisma } from "@prisma/client";
 import prisma from "../db.server";
 import { gql } from "./gql.server";
-import { FIELD_RE, applyArchetypes, applyCards, applyRemap, isTextField, linkSources, metafieldText, quizVariables, referencedIds, withSources } from "./remap";
+import { FIELD_RE, applyArchetypes, applyCards, applyRemap, isTextField, withoutConsentBox, linkSources, metafieldText, quizVariables, referencedIds, withSources } from "./remap";
 import { blankQuiz, validate } from "./quiz-builder";
+import { HANDLE_RE } from "./storefront";
+import { writeStorefront } from "./files.server";
 
 export const listQuizzes = (shop) => prisma.quiz.findMany({ where: { shop }, orderBy: { createdAt: "asc" } });
 
@@ -43,6 +45,33 @@ export async function setRemap(shop, id, from, to) {
   if (to && /^gid:\/\/shopify\/(Collection|Product)\/\d+$/.test(to)) remap[from] = to;
   else delete remap[from];
   return prisma.quiz.update({ where: { id }, data: { remap } });
+}
+
+// Link handle: the quiz opens on #quiz-<handle> next to the market quiz. Empty = no link. Live after the next publish.
+export async function setHandle(shop, id, raw) {
+  const handle = String(raw || "").trim().toLowerCase() || null;
+  if (handle && !HANDLE_RE.test(handle)) throw new Error("Link handle: lowercase letters, numbers and dashes (max 41), e.g. doftguide");
+  if (handle && (await prisma.quiz.findFirst({ where: { shop, handle, NOT: { id } }, select: { id: true } })))
+    throw new Error(`Another quiz already uses the link handle "${handle}"`);
+  try {
+    return await prisma.quiz.updateMany({ where: { shop, id }, data: { handle } });
+  } catch (e) {
+    if (e?.code === "P2002") throw new Error(`Another quiz already uses the link handle "${handle}"`);
+    throw e;
+  }
+}
+
+// The handle goes live only through publish; if publish fails (e.g. no file access yet), the old handle is put back,
+// so the admin never shows a link that isn't live and later publishes don't keep failing on it.
+export async function setHandleAndPublish(admin, shop, id, raw) {
+  const prev = (await prisma.quiz.findFirst({ where: { shop, id }, select: { handle: true } }))?.handle ?? null;
+  await setHandle(shop, id, raw);
+  try {
+    return await publish(admin, shop);
+  } catch (e) {
+    await prisma.quiz.updateMany({ where: { shop, id }, data: { handle: prev } });
+    throw e;
+  }
 }
 
 export async function setLeads(shop, id, pushLeads, subscribeLeads) {
@@ -191,13 +220,14 @@ export async function productTextFields(admin) {
     .map((d) => ({ id: `${d.namespace}.${d.key}`, name: d.name, type: d.type.name }));
 }
 
-// Writes shop metafield compass.quizzes: everything the storefront needs, no app-server call to render.
-// Reads `definition` only: builder drafts never reach the storefront until publishDraft.
+// Writes what the storefront needs, no app-server call to render: the index metafield compass.quizzes plus one Shopify
+// file per quiz with a handle (storefront.js plans it, files.server.js writes it). Only quizzes something can open go out:
+// a market, the default, or a handle (#quiz-<handle>). Reads `definition` only: drafts never reach the storefront.
 export async function publish(admin, shop) {
   // shortcut: no lock; two publishes at the same moment (two admin tabs) can let the older one win. Fine for one admin.
   const getStore = storeReader(admin);
   const quizzes = [];
-  for (const q of (await listQuizzes(shop)).filter((x) => x.publishedAt)) {
+  for (const q of (await listQuizzes(shop)).filter((x) => x.publishedAt && (x.marketId || x.isDefault || HANDLE_RE.test(x.handle || "")))) {
     const { remap } = await linkQuiz(q, q.definition, getStore);
     // Source entries are for the app (matching, export): the storefront never needs them.
     quizzes.push({ ...q, definition: { ...applyArchetypes(applyRemap(q.definition, remap), q.archetypes), sources: undefined } });
@@ -209,29 +239,17 @@ export async function publish(admin, shop) {
     const needsProducts = c.fields?.length || Object.keys(c.subtitles || {}).length;
     const { fieldText } = needsProducts ? await resolveCatalog(admin, [q.definition], c.fields || []) : { fieldText: {} };
     q.definition = applyCards(q.definition, c, fieldText);
+    if (!q.subscribeLeads) q.definition = withoutConsentBox(q.definition);
   }
-  const value = {
-    version: 1,
-    default: quizzes.find((q) => q.isDefault)?.id ?? null,
-    byMarket: Object.fromEntries(quizzes.filter((q) => q.marketId).map((q) => [q.marketId, q.id])),
-    quizzes: Object.fromEntries(quizzes.map((q) => [q.id, q.definition])),
+  const out = await writeStorefront(admin, {
+    quizzes: quizzes.map((q) => ({ id: q.id, handle: q.handle, marketId: q.marketId, isDefault: q.isDefault, definition: q.definition })),
     catalog: { collections, products },
-  };
-  const json = JSON.stringify(value);
-  if (json.length > 1_900_000) throw new Error("Quizzes too large for one metafield (2 MB)");
-  const { shop: s } = await gql(admin, `{ shop { id } }`);
-  const out = await gql(
-    admin,
-    `mutation($m:[MetafieldsSetInput!]!){ metafieldsSet(metafields:$m){ userErrors{ field message } } }`,
-    { m: [{ ownerId: s.id, namespace: "compass", key: "quizzes", type: "json", value: json }] },
-  );
-  const err = out.metafieldsSet.userErrors[0];
-  if (err) throw new Error(err.message);
-  return { quizzes: quizzes.length, collections: Object.keys(collections).length };
+  });
+  return { quizzes: quizzes.length, collections: Object.keys(collections).length, files: out.files, bytes: out.bytes };
 }
 
 // ---- builder: drafts, create, duplicate ----
-const MAX_JSON = 900_000; // a quarter of the metafield cap leaves room for the other quizzes + catalog
+const MAX_JSON = 900_000; // chars; a published quiz with a handle or over the index budget goes out as its own file
 
 export async function getQuiz(shop, id) {
   const q = await prisma.quiz.findFirst({ where: { shop, id } });
@@ -257,13 +275,20 @@ export async function duplicateQuiz(shop, id) {
 }
 
 // A quiz file (the definition JSON, e.g. dev/magyx-scent-quiz.json): lands unpublished with the file as its draft, like a duplicate.
+// A file with a handle (def.handle) that a quiz of this shop already has updates THAT quiz's draft instead (same id, so
+// settings, link and analytics stay); the owner publishes it. → { quiz, updated }
 export async function importFile(shop, text) {
   let def;
   try { def = JSON.parse(text); } catch { throw new Error("That file isn't quiz JSON"); }
   const { errors } = checkDraft(def);
   if (errors.length) throw new Error(errors[0]);
+  const handle = typeof def.handle === "string" && HANDLE_RE.test(def.handle) ? def.handle : null;
+  if (handle) {
+    const same = await prisma.quiz.findFirst({ where: { shop, handle } });
+    if (same) return { quiz: await prisma.quiz.update({ where: { id: same.id }, data: { draft: def } }), updated: true };
+  }
   const name = String(def.name || "").trim().slice(0, 100) || "Imported quiz";
-  return prisma.quiz.create({ data: { shop, name, definition: def, draft: def } });
+  return { quiz: await prisma.quiz.create({ data: { shop, name, definition: def, draft: def, handle } }), updated: false };
 }
 
 function checkDraft(def) {

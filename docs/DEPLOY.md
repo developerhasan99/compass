@@ -37,3 +37,30 @@ shopify app deploy   # app URL, redirects, webhooks, app proxy, compass-theme
 
 ## 4. Per store
 Install → Quizzes: import from RevenueHunt, assign markets, publish → turn on the Compass app embed on a duplicated theme.
+
+## 5. Release: linked quizzes + Shopify files (gift quiz, 2026-12)
+Why: from Admin API 2026-04 Shopify caps a JSON metafield at 128 KB (Compass is not grandfathered). `compass.quizzes` is now
+a small index (`version: 2`, ≤ 125,000 bytes): market/default quizzes stay inline while they fit, every quiz with a
+**link handle** (`#quiz-<handle>`) is published as its own Shopify file (`compass-<quizId>-<hash12>.json`, served by
+Shopify's CDN, never by the app server). Contract: `docs/GIFT-QUIZ-CONTRACT.md` §3.
+
+What ships how:
+- **Merge to master (Railway)**: `app/**`, `prisma/**` (migration `20261218000000_quiz_handle` adds `Quiz.handle`, runs on
+  boot), `docs/**`. Safe alone: the live market quiz stays inline in the index (old renderers read only inline entries), and
+  the Files API is only called when a quiz has a link handle (or the previous index had files to clean up).
+- **`shopify app deploy` (Mehedi)**: `extensions/compass-theme/**` (engine rank mode, renderer, embed `compass-links`) and
+  `shopify.app.toml` (`write_files` added to `scopes`).
+- **Railway variable `SCOPES`**: add `write_files` (same string as the toml:
+  `read_markets,read_orders,read_products,write_app_proxy,write_customers,write_files`).
+
+Order:
+1. Merge (server). 2. `shopify app deploy` + update `SCOPES` on Railway. 3. Open Compass in each store's admin and approve
+   the new file permission. 4. Check: storefront `#quiz` still opens the market quiz; the index metafield is under 125 KB
+   (Settings → Custom data → Shop → compass.quizzes, or the publish toast).
+
+If a link handle is saved before step 3, publishing stops with "Compass needs file access: open the app and approve the new
+permission"; nothing on the storefront changes until it succeeds.
+
+Rollback of one linked quiz: clear its link handle on the Quizzes page (saving republishes); the link is gone at once, its file
+is deleted by a later publish that has a handle quiz. Files are named by content hash: an unchanged quiz keeps its file, a changed one gets a new
+file; the old one stays for one more publish (open pages may still fetch it) and is deleted on the publish after that.

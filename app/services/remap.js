@@ -5,14 +5,24 @@
 export function referencedIds(def) {
   const ids = new Map();
   const take = (a, label) =>
-    (a || []).forEach((x) => {
+    (Array.isArray(a) ? a : []).forEach((x) => {
       if (typeof x !== "string") return;
       if (!ids.has(x)) ids.set(x, new Set());
       if (label) ids.get(x).add(label);
     });
+  const arr = (v) => (Array.isArray(v) ? v : v && typeof v === "object" ? [v] : []);
   for (const q of def.questions || [])
     for (const b of q.blocks || [])
-      for (const c of b.preferences?.choices || []) take(c.upvotedCollectionsIds, c.label), take(c.upvotedProductsIds, c.label);
+      for (const c of b.preferences?.choices || []) {
+        take(c.upvotedCollectionsIds, c.label), take(c.upvotedProductsIds, c.label);
+        // rank mode (CONTRACT §2.1): ranked lists, closest-scent anchor, note boosts, disliked families
+        take(arr(c.matches).map((m) => m?.id), c.label);
+        take([c.similar?.id], c.label);
+        arr(c.boost).forEach((x) => take(x?.ids, c.label));
+        take(c.demote, c.label);
+      }
+  take(arr(def.scents).map((s) => s?.id), "Scent list");
+  take(def.cards?.bundle?.eligibleIds, "Set builder");
   for (const r of def.results || [])
     for (const s of r.sections || [])
       for (const b of s.blocks || []) {
@@ -60,6 +70,25 @@ export function emailConsent(def) {
         return { optInLevel: p.shopifyOptInLevel === "CONFIRMED_OPT_IN" ? "CONFIRMED_OPT_IN" : "SINGLE_OPT_IN" };
     }
   return null;
+}
+
+// Marketing consent for one run. An email step with a consent checkbox (preferences.consentLabel) subscribes only the
+// visitor who ticked it (consent === true from the proxy); a step without one keeps the quiz-wide setting (emailConsent).
+export function leadConsent(def, consent) {
+  for (const q of def?.questions || [])
+    for (const b of q.blocks || []) {
+      const p = b.preferences || {};
+      if ((b.type === "email" || p.type === "email") && typeof p.consentLabel === "string" && p.consentLabel.trim())
+        return consent === true ? { optInLevel: (p.shopifyOptInLevel ?? b.shopifyOptInLevel) === "CONFIRMED_OPT_IN" ? "CONFIRMED_OPT_IN" : "SINGLE_OPT_IN" } : null;
+    }
+  return emailConsent(def || {});
+}
+
+// For the storefront of a quiz that doesn't subscribe leads: email steps lose their consent box (a tick would do nothing).
+export function withoutConsentBox(def) {
+  if (!(def?.questions || []).some((q) => (q.blocks || []).some((b) => b?.preferences?.consentLabel != null))) return def;
+  return { ...def, questions: def.questions.map((q) => ({ ...q, blocks: (q.blocks || []).map((b) =>
+    b?.preferences?.consentLabel != null ? { ...b, preferences: { ...b.preferences, consentLabel: undefined } } : b) })) };
 }
 
 // Quiz.archetypes ({variableRef: [collectionGid]}) → variableUpvotes on the upvotes slots blocks of the first
@@ -113,6 +142,8 @@ export function metafieldText(type, value) {
 // Quiz.cards → def.cards, the part the storefront reads: { subtitles: {productGid: text}, bundle: {handle, productId, max, label} }.
 // fieldText = {productGid: {"ns.key": text}} for every product the quiz can show (resolveCatalog). A typed subtitle wins over
 // the metafields; products the quiz can't show are dropped so the metafield stays small.
+// The quiz file's own def.cards is the base: Quiz.cards subtitles replace its subtitles, a Quiz.cards bundle replaces the
+// product (handle, productId, max, label) but keeps the file's offer and eligibleIds; nothing set here = the file's cards.
 export function applyCards(def, cards, fieldText) {
   const fields = Array.isArray(cards?.fields) ? cards.fields : [];
   const own = cards?.subtitles || {};
@@ -127,7 +158,16 @@ export function applyCards(def, cards, fieldText) {
     ? { handle: b.handle, productId: String(b.productId).split("/").pop(), max: Math.min(Math.max(Number(b.max) || 6, 1), 12), label: String(b.label || "").slice(0, 80) }
     : null;
   if (!Object.keys(subtitles).length && !bundle) return def;
-  return { ...def, cards: { subtitles, bundle } };
+  const base = def.cards && typeof def.cards === "object" && !Array.isArray(def.cards) ? def.cards : {};
+  const fileBundle = base.bundle && typeof base.bundle === "object" ? base.bundle : null;
+  return {
+    ...def,
+    cards: {
+      ...base,
+      subtitles: Object.keys(subtitles).length ? subtitles : base.subtitles || {},
+      bundle: bundle ? { ...(fileBundle || {}), ...bundle } : fileBundle,
+    },
+  };
 }
 
 // ---- the same quiz on another store (def.sources) ----

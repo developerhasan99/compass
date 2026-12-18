@@ -185,7 +185,7 @@ export function flowGraph(def) {
   qs.forEach((q, i) => {
     const seen = new Set();
     for (const rule of q.logic?.jumpLogic || []) {
-      if (!rule?.conditions?.length) continue;
+      if (!Array.isArray(rule?.conditions) || !rule.conditions.length) continue;
       const to = resolve(def, i, rule.destinationRef);
       edges.push({ from: q.ref, to, label: ruleLabel(def, rule, idx, vars), kind: "rule" });
       seen.add(to);
@@ -257,11 +257,20 @@ export function flowGraph(def) {
 }
 
 // ---- validation: errors block save/publish, warnings are shown ----
+// Same patterns as the storefront and the proxy (proxy.event.jsx REF, storefront.js HANDLE_RE): kept here so this file
+// stays importable in the browser.
+const REF_RE = /^[A-Za-z0-9_:/.-]{1,128}$/;
+const HANDLE = /^[a-z0-9][a-z0-9-]{0,40}$/;
+const ENDS_AT = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/;
+const TERMS_URL = /^\/[A-Za-z0-9_/-]{1,100}$/;
+
 export function validate(def) {
   const errors = [], warnings = [];
   const qs = def?.questions;
   if (!Array.isArray(qs) || !qs.length) return { errors: ["The quiz needs at least one question."], warnings };
   if (!Array.isArray(def.results) || !def.results.length) errors.push("The quiz needs a results page.");
+  if (def.handle != null && !(typeof def.handle === "string" && HANDLE.test(def.handle)))
+    errors.push(`The quiz file's handle "${def.handle}" isn't valid: lowercase letters, numbers and dashes (max 41).`);
 
   const refs = new Set();
   const dup = (r, what) => {
@@ -314,6 +323,7 @@ export function validate(def) {
     }
     if (!questionTitle(q).trim()) warnings.push(`${title}: no question text.`);
     for (const rule of q.logic?.jumpLogic || []) {
+      if (rule?.conditions != null && !Array.isArray(rule.conditions)) { errors.push(`${title}: a rule's conditions aren't a list.`); continue; }
       if (!rule?.conditions?.length) { warnings.push(`${title}: a rule has no conditions and is ignored.`); continue; }
       rule.conditions.forEach((c) => checkCondition(c, title));
       const d = rule.destinationRef;
@@ -325,7 +335,54 @@ export function validate(def) {
 
   for (const r of def.results || [])
     for (const s of r.sections || [])
-      for (const rule of s.logic?.showLogic || []) (rule?.conditions || []).forEach((c) => checkCondition(c, "Results"));
+      for (const rule of s.logic?.showLogic || []) {
+        if (rule?.conditions != null && !Array.isArray(rule.conditions)) errors.push("Results: a rule's conditions aren't a list.");
+        else (rule?.conditions || []).forEach((c) => checkCondition(c, "Results"));
+      }
+
+  // Rules outside the questions: text variants (content[key].variants[].when) and the results offer.
+  const checkRule = (rule, where) => {
+    if (rule && typeof rule === "object" && rule.conditions != null && !Array.isArray(rule.conditions))
+      return errors.push(`${where}: a rule's conditions aren't a list.`);
+    if (!rule || typeof rule !== "object" || !Array.isArray(rule.conditions) || !rule.conditions.length)
+      return warnings.push(`${where}: a rule has no conditions and is ignored.`);
+    rule.conditions.forEach((c) => checkCondition(c, where));
+  };
+  for (const [k, entry] of Object.entries(def.content && typeof def.content === "object" ? def.content : {}))
+    if (Array.isArray(entry?.variants)) entry.variants.forEach((v) => checkRule(v?.when, `Text "${k}"`));
+  const offer = def.cards?.bundle?.offer;
+  if (offer && typeof offer === "object") {
+    if (offer.firstWhen != null) checkRule(offer.firstWhen, "Results offer");
+    if (offer.signature != null) checkRule(offer.signature, "Results offer");
+    if (offer.endsAt != null && !(typeof offer.endsAt === "string" && ENDS_AT.test(offer.endsAt)))
+      warnings.push(`Results offer: the end date "${offer.endsAt}" isn't YYYY-MM-DD HH:MM:SS, so no countdown is shown.`);
+    if (offer.termsUrl != null && !(typeof offer.termsUrl === "string" && TERMS_URL.test(offer.termsUrl)))
+      warnings.push("Results offer: the terms link must be a path on this store (e.g. /policies/refund-policy); it isn't shown.");
+  }
+  const eligible = def.cards?.bundle?.eligibleIds;
+  if (eligible != null && !(Array.isArray(eligible) && eligible.every((x) => typeof x === "string")))
+    warnings.push("Results offer: the set's product list (eligibleIds) isn't a list of product ids; it is ignored.");
+
+  // Ids the storefront reports to the app: one the proxy can't accept loses that answer in analytics and leads.
+  const bad = [];
+  const ref = (r) => r != null && !(typeof r === "string" && REF_RE.test(r)) && bad.push(String(r));
+  for (const q of qs) {
+    ref(q.ref);
+    for (const b of q.blocks || []) {
+      ref(b.ref);
+      (b.preferences?.choices || []).forEach((c) => ref(c?.ref));
+    }
+  }
+  (Array.isArray(def.variables) ? def.variables : []).forEach((v) => ref(v?.ref));
+  for (const r of def.results || []) {
+    ref(r.ref);
+    for (const s of r.sections || []) (ref(s.ref), s.blocks.forEach((b) => ref(b?.ref)));
+  }
+  if (bad.length) warnings.push(`Some ids use characters the storefront can't report (letters, numbers, _ : / . - only): ${bad.slice(0, 5).join(", ")}${bad.length > 5 ? "…" : ""}.`);
+  // The proxy stores up to 32 picks per block (app/routes/proxy.event.jsx).
+  const picks = (p) => Math.min(Number(p.maxSelected) || Infinity, (p.choices || []).length);
+  if (qs.some((q) => (q.blocks || []).some((b) => b?.preferences?.multipleSelection && picks(b.preferences) > 32)))
+    warnings.push("A question allows more than 32 picks; analytics and leads keep only the first 32.");
 
   const g = flowGraph(def);
   const loops = g.nodes.filter((n) => n.loop).map((n) => `"${n.title}"`);

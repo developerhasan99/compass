@@ -174,3 +174,58 @@ test("gql: a throttled call waits and asks again; other errors fail at once", as
   await assert.rejects(gql(admin([{ errors: [{ message: "Field 'x' doesn't exist" }] }, { data: {} }]), "{ x }"), /doesn't exist/);
   assert.equal(calls, 1);
 });
+
+// ---- gift quiz keys (docs/GIFT-QUIZ-CONTRACT.md §3.3, §3.4) ----
+import { leadConsent, withoutConsentBox } from "../services/remap.js";
+
+test("referencedIds covers rank lists, the scent list and the set builder, so they link and reach the catalog", () => {
+  const P = (n) => `gid://shopify/Product/${n}`;
+  const def = {
+    questions: [{ blocks: [{ preferences: { choices: [
+      { label: "Libre", matches: [{ id: P(1), match: 95, tier: 3, pin: true }, { id: 5 }], similar: { id: P(2), tier: 1 } },
+      { label: "Vanilj", boost: { tier: 2, add: 2, ids: [P(3)] } },
+      { label: "Rökiga", boost: [{ add: 1, ids: [P(4)] }], demote: [P(5), null] },
+    ] } }] }],
+    scents: [{ id: P(6) }, { no: "007" }],
+    cards: { bundle: { productId: "8468974764102", eligibleIds: [P(7)] } },
+  };
+  const refs = referencedIds(def);
+  assert.deepEqual([...refs.keys()], [P(1), P(2), P(3), P(4), P(5), P(6), P(7)]);
+  assert.deepEqual([...refs.get(P(1))], ["Libre"]);
+  assert.deepEqual([...refs.get(P(6))], ["Scent list"]);
+  assert.deepEqual([...refs.get(P(7))], ["Set builder"]);
+  assert.deepEqual([...referencedIds({ questions: [{ blocks: [{ preferences: { choices: [{ matches: "x", boost: 3, demote: {} }] } }] }], scents: {} }).keys()], [], "junk shapes are ignored");
+});
+
+test("applyCards keeps the file's offer and set list; Quiz.cards only swaps the product", () => {
+  const offer = { layout: "set", endsAt: "2026-12-18 23:59:59", checkout: false, termsUrl: "/policies/refund-policy" };
+  const def = { questions: [], cards: { bundle: { handle: "6-x-50ml-parfymflasko", productId: "1", max: 6, eligibleIds: ["a"], offer }, subtitles: { a: "file line" } } };
+  assert.equal(applyCards(def, {}, {}), def, "nothing set in Compass = the file's cards as they are");
+  const out = applyCards(def, { bundle: { productId: "gid://shopify/Product/9", handle: "other-set", max: 4, label: "Ta alla" } }, {});
+  assert.deepEqual(out.cards.bundle, { handle: "other-set", productId: "9", max: 4, label: "Ta alla", eligibleIds: ["a"], offer });
+  assert.deepEqual(out.cards.subtitles, { a: "file line" }, "no subtitles typed here: the file's stay");
+  const typed = applyCards(def, { subtitles: { "gid://shopify/Product/2": "mine" } }, { "gid://shopify/Product/2": {} });
+  assert.deepEqual(typed.cards.subtitles, { "gid://shopify/Product/2": "mine" });
+  assert.equal(typed.cards.bundle.offer, offer, "subtitles only: the file's bundle stays");
+});
+
+test("leadConsent: a consent checkbox subscribes only a visitor who ticked it; without one, the step's setting", () => {
+  const withBox = (extra = {}) => ({ questions: [{ blocks: [{ ref: "e-me", type: "email", preferences: { type: "email", consentLabel: "Ja tack", ...extra } }] }] });
+  assert.deepEqual(leadConsent(withBox(), true), { optInLevel: "SINGLE_OPT_IN" });
+  assert.equal(leadConsent(withBox(), false), null);
+  assert.equal(leadConsent(withBox(), "true"), null, "only a real true counts");
+  assert.equal(leadConsent(withBox({ shopifyConsentState: "SUBSCRIBED" }), false), null, "the box wins over the quiz-wide setting");
+  assert.deepEqual(leadConsent(withBox({ shopifyOptInLevel: "CONFIRMED_OPT_IN" }), true), { optInLevel: "CONFIRMED_OPT_IN" });
+  assert.deepEqual(leadConsent(sweden, false), { optInLevel: "SINGLE_OPT_IN" }, "Sweden (no box) keeps today's behaviour");
+  assert.equal(leadConsent({ questions: [] }, true), null);
+  assert.equal(leadConsent(withBox({ consentLabel: "  " }), true), null, "an empty label is no checkbox");
+});
+
+test("withoutConsentBox: email steps lose the box (quiz doesn't subscribe), everything else and the input stay", () => {
+  const def = { name: "x", questions: [{ ref: "q", blocks: [{ ref: "e", type: "input", preferences: { type: "email", consentLabel: "Ja tack", skipLabel: "Hoppa över" } }, { ref: "n", type: "button" }] }] };
+  const out = JSON.parse(JSON.stringify(withoutConsentBox(def)));
+  assert.deepEqual(out.questions[0].blocks[0].preferences, { type: "email", skipLabel: "Hoppa över" });
+  assert.equal(def.questions[0].blocks[0].preferences.consentLabel, "Ja tack", "the stored quiz is untouched");
+  assert.equal(withoutConsentBox(sweden), sweden, "no box: same object");
+  assert.deepEqual(withoutConsentBox({}), {});
+});

@@ -43,10 +43,12 @@ model Quiz {
   cards          Json     @default("{}") // result cards: {fields: ["ns.key"], subtitles: {productGid: text}, bundle: {productId, handle, title, max, label}}, applied at publish
   pushLeads      Boolean  @default(false) // completed runs with an email → Shopify customer + tags
   subscribeLeads Boolean  @default(false) // …and email marketing SUBSCRIBED (single opt-in)
+  handle         String? // link handle: the quiz opens on #quiz-<handle> (published as a Shopify file + index link); null = none
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 
   @@index([shop])
+  @@unique([shop, handle])
 }
 
 /// One quiz run. Id is generated in the browser; every event overwrites the row (idempotent).
