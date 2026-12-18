@@ -784,6 +784,18 @@
   var info = {}; // gid → { title, image, handle } for picker items
   var picker = null;
   function swapTo(slot, gid) {
+    if (setOn()) {
+      var s = setParts().set.slice();
+      if (!(slot >= 0 && slot < s.length) || s.indexOf(gid) !== -1 || !setOk(gid)) return;
+      s[slot] = gid;
+      state.setPack = s;
+      state.recommended = setRecommended();
+      save();
+      report();
+      render();
+      var got = info[gid];
+      return toast(T("in_set", { title: got ? got.title : "" }));
+    }
     var p = pack();
     if (!(slot > 0 && slot < p.length) || p.indexOf(gid) !== -1 || !catalog.products[gid]) return;
     p[slot] = gid;
@@ -808,7 +820,8 @@
     var tabs = [{ id: "", label: T("picker_matches") }].concat(((o.picker && o.picker.tabs) || []).filter(function (t) {
       return t && /^[a-z0-9-]+$/.test(t.collection || "");
     }).map(function (t) { return { id: t.collection, label: t.label || t.collection }; }));
-    var first = info[pack()[slot]];
+    var cg = (setOn() ? setParts().set : pack())[slot];
+    var first = info[cg] || (SCENTS[cg] && SCENTS[cg].name ? { title: SCENTS[cg].name } : null);
     var dlg = document.createElement("dialog");
     dlg.className = "cq-picker";
     dlg.setAttribute("aria-label", T("picker_title", { title: first ? first.title : "" }));
@@ -830,11 +843,12 @@
     if (picker.lists[id]) return picker.lists[id];
     var job;
     if (!id) {
-      var ranked = candidates();
+      var ranked = candidates().filter(function (g) { return !setOn() || setOk(g); }); // the set takes only bundle scents
       job = Promise.all(ranked.slice(0, 24).map(function (g) {
         return productJson(catalog.products[g]).then(function (p) {
+          // set results name scents like their tiles (the quiz's scent names), not by product title
           if (!inStock(p)) { gone[g] = true; return null; }
-          info[g] = { title: p.title, image: productImg(p, 300), handle: catalog.products[g] };
+          info[g] = { title: setOn() ? scentName(g, p) : p.title, image: productImg(p, 300), handle: catalog.products[g] };
           return g;
         }, function () { gone[g] = true; return null; });
       })).then(function (a) { return a.filter(Boolean); });
@@ -845,7 +859,7 @@
           return (j.products || []).filter(inStock).map(function (p) {
             var g = "gid://shopify/Product/" + p.id;
             var src = p.images && p.images[0] && p.images[0].src;
-            if (!info[g]) info[g] = { title: p.title, image: src ? src + (src.indexOf("?") > 0 ? "&" : "?") + "width=300" : "", handle: p.handle };
+            if (!info[g]) info[g] = { title: setOn() ? scentName(g, p) : p.title, image: src ? src + (src.indexOf("?") > 0 ? "&" : "?") + "width=300" : "", handle: p.handle };
             return g;
           });
         }).catch(function () { return []; });
@@ -858,8 +872,8 @@
     Array.prototype.forEach.call(dlg.querySelectorAll(".cq-pk-tab"), function (b) {
       b.setAttribute("aria-selected", String(!q && b.getAttribute("data-tab") === picker.tab));
     });
-    var inSet = pack(), excluded = E.recommend(quiz, pathAnswers(), catalog).excluded;
-    var ok = function (g) { return catalog.products[g] && !gone[g] && inSet.indexOf(g) === -1 && excluded.indexOf(g) === -1 && info[g]; };
+    var inSet = setOn() ? setParts().set : pack(), excluded = E.recommend(quiz, pathAnswers(), catalog).excluded;
+    var ok = function (g) { return catalog.products[g] && !gone[g] && inSet.indexOf(g) === -1 && excluded.indexOf(g) === -1 && info[g] && (!setOn() || setOk(g)); };
     var done = function (items) {
       var grid = dlg.querySelector(".cq-pk-grid");
       grid.innerHTML = items.length ? items.map(function (g) {
@@ -924,10 +938,14 @@
   var sized = function (u, w) { return /^(https?:)?\/\//.test(u) ? u + (u.indexOf("?") > -1 ? "&" : "?") + "width=" + w : u; };
   // best = first candidate; set = the first `max` candidates in cards.bundle.eligibleIds (ranking order), or none;
   // more = the next offer.more candidates after the best (set membership ignored).
+  var setOk = function (g) { var el = bundleOffer().eligible; return !!(catalog.products && catalog.products[g]) && !gone[g] && (!el || el.indexOf(g) !== -1); };
   function setParts() {
     var b = bundleOffer(), c = candidates().filter(function (g) { return catalog.products && catalog.products[g]; });
     var el = b.eligible;
     var set = c.filter(function (g) { return !el || el.indexOf(g) !== -1; }).slice(0, b.max);
+    // the visitor's swaps (swapTo), while all of them are still sellable
+    var mine = state.setPack;
+    if (Array.isArray(mine) && mine.length === b.max && set.length >= b.max && mine.every(function (g, i) { return setOk(g) && mine.indexOf(g) === i; })) set = mine.slice();
     return { best: c[0] || null, set: set.length >= b.max ? set : [], more: c.slice(1, 1 + Math.max(0, Number(b.offer.more) || 0)) };
   }
   function setRecommended() {
@@ -1004,35 +1022,39 @@
     var pad = function (n) { return (n < 10 ? "0" : "") + n; };
     return pad(Math.floor(ms / 60e3)) + ":" + pad(Math.floor((ms % 60e3) / 1000)) + "." + pad(Math.floor((ms % 1000) / 10));
   }
+  // Same look as the offer clock (minute and second cells), counting the sprint down.
+  var sprintPart = function (ms, u) {
+    var n = u === "m" ? Math.floor(ms / 60e3) : Math.floor((ms % 60e3) / 1000);
+    return (n < 10 ? "0" : "") + n;
+  };
   function viewSprint() {
     var k = T("ends_in"), left = sprintLeft();
-    // The negative delay lines the once-a-second pulse up with the seconds digit after a re-render.
     return '<div class="cq-clock cq-sprint' + (left ? "" : " is-done") + '" role="timer">' + (k ? '<span class="cq-clock-k">' + esc(k) + "</span>" : "") +
-      '<strong class="cq-sprint-time" style="animation-delay:-' + (1000 - (left % 1000 || 1000)) + 'ms">' + mmss(left) + "</strong></div>";
+      '<span class="cq-clock-cells">' + ["m", "s"].map(function (u) {
+        return '<span class="cq-clock-cell" data-u="' + u + '"><b class="cq-sprint-' + u + '">' + sprintPart(left, u) + "</b><small>" + esc(T("unit_" + u)) + "</small></span>";
+      }).join("") + "</span></div>";
   }
   function startSprint() {
-    var el = root.querySelector(".cq-sprint-time"), box = root.querySelector(".cq-sprint"), run = clockRun;
-    if (!el) return;
+    var m = root.querySelector(".cq-sprint-m"), s = root.querySelector(".cq-sprint-s"), box = root.querySelector(".cq-sprint");
+    if (!m || !s) return;
     var tick = function () {
-      if (run !== clockRun) return; // render() or close stopped it
-      if (el.isConnected === false) return stopClock();
+      if (m.isConnected === false) return stopClock(); // results re-rendered or closed
       var left = sprintLeft();
-      el.textContent = mmss(left);
+      m.textContent = sprintPart(left, "m");
+      s.textContent = sprintPart(left, "s");
       if (!left) {
         if (box && box.classList) box.classList.add("is-done");
-        return stopClock();
+        stopClock();
       }
-      if (RAF) RAF(tick);
     };
     tick();
-    if (!RAF && run === clockRun) clockTimer = setInterval(tick, 100);
+    if (sprintLeft()) clockTimer = setInterval(tick, 250);
   }
 
-  var clockTimer = null, clockRun = 0;
+  var clockTimer = null;
   function stopClock() {
     if (clockTimer) clearInterval(clockTimer);
     clockTimer = null;
-    clockRun++; // ends a running sprint frame loop
   }
   function startClock() {
     stopClock();
@@ -1124,8 +1146,9 @@
       (view ? '<a class="cq-sb-view" href="' + esc(pdp(gid)) + '">' + esc(view) + "</a>" : "") + "</div>";
   }
   function viewSetTile(p, gid) {
-    var ins = (SCENTS[gid] || {}).inspired || {};
-    return '<div class="cq-st-ph">' + setPhoto(gid, p, 360) + "</div><b>" + esc(scentName(gid, p)) + "</b>" + (ins.name ? "<small>" + esc(ins.name) + "</small>" : "");
+    var ins = (SCENTS[gid] || {}).inspired || {}, i = setParts().set.indexOf(gid), name = scentName(gid, p);
+    return '<div class="cq-st-ph">' + setPhoto(gid, p, 360) + "</div><b>" + esc(name) + "</b>" + (ins.name ? "<small>" + esc(ins.name) + "</small>" : "") +
+      (i > -1 ? '<button type="button" class="cq-swap cq-st-swap" data-act="swap" data-slot="' + i + '" aria-label="' + esc(T("swap") + " " + name) + '">' + esc(T("swap")) + "</button>" : "");
   }
   function viewSetMore(p, gid) {
     var ins = (SCENTS[gid] || {}).inspired || {}, pct = matchOf(gid), v = defaultVariant(p), ib = T("inspired_by"), img = productImg(p, 400);
@@ -1163,7 +1186,7 @@
         .then(function (p) {
           // A sold-out scent can't go in the set (the bundle builder leaves it out and checkout stalls): next best instead.
           if ((view === "pick" || view === "best" || set) && !inStock(p)) throw p;
-          info[gid] = { title: p.title, image: productImg(p, 300), handle: handle };
+          info[gid] = { title: setOn() ? scentName(gid, p) : p.title, image: productImg(p, 300), handle: handle };
           if (set) {
             card.innerHTML = view === "sbest" ? viewSetBest(p, gid) : view === "stile" ? viewSetTile(p, gid) : viewSetMore(p, gid);
             card.className = String(card.className || "").replace(/\s*is-loading/, "");
@@ -1283,7 +1306,7 @@
     var dest = E.next(quiz, q.ref, pathAnswers());
     if (dest === E.RESULTS) {
       state.completed = true;
-      state.pack = null;
+      state.pack = null; state.setPack = null;
       state.sprintEnd = null;
       if (setOn()) state.recommended = setRecommended();
       else if (offerOn()) state.recommended = pack().slice();
@@ -1303,7 +1326,7 @@
     if (state.completed) {
       state.completed = false;
       state.recommended = [];
-      state.pack = null;
+      state.pack = null; state.setPack = null;
       state.sprintEnd = null;
       analyzing = false;
     } else if (state.path.length < 2) return;

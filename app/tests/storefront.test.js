@@ -1090,67 +1090,66 @@ test("set results: reviews with their title sit between the guarantee line and m
   assert.doesNotMatch(plain.screen.innerHTML, /cq-reviews/, "no def.reviews: results as before");
 });
 
-test("sprint clock: 01:30.00 on the first results view, ticks per frame, keeps its deadline on re-render, fresh after back + finish", async () => {
+test("sprint clock: the offer clock's minute/second cells from the first results view, kept on re-render, fresh after back + finish, stops at zero", async () => {
   let now = new Date(2026, 11, 18, 12, 0, 0).getTime();
   class FakeDate extends Date {
     constructor(...a) { super(...(a.length ? a : [now])); }
     static now() { return now; }
   }
-  const frames = [], added = [];
-  const time = { textContent: "", isConnected: true }, box = { classList: { add: (c) => added.push(c), remove() {} } };
+  const added = [];
+  const m = { textContent: "", isConnected: true }, sec = { textContent: "" }, box = { classList: { add: (c) => added.push(c), remove() {} } };
   const def = giftQuiz();
-  def.cards.bundle.offer.sprintSeconds = 90;
-  const { C, screen, store } = await bootGift({ def, globals: { Date: FakeDate, requestAnimationFrame: (f) => frames.push(f) },
-    parts: { ".cq-sprint-time": time, ".cq-sprint": box } });
+  def.cards.bundle.offer.sprintSeconds = 150;
+  const { C, screen, store, intervals } = await bootGift({ def, globals: { Date: FakeDate },
+    parts: { ".cq-sprint-m": m, ".cq-sprint-s": sec, ".cq-sprint": box } });
+  const live = () => intervals.filter(Boolean).length;
   finishSelf(C);
   const h = screen.innerHTML;
-  assert.match(h, /<div class="cq-clock cq-sprint" role="timer"><span class="cq-clock-k">Erbjudandet går ut om<\/span><strong class="cq-sprint-time" style="animation-delay:-0ms">01:30\.00<\/strong><\/div>/);
-  assert.doesNotMatch(h, /cq-clock-cells/, "the midnight clock is replaced");
-  assert.equal(C.state().sprintEnd, now + 90_000);
-  assert.ok(store["compass:gift-sv"].includes(`"sprintEnd":${now + 90_000}`), "saved, so a refresh keeps counting");
-  assert.equal(time.textContent, "01:30.00");
+  assert.match(h, /<div class="cq-clock cq-sprint" role="timer"><span class="cq-clock-k">Erbjudandet går ut om<\/span><span class="cq-clock-cells"><span class="cq-clock-cell" data-u="m"><b class="cq-sprint-m">02<\/b><small>[^<]*<\/small><\/span><span class="cq-clock-cell" data-u="s"><b class="cq-sprint-s">30<\/b>/);
+  assert.doesNotMatch(h, /data-u="[dh]"/, "minutes and seconds only");
+  assert.equal(C.state().sprintEnd, now + 150_000);
+  assert.ok(store["compass:gift-sv"].includes(`"sprintEnd":${now + 150_000}`), "saved, so a refresh keeps counting");
+  assert.deepEqual([m.textContent, sec.textContent], ["02", "30"]);
   now += 30_250;
-  frames.shift()();
-  assert.equal(time.textContent, "00:59.75");
+  intervals.findLast(Boolean)();
+  assert.deepEqual([m.textContent, sec.textContent], ["01", "59"]);
 
   C.close();
   C.open("doftguide");
-  assert.equal(C.state().sprintEnd, now - 30_250 + 90_000, "same deadline after a re-render");
-  assert.match(screen.innerHTML, /style="animation-delay:-250ms">00:59\.75</);
-  frames.splice(0).forEach((f) => f()); // the old loop ends, the new one keeps going
-  assert.equal(frames.length, 1, "one frame loop runs");
+  assert.equal(C.state().sprintEnd, now - 30_250 + 150_000, "same deadline after a re-render");
+  assert.match(screen.innerHTML, /cq-sprint-m">01<[^]*cq-sprint-s">59</);
+  assert.equal(live(), 1, "one clock runs");
 
   C.back();
   assert.equal(C.state().sprintEnd, null, "leaving the results drops the deadline");
   now += 120_000;
   C.next();
-  assert.equal(C.state().sprintEnd, now + 90_000, "a new result starts a full 1:30");
-  assert.match(screen.innerHTML, />01:30\.00</);
+  assert.equal(C.state().sprintEnd, now + 150_000, "a new result starts a full 2:30");
+  assert.match(screen.innerHTML, /cq-sprint-m">02<[^]*cq-sprint-s">30</);
 
-  frames.splice(0);
-  now += 91_000;
+  now += 151_000;
   C.close(); C.open("doftguide");
-  assert.match(screen.innerHTML, /class="cq-clock cq-sprint is-done"[^]*>00:00\.00</);
-  assert.equal(time.textContent, "00:00.00");
+  assert.match(screen.innerHTML, /class="cq-clock cq-sprint is-done"[^]*cq-sprint-m">00<[^]*cq-sprint-s">00</);
+  assert.deepEqual([m.textContent, sec.textContent], ["00", "00"]);
   assert.deepEqual(added, ["is-done"]);
-  assert.equal(frames.length, 0, "stopped at zero");
+  assert.equal(live(), 0, "stopped at zero");
   C.retake();
   assert.equal(C.state().sprintEnd, undefined, "a retake starts without a deadline");
 });
 
-test("sprint clock without requestAnimationFrame ticks on the clock interval; off when sprintSeconds is invalid", async () => {
+test("sprint clock: a detached clock stops itself; off when sprintSeconds is invalid", async () => {
   let now = 1_000_000;
   class FakeDate extends Date { static now() { return now; } }
-  const time = { textContent: "", isConnected: true };
+  const m = { textContent: "", isConnected: true }, sec = { textContent: "" };
   const def = giftQuiz();
   def.cards.bundle.offer.sprintSeconds = 90;
-  const { C, intervals } = await bootGift({ def, globals: { Date: FakeDate }, parts: { ".cq-sprint-time": time } });
+  const { C, intervals } = await bootGift({ def, globals: { Date: FakeDate }, parts: { ".cq-sprint-m": m, ".cq-sprint-s": sec } });
   finishSelf(C);
   const i = intervals.findLastIndex(Boolean);
   now += 1_500;
   intervals[i]();
-  assert.equal(time.textContent, "01:28.50");
-  time.isConnected = false;
+  assert.deepEqual([m.textContent, sec.textContent], ["01", "28"]);
+  m.isConnected = false;
   intervals[i]();
   assert.equal(intervals[i], null, "a detached clock stops itself");
 
@@ -1163,4 +1162,25 @@ test("sprint clock without requestAnimationFrame ticks on the clock interval; of
     assert.doesNotMatch(b.screen.innerHTML, /cq-sprint/);
     assert.equal(b.C.state().sprintEnd, null, "no deadline when off");
   }
+});
+
+test("set results: a swap button on every tile; a swap keeps its slot, takes only bundle scents, goes to the bundle page; Back drops it", async () => {
+  const { C, ctx, screen, cards } = await bootGift();
+  finishSelf(C);
+  await flush(); await flush();
+  const tiles = () => [...screen.innerHTML.matchAll(/class="cq-stile[^"]*" data-handle="(g\d)"/g)].map((x) => x[1]);
+  assert.deepEqual(tiles(), ["g4", "g3", "g6"]);
+  assert.deepEqual(cardOf(cards, "stile").map((t) => (t.innerHTML.match(/class="cq-swap cq-st-swap" data-act="swap" data-slot="(\d)"/) || [])[1]), ["0", "1", "2"]);
+  C.swap(1, G(4));
+  C.swap(1, G(7));
+  C.swap(5, G(2));
+  assert.deepEqual(tiles(), ["g4", "g3", "g6"], "no duplicate, nothing outside eligibleIds, no slot past the set");
+  C.swap(1, G(2));
+  assert.deepEqual(tiles(), ["g4", "g2", "g6"], "the swap keeps its slot");
+  assert.deepEqual([...C.state().setPack], [4, 2, 6].map(G));
+  await C.bundle();
+  assert.equal(ctx.location.href, "/sv-se/products/set6?compass_bundle=104,102,106");
+  C.back();
+  C.next();
+  assert.deepEqual(tiles(), ["g4", "g3", "g6"], "a new result starts from the ranking");
 });

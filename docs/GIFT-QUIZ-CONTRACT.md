@@ -496,8 +496,9 @@ results are unchanged: the new questions only carry `customerTags`.
 
 ### 7.1 New screens and order
 - **Self**: start > gender > favourite > **Q1 `q-alc`** > **S1 `q-s1-often|once|never`** (by answer) > style track of the
-  gender > feel > **S2 `q-s2`** > notes > dislikes > **Q2 `q-rit`** > **S3 `q-s3-variety`** (variety) or **`q-s3-sig`**
-  (signature, not sure) > **L `q-l-me`** > email > results.
+  gender > feel > **S2 `q-s2`** > notes > dislikes > **Q2 `q-rit`** > variety: **`q-s3-variety`** (loading screen
+  "doftgarderob" with ticks + carousel, 5000 ms, no offer copy) > email; signature, not sure: **S3 `q-s3-sig`** > **L `q-l-me`**
+  > email > results.
 - **Gift**: start > relation > gender > **G2 `q-g2`** (owns the gender jump) > their perfume > [style/feel when no favourite]
   > **Q3 `q-bb`** > **G1 `q-g1-yes`** or **`q-g1-no`** (no, not sure) > occasion > **G3 `q-g3`** > how sure > **L `q-l-gift`**
   > email > results.
@@ -511,13 +512,15 @@ results are unchanged: the new questions only carry `customerTags`.
 
 ### 7.2 Renderer extensions (all optional; old renderers ignore them, a quiz without them renders as before)
 1. **Auto-advance**: `question.preferences.autoMs` (500..10000, else off). No Next button; the screen moves on after `autoMs`;
-   Back skips auto screens. Used by `q-l-me`, `q-l-gift` (3000 ms; the button block stays as fallback).
+   Back skips auto screens. Used by `q-l-me`, `q-l-gift` (3000 ms) and `q-s3-variety` (5000 ms); the button block stays as fallback.
 2. **Reviews carousel**: `def.reviews = { rating, count, items: [{ stars 1..5, text, name }] }` from
    `dev/magyx-gift-quiz.reviews.json` (`{ sv, en, meta }`, generator copies `reviews[lang]` and fails on a missing language or
    a broken item). Block `{ type: "reviews" }` on stop screens; on set results right after the guarantee line. Content keys
    `reviews_title`, `reviews_summary` (`{{rating}}`, `{{count}}`). No Trustpilot name, logo or link anywhere.
-3. **Sprint timer**: `cards.bundle.offer.sprintSeconds` (10..3600, here 90) replaces the set's clock with a 01:30.00 countdown
-   from the moment results first show; kept across a refresh, restarted on a new result. `endsAt` stays for old renderers.
+3. **Sprint timer**: `cards.bundle.offer.sprintSeconds` (10..3600, here 150) turns the set's clock (same look: minute and
+   second cells) into a 2:30 countdown from the moment results first show; kept across a refresh, restarted on a new result. `endsAt` stays for old renderers.
+4. **Swap in the set**: every set tile has a swap button (`data-act="swap"`); the picker offers bundle-eligible scents
+   only; the swaps live in `state.setPack` (dropped on Back from results and on a new run) and go to the bundle page.
 
 ### 7.3 Set first
 `firstWhen` (any): how sure = no, 2+ "don't know", **ritual = variety**, **blind buy = no / not sure**.

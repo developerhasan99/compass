@@ -45,15 +45,15 @@ const MX = {
   sv: {
     alc_h: "Har du köpt en parfym som mest luktade sprit?", alc: { often: "Ja, flera gånger", once: "Någon gång", never: "Nej, aldrig" },
     s1_h: { often: "Du är inte ensam om det", once: "Det händer oftare än man tror", never: "Bra, så ska det vara" },
-    s1_b: "Doften i en parfym kommer från parfymoljan. Våra dofter har **20% parfymolja**, mer än de flesta designerdofter (10–15%). Därför sitter doften i 12+ timmar, och det räcker med färre sprayningar.",
+    s1_b: "Doften i en parfym kommer från parfymoljan. Våra dofter har **20–30% parfymolja**, mer än de flesta designerdofter (10–15%). Därför sitter doften i 12+ timmar, och det räcker med färre sprayningar.",
     s1_btn: "Bra att veta", cont: "Fortsätt",
     s2_h: "Din doftprofil är klar", s2_ticks: ["Doftfamilj", "Karaktär", "Känsla"], s2_b: "Nu finslipar vi med noterna.",
     rit_h: "Hur ser din doftrutin ut?", rit: { signature: "En signaturdoft varje dag", variety: "Olika dofter för olika tillfällen", unsure: "Vet inte än" },
-    sig_h: "Doften som sitter kvar", sig_b: "Håller 12+ timmar tack vare **20% parfymolja**. Dessutom har du 60 dagars doftgaranti.",
-    var_h: "En doft för varje tillfälle", var_b: "I setet med 6 × 50 ml får du sex dofter som matchar dig. Växla mellan dem efter dag och humör. Dessutom har du 60 dagars doftgaranti.",
+    sig_h: "Doften som sitter kvar", sig_b: "Håller 12+ timmar tack vare **20–30% parfymolja**. Dessutom har du 60 dagars doftgaranti.",
+    var_h: "Vi sätter ihop din perfekta doftgarderob", var_ticks: ["Din doftprofil", "Dina noter", "Sex dofter för olika tillfällen"],
     s3_btn: "Låter bra", terms: "Villkor",
     lme_h: "Vi jämför dina svar med {N} dofter", lme_ticks: ["Din doftprofil", "Dina noter", "Din bästa match"],
-    g2_h: "Lyxig doft, smart pris", g2_b: "**20% parfymolja**, mer än de flesta designerdofter. Därför håller doften 12+ timmar.",
+    g2_h: "Lyxig doft, smart pris", g2_b: "**20–30% parfymolja**, mer än de flesta designerdofter. Därför håller doften 12+ timmar.",
     bb_h: "Skulle du ge bort en doft du inte har luktat på?", bb: { yes: "Ja, gärna", no: "Nej, det känns riskabelt", idk: "Vet inte" },
     g1_h: { yes: "Bra, och du har ryggen fri ändå", no: "Det behöver inte vara en risk" },
     g1_b: "Med 60 dagars doftgaranti byter du upp till två flaskor mot andra dofter om hen inte gillar doften. Du skickar inte tillbaka något.",
@@ -66,15 +66,15 @@ const MX = {
   en: {
     alc_h: "Ever bought a perfume that mostly smelled of alcohol?", alc: { often: "Yes, several times", once: "Once or twice", never: "No, never" },
     s1_h: { often: "You're not alone in that", once: "It happens more often than you'd think", never: "Good, that's how it should be" },
-    s1_b: "A perfume's scent comes from its perfume oil. Ours have **20% perfume oil**, more than most designer perfumes (10–15%). That's why the scent lasts 12+ hours, and you need fewer sprays.",
+    s1_b: "A perfume's scent comes from its perfume oil. Ours have **20–30% perfume oil**, more than most designer perfumes (10–15%). That's why the scent lasts 12+ hours, and you need fewer sprays.",
     s1_btn: "Good to know", cont: "Continue",
     s2_h: "Your scent profile is set", s2_ticks: ["Scent family", "Character", "Feel"], s2_b: "Now let's fine-tune with notes.",
     rit_h: "What's your scent routine?", rit: { signature: "One signature scent, every day", variety: "Different scents for different moments", unsure: "Not sure yet" },
-    sig_h: "The scent that stays", sig_b: "Lasts 12+ hours thanks to **20% perfume oil**. Plus a 60-day scent guarantee.",
-    var_h: "A scent for every moment", var_b: "The 6 × 50 ml set gives you six scents that match you. Switch by day and mood. Plus a 60-day scent guarantee.",
+    sig_h: "The scent that stays", sig_b: "Lasts 12+ hours thanks to **20–30% perfume oil**. Plus a 60-day scent guarantee.",
+    var_h: "We're matching your perfect scent wardrobe", var_ticks: ["Your scent profile", "Your notes", "Six scents for different moments"],
     s3_btn: "Sounds good", terms: "Terms",
     lme_h: "Matching your answers against {N} scents", lme_ticks: ["Your scent profile", "Your notes", "Your best match"],
-    g2_h: "Luxury scent, smart price", g2_b: "**20% perfume oil**, more than most designer perfumes. That's why it lasts 12+ hours.",
+    g2_h: "Luxury scent, smart price", g2_b: "**20–30% perfume oil**, more than most designer perfumes. That's why it lasts 12+ hours.",
     bb_h: "Would you give a scent you haven't smelled?", bb: { yes: "Yes, happily", no: "No, feels risky", idk: "Not sure" },
     g1_h: { yes: "Good, and you're covered anyway", no: "It doesn't have to be a risk" },
     g1_b: "With our 60-day scent guarantee you can swap up to two bottles for other scents if they don't love it. Nothing to send back.",
@@ -335,7 +335,8 @@ function build(lang) {
   // Q2 ritual -> S3 (variety gets the set; signature / not sure the long-lasting stop) -> loader
   qs.push(pick("q-rit", M.rit_h, M.rit, "ritual", { dest: "q-s3-sig", rules: [jump("q-s3-variety", [is("b-rit", "c-rit-variety")])] }));
   qs.push(stop("q-s3-sig", M.sig_h, { icon: "clock", body: `<p>${bold(M.sig_b)}${terms}</p>`, reviews: true, button: M.s3_btn, dest: "q-l-me" }));
-  qs.push(stop("q-s3-variety", M.var_h, { icon: "grid", body: `<p>${bold(M.var_b)}${terms}</p>`, reviews: true, button: M.s3_btn, dest: "q-l-me" }));
+  // "variety" answer: a loading screen with the carousel instead of an offer; it replaces L on this path (no two loaders in a row)
+  qs.push(stop("q-s3-variety", M.var_h, { body: ticks(M.var_ticks), reviews: true, autoMs: 5000, button: M.cont, dest: "q-em-me" }));
   qs.push(loader("q-l-me", N(M.lme_h), M.lme_ticks, "q-em-me"));
 
   // gift path: Q3 blind buy -> G1, occasion -> G3, how sure -> loader
@@ -398,7 +399,7 @@ function build(lang) {
     scent_no: c(v(t("no"))),
     inspired_by: c(t("insp")),
     add_to_cart: c(t("add")),
-    best_quality: c(t("qual")),
+    best_quality: c(t("qual").replace("20%", "20–30%")), // results line: our range, not the standalone's 20%
     view_product: c(t("view")),
     add_short: c(t("addShort")),
     view_short: c(t("viewShort")),
@@ -422,7 +423,7 @@ function build(lang) {
     ada_previous_question: c(t("back")),
     picked_count: blank(), offer_label: blank(), offer_value: blank(), timer_note: blank(), pack_title: blank(), pack_sub: blank(),
   };
-  if (lang === "sv") for (const k of ["x_of_y", "close", "sold_out", "count_in_cart", "proceed_to_cart"]) {
+  if (lang === "sv") for (const k of ["x_of_y", "close", "sold_out", "count_in_cart", "proceed_to_cart", "swap", "picker_title", "picker_sub", "picker_search", "picker_matches", "picker_empty", "in_set"]) {
     const s = SV_QUIZ.content && SV_QUIZ.content[k];
     if (!s || !s.value) fail(`dev/magyx-scent-quiz.sv.json: content.${k} missing`);
     content[k] = c(s.value);
@@ -473,7 +474,7 @@ function build(lang) {
           bestSize: ["50", "100", "30"], more: 6, // standalone defaultSize() order; 6 more matches
           // set first: unsure giver, 2+ "don't know", wants variety, or would not blind-buy / isn't sure
           firstWhen: { match: "any", conditions: [is("b-su", "c-su-no"), variable("v-idk", "gte", 2), is("b-rit", "c-rit-variety"), is("b-bb", "c-bb-no"), is("b-bb", "c-bb-idk")] },
-          sprintSeconds: 90, // contract §7.3: 1:30 sprint clock from the moment results show; old renderers keep endsAt
+          sprintSeconds: 150, // contract §7.3: 2:30 sprint clock from the moment results show; old renderers keep endsAt
         },
       },
     },
@@ -507,9 +508,9 @@ function check(def, lang) {
     const hit = shown.find(([, s]) => re.test(s));
     if (hit) fail(`${lang}: "${re.source}" in ${hit[0]}: ${hit[1]}`);
   }
-  // "20% parfymolja / perfume oil" only next to the 12+ hours claim
-  const oil = shown.find(([, s]) => /20% (parfymolja|perfume oil)/i.test(s) && !/12\+/.test(s));
-  if (oil) fail(`${lang}: 20% oil without the 12+ hours claim in ${oil[0]}`);
+  // the perfume-oil share ("20–30% parfymolja / perfume oil") only next to the 12+ hours claim
+  const oil = shown.find(([, s]) => /\d+% (parfymolja|perfume oil)/i.test(s) && !/12\+/.test(s));
+  if (oil) fail(`${lang}: perfume oil % without the 12+ hours claim in ${oil[0]}`);
   if (def.scents.some((s) => !s.name || !s.vibe)) fail(`${lang}: a scent has no name or vibe`);
   if (/tryscent\.co/.test(JSON.stringify(def.content))) fail(`${lang}: the standalone footer line must not be carried over`);
 }
@@ -525,7 +526,7 @@ function momentum(r, S, m) {
     if (q === "q-g-gift") out.push("q-g2");
     else if (/^q-fav-me-/.test(q)) { out.push("q-alc", `q-s1-${x.alc}`); answers["b-alc"] = [`c-alc-${x.alc}`]; }
     else if (/^q-fe-me-/.test(q)) out.push("q-s2");
-    else if (q === "q-di") { out.push("q-rit", `q-s3-${x.rit === "variety" ? "variety" : "sig"}`, "q-l-me"); answers["b-rit"] = [`c-rit-${x.rit}`]; }
+    else if (q === "q-di") { out.push("q-rit", ...(x.rit === "variety" ? ["q-s3-variety"] : ["q-s3-sig", "q-l-me"])); answers["b-rit"] = [`c-rit-${x.rit}`]; }
     else if (q === "q-oc") out.push("q-g3");
     else if (q === "q-su") out.push("q-l-gift");
   }

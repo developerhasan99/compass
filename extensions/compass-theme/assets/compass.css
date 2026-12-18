@@ -563,16 +563,12 @@ html.compass-open { overflow: hidden; }
 .cq-skin-magyx .cq-rv-name { color: var(--mx-muted); opacity: 1; }
 .cq-skin-magyx .cq-marquee { padding: 4px 0 24px; } /* room for the cards' shadow */
 
-/* ===== sprint clock (offer.sprintSeconds): big MM:SS.hh counting down from the moment the results show ===== */
-.cq-sprint-time { display: inline-block; font-size: 30px; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; animation: cq-tick 1s ease-out infinite; }
-.cq-sprint.is-done .cq-sprint-time { animation: none; }
-@keyframes cq-tick { 0% { transform: scale(1.06); } 35%, 100% { transform: scale(1); } }
-.cq-skin-magyx .cq-sprint { background: var(--mx-bg); color: var(--mx-ink); }
-.cq-skin-magyx .cq-sprint-time { color: var(--mx-accent); transform-origin: right center; }
+/* sprint clock (offer.sprintSeconds) = the offer clock's look; swap button on each set tile */
+.cq-skin-magyx .cq-stile { position: relative; }
+.cq-skin-magyx .cq-st-swap { top: 6px; right: 6px; min-height: 32px; padding: 0 12px; font-size: 12px; box-shadow: 0 1px 4px rgba(0, 0, 0, .12); }
 @media (prefers-reduced-motion: reduce) {
   .cq-marquee { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-mask-image: none; mask-image: none; }
   .cq-marquee-track { animation: none; }
   .cq-rv { scroll-snap-align: start; }
   .cq-rv[aria-hidden="true"] { display: none; }
-  .cq-sprint-time { animation: none; }
 }
