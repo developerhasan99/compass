@@ -21,8 +21,11 @@ Sister app of `~/Desktop/ribbon` — same stack, same patterns, same hosting (Ra
   Runs on the storefront and in tests (`app/tests/engine.test.js`, vm). ES5-ish, zero deps, never throws on bad data.
 - `extensions/compass-theme/assets/compass.js` + `compass.css` — overlay renderer (no logic; tested in `app/tests/storefront.test.js`).
   `dev/preview.html` = browser harness with the Sweden quiz and mocked cart/products.
-- `extensions/compass-theme/blocks/compass-embed.liquid` — app embed; picks quiz by `localization.market`, reads `shop.metafields.compass.quizzes`.
+- `extensions/compass-theme/blocks/compass-embed.liquid` — app embed; picks quiz by `localization.market`, reads `shop.metafields.compass.quizzes`
+  (index v2: `{version, default, byMarket, quizzes, links, catalog}`); prints `#compass-links` for quizzes with a handle.
 - `app/services/quizzes.server.js` — import from RevenueHunt, create/duplicate, drafts, market assignment, **publish** (writes the metafield, resolves collections → product ids).
+- `app/services/storefront.js` (pure `planStorefront`) + `app/services/files.server.js` (Shopify Files upload/cleanup) — what goes inline in the
+  index and what becomes a quiz file. Gift quiz contract: `docs/GIFT-QUIZ-CONTRACT.md`.
 - `app/routes/app.quizzes.$id.jsx` + `app/components/builder/` — the quiz builder (M4).
 - `app/routes/proxy.event.jsx` — App Proxy `/apps/compass/event`: storefront upserts the run state (Response row).
 - `app/routes/webhooks.orders.create.jsx` + `app/services/attribution.js` — orders with cart attribute `_compass` → QuizOrder.
@@ -31,7 +34,14 @@ Sister app of `~/Desktop/ribbon` — same stack, same patterns, same hosting (Ra
 
 ## Invariants
 - Quiz definition = RevenueHunt JSON shape (so imports are 1:1). Extend it, don't rename fields.
-- Storefront renders from the metafield only; the proxy call is fire-and-forget — the quiz must work if the app server is down.
+- Storefront renders from the index metafield, or from a Shopify-CDN file the index points at (`cdn.shopify.com/s/files/` or a
+  same-origin path); never the app server. The proxy call is fire-and-forget — the quiz must work if the app server is down.
+- Shopify caps JSON metafield writes at 128 KB: the index stays ≤ 125,000 UTF-8 bytes. Market/default quizzes stay inline while they
+  fit (old renderers read only inline entries); every quiz with `Quiz.handle` is also published as a file `compass-<id>-<hash12>.json`
+  (needs `write_files`) and listed in `links`; it opens on `#quiz-<handle>` / `#quiz-<handle>=<choice.link>`. Index entries in today's
+  inline shape keep working.
+- Leads consent: an email block with `consentLabel` subscribes only visitors who ticked the box (`consent: true` in the event,
+  `leadConsent` in remap.js); without it, today's quiz-level `emailConsent`.
 - Every admin change goes live only via `publish()` (the index action always republishes).
 - Builder edits go to `Quiz.draft`; `publish()` reads `definition` only. `publishDraft` = draft → definition → publish (rolls back on failure).
 - Logic extensions the engine reads (all optional, RevenueHunt imports unaffected): `rule.match: "any"`, conditions with

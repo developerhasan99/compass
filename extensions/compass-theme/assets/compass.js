@@ -4,8 +4,12 @@
  *
  * Opens on any link ending in #quiz (or the #quiz hash on load). Full-screen overlay.
  * Data: #compass-quiz, #compass-catalog (from the shop metafield) and window.CompassContext (embed).
+ * Several quizzes per page: #compass-links = [{ handle, id, src, hash, retry? }] (quizzes with their own handle).
+ * #quiz-<handle> opens one, #quiz-<handle>=<link> starts a fresh run with the first question answered by the choice whose
+ * `link` is <link> (#quiz=<link> = the same for the market quiz). A quiz given as { src } is fetched when it opens, from
+ * Shopify's CDN or the store's own domain (never the app server); an inline definition (today's shape) renders directly.
  * Progress is posted to the app proxy fire-and-forget: if the app server is down the quiz still works.
- * window.Compass = { open, close, choose, next, back, retake, state } (used by tests and theme code).
+ * window.Compass = { open(handle?, link?), close, choose, next, back, retake, state } (used by tests and theme code).
  *
  * Bundle hand-off: the results' bundle button opens the linked bundle product with ?compass_bundle=<product ids>;
  * prefillBundle() below preselects them in the theme's bundle builder (Alpine store "bundleBuilder") and fires
@@ -62,17 +66,23 @@
 (function () {
   var ctx = window.CompassContext;
   var E = window.CompassEngine;
-  var quiz, catalog;
-  try {
-    quiz = JSON.parse(document.getElementById("compass-quiz").textContent);
-    catalog = JSON.parse(document.getElementById("compass-catalog").textContent) || {};
-  } catch (e) {
-    return;
-  }
-  if (!ctx || !E || !quiz || !quiz.questions || !quiz.questions.length) return;
+  if (!ctx || !E) return;
+  var readJson = function (id) {
+    try { var el = document.getElementById(id); return el ? JSON.parse(el.textContent) : null; } catch (e) { return null; }
+  };
+  var isDef = function (d) { return !!(d && Array.isArray(d.questions) && d.questions.length); };
+  // A quiz file is fetched only from Shopify's CDN or a same-origin path ("/\x" and "//x" would leave the store).
+  var srcOk = function (s) { return typeof s === "string" && (/^https:\/\/cdn\.shopify\.com\/s\/files\//.test(s) || /^\/(?![\/\\])/.test(s)); };
+  var market = readJson("compass-quiz"), marketCatalog = readJson("compass-catalog") || {};
+  var HANDLE = /^[a-z0-9][a-z0-9-]{0,40}$/;
+  var links = readJson("compass-links");
+  links = (Array.isArray(links) ? links : []).filter(function (l) { return l && HANDLE.test(l.handle || "") && typeof l.id === "string" && srcOk(l.src); });
+  var hasMarket = ctx.quizId != null && (isDef(market) || !!(market && srcOk(market.src)));
+  if (!hasMarket && !links.length) return;
 
   var ROOT = (ctx.root || "/").replace(/\/?$/, "/");
-  var KEY = "compass:" + ctx.quizId;
+  // The open quiz (one at a time). use(inst) points these at a quiz; everything below reads them.
+  var quiz, catalog, QID, KEY, DESIGN, SKIN, SCENTS;
   var DEFAULTS = {
     next: "Next", x_complete: "{{percent}}% complete", add_to_cart: "Add to cart", sold_out: "Sold out",
     retake_quiz: "Retake quiz", proceed_to_cart: "Continue to cart", bundle_cta: "Get all {{count}} in the bundle", proceed_to_checkout: "Proceed to checkout",
@@ -97,18 +107,50 @@
     inspired_by: "Inspired by", notes_top: "Top", notes_heart: "Heart", notes_base: "Base", and: "and",
     why_feel: "You want to feel {{feel}}, and {{trait}}.", why_proof: "{{title}} gets you there: {{notes}} that keep you {{vibe}}{{occ}}.",
     why_occ: ", made for {{occ}}", why_picked: "And it carries the {{notes}} you picked.",
+    // cards.bundle.offer.layout "set" (copy without a safe default stays empty, and its element is left out)
+    profile_pill: "{{pills}}", scent_no: "No. {{no}}", view_product: "Read more", add_short: "Add", view_short: "View",
+    match_pct_short: "{{percent}}%", save_pct: "Save {{percent}}%", ends_in: "Offer ends in",
+    unit_d: "Days", unit_h: "Hrs", unit_m: "Min", unit_s: "Sec", set_cta: "Get the set", terms_link: "Terms", more_title: "More matches",
   };
   var PLACEHOLDER = "Type your question text here"; // RevenueHunt's default text block, left in by mistake on live quizzes
   var root, state, prog;
-  // design.skin: a complete look shipped with the extension (compass.css .cq-skin-<name>), off for imported quizzes.
-  var DESIGN = quiz.design || {};
-  var SKIN = typeof DESIGN.skin === "string" && /^[a-z0-9-]+$/.test(DESIGN.skin) ? DESIGN.skin : "";
   var analyzing = false; // the "analyzing" screen between the last answer and the results (skin only, never stored)
   var RAF = window.requestAnimationFrame ? function (f) { return window.requestAnimationFrame(f); } : null;
 
+  // ---- instances: one per quiz id (definition, catalog, run state, overlay element) ----
+  var insts = {}, cur = null;
+  function instance(id, def, cat) {
+    return insts[id] || (insts[id] = { id: id, quiz: def, catalog: cat && typeof cat === "object" ? cat : {}, state: null, root: null, prog: false });
+  }
+  function use(inst) {
+    if (cur === inst) return;
+    if (cur) { cur.state = state; cur.root = root; cur.prog = prog; }
+    cur = inst;
+    quiz = inst.quiz; catalog = inst.catalog; QID = inst.id; KEY = "compass:" + QID;
+    // design.skin: a complete look shipped with the extension (compass.css .cq-skin-<name>), off for imported quizzes.
+    DESIGN = quiz.design || {};
+    SKIN = typeof DESIGN.skin === "string" && /^[a-z0-9-]+$/.test(DESIGN.skin) ? DESIGN.skin : "";
+    SCENTS = {};
+    (Array.isArray(quiz.scents) ? quiz.scents : []).forEach(function (s) { if (s && typeof s.id === "string") SCENTS[s.id] = s; });
+    root = inst.root; state = inst.state; prog = inst.prog;
+    analyzing = false; matchMap = null; shown = []; picker = null;
+  }
+  if (isDef(market)) instance(ctx.quizId, market, marketCatalog);
+
+  // content[k] = { value, blank?, variants?: [{ when: rule, value?, blank? }] }: the first variant whose rule is met on this
+  // path wins; blank = "" (the element is left out). Then value, then the English default.
   function T(k, vars) {
     var c = quiz.content && quiz.content[k];
-    var s = (c && c.value) || DEFAULTS[k] || "";
+    var s = null;
+    if (c && Array.isArray(c.variants) && state) {
+      var answers = pathAnswers(), sc = null;
+      for (var i = 0; i < c.variants.length && s === null; i++) {
+        var x = c.variants[i];
+        if (!x || !x.when || !(x.blank === true || typeof x.value === "string")) continue;
+        if (E.ruleMet(x.when, answers, sc || (sc = E.score(quiz, answers)))) s = x.blank === true ? "" : x.value;
+      }
+    }
+    if (s === null) s = c && c.blank === true ? "" : (c && c.value) || DEFAULTS[k] || "";
     for (var v in vars || {}) s = s.split("{{" + v + "}}").join(vars[v]);
     return s;
   }
@@ -122,11 +164,15 @@
     var plain = String(html || "").replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ").trim();
     return plain && plain !== PLACEHOLDER ? html : "";
   }
-  function money(cents) {
+  // whole: a round amount without decimals ("540 kr"), as the set results show prices.
+  function money(cents, whole) {
+    var w = !!whole && cents % 100 === 0;
+    var opts = { style: "currency", currency: ctx.currency };
+    if (w) { opts.minimumFractionDigits = 0; opts.maximumFractionDigits = 0; }
     try {
-      return new Intl.NumberFormat(ctx.locale, { style: "currency", currency: ctx.currency }).format(cents / 100);
+      return new Intl.NumberFormat(ctx.locale, opts).format(cents / 100);
     } catch (e) {
-      return (cents / 100).toFixed(2) + " " + (ctx.currency || "");
+      return (cents / 100).toFixed(w ? 0 : 2) + " " + (ctx.currency || "");
     }
   }
   function rid() {
@@ -154,7 +200,18 @@
 
   // ---- state (localStorage: resume + show last results, like RevenueHunt's saveQuizProgress) ----
   function fresh() {
-    return { id: rid(), path: [quiz.questions[0].ref], answers: {}, email: "", completed: false, recommended: [] };
+    return { id: rid(), path: [quiz.questions[0].ref], answers: {}, email: "", consent: false, completed: false, recommended: [] };
+  }
+  // #quiz…=<link>: a new run with the first question answered by the choice carrying that `link` (null = no such choice).
+  function linked(link) {
+    var q = quiz.questions[0], b = choiceBlock(q);
+    var c = b && (b.preferences.choices || []).filter(function (x) { return x && x.link === link; })[0];
+    if (!c) return null;
+    var st = fresh();
+    st.answers[b.ref] = [c.ref];
+    var dest = E.next(quiz, q.ref, st.answers);
+    if (dest !== E.RESULTS) st.path.push(dest);
+    return st;
   }
   // Builder preview (admin): never touches localStorage or the proxy, starts at the question being edited.
   var PREVIEW = !!ctx.preview;
@@ -189,13 +246,20 @@
     });
     return out;
   }
+  // Marketing consent counts only when the box was ticked on an email step of the current path.
+  function consented() {
+    return state.consent === true && state.path.some(function (ref) {
+      var b = question(ref) && emailBlock(question(ref));
+      return !!(b && b.preferences && b.preferences.consentLabel);
+    });
+  }
   function report() {
     if (PREVIEW) return;
     var answers = pathAnswers();
     var s = E.score(quiz, answers);
     var body = {
-      id: state.id, quizId: ctx.quizId, marketId: ctx.marketId, path: state.path, answers: answers,
-      scores: s.scores, tags: s.tags, email: state.email, completed: state.completed, recommended: state.recommended, carted: !!state.carted,
+      id: state.id, quizId: QID, marketId: ctx.marketId, path: state.path, answers: answers,
+      scores: s.scores, tags: s.tags, email: state.email, consent: consented(), completed: state.completed, recommended: state.recommended, carted: !!state.carted,
     };
     try {
       fetch(ctx.endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), keepalive: true })
@@ -227,40 +291,76 @@
         }).join("") + "</div>";
     }
     if (isEmail(b)) {
+      // preferences.consentLabel: an unticked marketing-consent box under the input (Compass extension).
       return '<input class="cq-input" type="email" autocomplete="email" data-act="email" placeholder="' + esc(p.inputPlaceholder) +
-        '" value="' + esc(state.email) + '">';
+        '" value="' + esc(state.email) + '">' +
+        (p.consentLabel ? '<label class="cq-consent"><input type="checkbox" class="cq-consent-box"' + (state.consent ? " checked" : "") + "><span>" +
+          esc(p.consentLabel) + "</span></label>" : "");
     }
     return ""; // button blocks: one Next button is rendered per question when needed
   }
 
   // Skin: multi-select = pill chips (the rest fade at the maximum); one-pick = cards with title, description and,
   // on wide screens, a longer line (choice.description / choice.body, Compass extensions). 5+ pictures = a row of tiles.
+  // choice.asLink (Compass extension, e.g. "Don't know"): drawn after the options as a text link, not as an option.
+  var mainChoices = function (p) { return p.choices.filter(function (c) { return c && !c.asLink; }); };
   function choiceKind(p) {
     if (p.multipleSelection) return "chips";
     if (p.type !== "picture_choice") return "text";
-    return p.choices.length > 4 ? "tiles" : "pics";
+    return mainChoices(p).length > 4 ? "tiles" : "pics";
   }
+  // maxSelected 1 chips swap the pick on tap, so none is ever disabled.
+  var chipCap = function (p) { return p.maxSelected === 1 ? Infinity : p.maxSelected || 99; };
+  var chipFind = { all: false, q: "" }; // search box + "show all" of the chips question on screen
   function viewChoicesSkin(b, p) {
     var picked = state.answers[b.ref] || [];
     var kind = choiceKind(p);
     var attrs = function (c, on) {
       return ' aria-pressed="' + on + '" data-act="choose" data-block="' + esc(b.ref) + '" data-choice="' + esc(c.ref) + '"';
     };
+    var asLinks = p.choices.filter(function (c) { return c && c.asLink; }).map(function (c) {
+      var on = picked.indexOf(c.ref) !== -1;
+      return '<button type="button" class="cq-link cq-aslink' + (on ? " is-on" : "") + '"' + attrs(c, on) + ">" + esc(c.label) + "</button>";
+    }).join("");
     if (kind === "chips") {
-      var full = picked.length >= (p.maxSelected || 99);
-      return '<div class="cq-chips" role="group">' + p.choices.map(function (c) {
-        var on = picked.indexOf(c.ref) !== -1;
-        return '<button type="button" class="cq-chip"' + attrs(c, on) + (!on && full ? " disabled" : "") + ">" + esc(c.label) + "</button>";
-      }).join("") + "</div>";
+      // Block preferences searchPlaceholder / initialCount / moreLabel / emptyText (Compass extension): a long list
+      // (e.g. every perfume) shows its first N chips, a "show all" link and a search over label + description.
+      var full = picked.length >= chipCap(p), n = Number(p.initialCount) || 0;
+      var list = mainChoices(p);
+      return (p.searchPlaceholder ? '<input type="search" class="cq-chip-search" data-act="chip-search" autocomplete="off" placeholder="' +
+          esc(p.searchPlaceholder) + '" aria-label="' + esc(p.searchPlaceholder) + '">' : "") +
+        '<div class="cq-chips" role="group">' + list.map(function (c, i) {
+          var on = picked.indexOf(c.ref) !== -1;
+          return '<button type="button" class="cq-chip"' + attrs(c, on) + ' data-i="' + i + '" data-s="' + esc((c.label + " " + (c.description || "")).toLowerCase()) + '"' +
+            (!on && full ? " disabled" : "") + (n && i >= n && !on ? " hidden" : "") + ">" + esc(c.label) +
+            (c.description ? " <small>" + esc(c.description) + "</small>" : "") + "</button>";
+        }).join("") + "</div>" +
+        (p.emptyText ? '<p class="cq-chip-empty" hidden>' + esc(p.emptyText) + "</p>" : "") +
+        (n && list.length > n && p.moreLabel ? '<button type="button" class="cq-link cq-chip-more" data-act="chip-more">' + esc(p.moreLabel) + "</button>" : "") + asLinks;
     }
-    return '<div class="cq-choices cq-k-' + kind + '" role="group">' + p.choices.map(function (c) {
+    return '<div class="cq-choices cq-k-' + kind + '" role="group">' + mainChoices(p).map(function (c) {
       var on = picked.indexOf(c.ref) !== -1;
       return '<button type="button" class="cq-choice' + (on ? " is-on" : "") + '"' + attrs(c, on) + ">" +
         (c.imageUrl && kind !== "text" ? '<img class="cq-img" src="' + esc(c.imageUrl) + '" alt="" loading="eager">' : "") +
         '<span class="cq-choice-text"><strong class="cq-choice-title">' + esc(c.label) + "</strong>" +
         (c.description ? '<span class="cq-choice-desc">' + esc(c.description) + "</span>" : "") +
         (c.body ? '<span class="cq-choice-body">' + esc(c.body) + "</span>" : "") + "</span></button>";
-    }).join("") + "</div>";
+    }).join("") + "</div>" + asLinks;
+  }
+  // Applies the search box / "show all" to the chips on screen (no re-render: picks stay as they are).
+  function findChips() {
+    var b = choiceBlock(question(state.path[state.path.length - 1]));
+    if (!b || !root.querySelectorAll) return;
+    var p = b.preferences, n = Number(p.initialCount) || 0, q = chipFind.q, hits = 0, total = 0;
+    Array.prototype.forEach.call(root.querySelectorAll(".cq-chip"), function (c) {
+      total++;
+      var hit = !q || String(c.getAttribute("data-s") || "").indexOf(q) !== -1;
+      if (hit) hits++;
+      c.hidden = !hit || (!q && !chipFind.all && n > 0 && Number(c.getAttribute("data-i")) >= n && c.getAttribute("aria-pressed") !== "true");
+    });
+    var more = root.querySelector(".cq-chip-more"), empty = root.querySelector(".cq-chip-empty");
+    if (more) more.hidden = !!(q || chipFind.all || total <= n);
+    if (empty) empty.hidden = hits > 0;
   }
 
   function needsNext(q) {
@@ -305,6 +405,7 @@
     var cb = choiceBlock(q), kind = cb ? choiceKind(cb.preferences) : "";
     var chips = SKIN && kind === "chips";
     var n = chips && (state.answers[cb.ref] || []).length;
+    chipFind = { all: false, q: "" };
     var nextBtn = '<button type="button" class="cq-btn cq-next" data-act="next"' + (chips && !n ? " hidden" : "") + '>' + esc(btn || T("next")) + "</button>";
     var actions = needsNext(q) ? nextBtn : "";
     if (chips) {
@@ -312,7 +413,12 @@
       var p = cb.preferences;
       actions = '<div class="cq-actions"><p class="cq-count">' + (n ? esc(T("picked_count", { count: n, max: p.maxSelected || "" })) : "") + "</p>" +
         nextBtn +
-        (p.optional ? '<button type="button" class="cq-link" data-act="skip">' + esc(T("skip_question")) + "</button>" : "") + "</div>";
+        (p.optional ? '<button type="button" class="cq-link" data-act="skip">' + esc(p.skipLabel || T("skip_question")) + "</button>" : "") + "</div>";
+    }
+    var eb = emailBlock(q);
+    // Email block skipLabel (Compass extension): a link that drops the email and consent and moves on.
+    if (eb && eb.preferences && eb.preferences.skipLabel) {
+      actions = '<div class="cq-actions">' + actions + '<button type="button" class="cq-link" data-act="skip-email">' + esc(eb.preferences.skipLabel) + "</button></div>";
     }
     return viewTop(true) + '<div class="cq-body"><div class="cq-question' + (SKIN && kind ? " cq-q-" + kind : "") + '">' +
       q.blocks.map(function (b) { return viewBlock(q, b); }).join("") +
@@ -343,6 +449,7 @@
       pct.textContent = Math.round(p * 100) + "%";
       fill.style.width = p * 100 + "%";
       if (p < 1) return RAF(tick);
+      if (analyzingPrefs().auto) return reveal(); // analyzing.auto: straight to the results, no "done" screen
       q(".cq-analyzing .cq-title").textContent = T("analyzing_done_title");
       q(".cq-analyzing .cq-sub").textContent = T("analyzing_done_body");
       var cta = q(".cq-an-cta");
@@ -361,6 +468,7 @@
   }
 
   function viewResults() {
+    if (setOn()) return viewSetResults();
     if (offerOn()) return viewOfferResults();
     var page = resultsPage() || { sections: [], preferences: {} };
     var prefs = page.preferences || {};
@@ -412,14 +520,17 @@
 
   function bundleOffer() {
     var b = quiz.cards && quiz.cards.bundle;
-    return b && b.handle ? { handle: b.handle, max: Number(b.max) || 6, label: b.label || "", offer: b.offer && typeof b.offer === "object" ? b.offer : null } : null;
+    return b && b.handle ? {
+      handle: b.handle, max: Number(b.max) || 6, label: b.label || "", offer: b.offer && typeof b.offer === "object" ? b.offer : null,
+      eligible: Array.isArray(b.eligibleIds) ? b.eligibleIds : null, // products the bundle builder offers (none given = all)
+    } : null;
   }
 
   // ---- offer results (cards.bundle.offer): best match, the set's price as one deal with a countdown, the set with
   // a swap picker, "Check out now" = bundle page prefilled + checkout. Without an offer the results stay as below. ----
   function offerOn() {
     var b = bundleOffer();
-    return !!(b && b.offer);
+    return !!(b && b.offer && b.offer.layout !== "set");
   }
   function candidates() {
     var out = [];
@@ -482,9 +593,8 @@
   }
   // ---- scent extras (quiz.scents = [{ id, no, inspired: {name, house, image}, notes: {top, heart, base}, vibe, occ, groups }],
   // a Compass extension): the "Inspired by" box, the notes, and the best match's line built from the shopper's own
-  // answers (choice.why.feel / choice.why.trait), the way magyx.co writes it. No scents data = cards as before. ----
-  var SCENTS = {};
-  (Array.isArray(quiz.scents) ? quiz.scents : []).forEach(function (s) { if (s && typeof s.id === "string") SCENTS[s.id] = s; });
+  // answers (choice.why.feel / choice.why.trait), the way magyx.co writes it. No scents data = cards as before.
+  // SCENTS (id → entry) is set by use(). ----
   function answeredChoices() {
     var out = [];
     state.path.forEach(function (ref) {
@@ -612,7 +722,7 @@
     var min = Number(bundleOffer().offer.timerMinutes) || 0;
     var clock = root.querySelector(".cq-timer-clock");
     if (!min || !clock || !RAF) return;
-    var key = "compass:offer:" + ctx.quizId, end = 0;
+    var key = "compass:offer:" + QID, end = 0;
     try { end = Number(localStorage.getItem(key)) || 0; } catch (e) {}
     if (!end || Date.now() - end > 3600e3) {
       end = Date.now() + min * 60e3;
@@ -762,18 +872,225 @@
       (v.compare_at_price > v.price ? ' <s class="cq-was">' + esc(money(v.compare_at_price)) + "</s>" : "");
   }
 
+  // ---- set results (cards.bundle.offer.layout "set"): best match with size pills and add to cart, the set as one offer
+  // (save %, a clock to offer.endsAt then to each local midnight, CTA to the bundle page), the guarantee line with its
+  // terms link, more matches. Order: best then set, or set first when offer.firstWhen is met. ----
+  function setOn() {
+    var b = bundleOffer();
+    return !!(b && b.offer && b.offer.layout === "set");
+  }
+  var showAbove = function () { return Number(quiz.preferences && quiz.preferences.matchShowAbove) || 0; };
+  var sized = function (u, w) { return /^(https?:)?\/\//.test(u) ? u + (u.indexOf("?") > -1 ? "&" : "?") + "width=" + w : u; };
+  // best = first candidate; set = the first `max` candidates in cards.bundle.eligibleIds (ranking order), or none;
+  // more = the next offer.more candidates after the best (set membership ignored).
+  function setParts() {
+    var b = bundleOffer(), c = candidates().filter(function (g) { return catalog.products && catalog.products[g]; });
+    var el = b.eligible;
+    var set = c.filter(function (g) { return !el || el.indexOf(g) !== -1; }).slice(0, b.max);
+    return { best: c[0] || null, set: set.length >= b.max ? set : [], more: c.slice(1, 1 + Math.max(0, Number(b.offer.more) || 0)) };
+  }
+  function setRecommended() {
+    var p = setParts(), out = [];
+    [p.best].concat(p.set, p.more).forEach(function (g) { if (g && out.indexOf(g) === -1) out.push(g); });
+    return out;
+  }
+  // The profile pill: the answered choices' `pill` along the path; the "why" feel: the latest answer with why.feel.
+  function pillText() {
+    return answeredChoices().map(function (c) { return typeof c.pill === "string" ? c.pill : ""; }).filter(Boolean).join(" · ");
+  }
+  function lastFeel() {
+    var f = "";
+    answeredChoices().forEach(function (c) { if (c.why && typeof c.why.feel === "string" && c.why.feel) f = c.why.feel; });
+    return f;
+  }
+  function viewSetResults() {
+    var o = bundleOffer(), x = o.offer, parts = setParts(), answers = pathAnswers();
+    shown = parts.set.slice();
+    matchMap = null;
+    var s = (parts.best && SCENTS[parts.best]) || {};
+    var eyebrow = T("match_eyebrow"), title = T("match_title", { inspired: (s.inspired && s.inspired.name) || "" }), pill = T("profile_pill", { pills: pillText() });
+    var slot = function (cls, g) {
+      return '<div class="' + cls + ' is-loading" data-handle="' + esc(catalog.products[g]) + '" data-gid="' + esc(g) + '" data-view="' + cls.slice(3) + '"></div>';
+    };
+    var best = parts.best ? '<section class="cq-sbest-wrap">' + slot("cq-sbest", parts.best) + "</section>" : "";
+    var set = parts.set.length ? viewSet(o, parts.set, slot) : "";
+    var first = !!(x.firstWhen && E.ruleMet(x.firstWhen, answers, E.score(quiz, answers)));
+    var terms = typeof x.termsUrl === "string" && /^\/[A-Za-z0-9_\/-]{1,100}$/.test(x.termsUrl) ? x.termsUrl : "";
+    var line = T("guarantee_line"), link = terms ? T("terms_link") : "", more = T("more_title");
+    return viewTop(false) + '<div class="cq-body"><div class="cq-results cq-setres">' +
+      '<header class="cq-set-head">' + (eyebrow ? '<p class="cq-eyebrow">' + esc(eyebrow) + "</p>" : "") +
+      (title ? '<h1 class="cq-title">' + esc(title) + "</h1>" : "") + (pill ? '<span class="cq-set-pill">' + esc(pill) + "</span>" : "") + "</header>" +
+      (first ? set + best : best + set) +
+      (line || link ? '<p class="cq-guar">' + ICON.guarantee + "<span>" + esc(line) + (link ? (line ? " " : "") + '<a href="' + esc(terms) +
+        '" target="_blank" rel="noopener">' + esc(link) + "</a>" : "") + "</span></p>" : "") +
+      (parts.more.length ? (more ? '<h2 class="cq-h2 cq-more-h">' + esc(more) + "</h2>" : "") +
+        '<div class="cq-more">' + parts.more.map(function (g) { return slot("cq-smore", g); }).join("") + "</div>" : "") +
+      '<p class="cq-retake"><button type="button" class="cq-link" data-act="retake">' + esc(T("retake_quiz")) + "</button></p></div></div>";
+  }
+  function viewSet(o, ids, slot) {
+    var h = T("set_title"), sub = T("set_sub"), vs = T("set_vs");
+    return '<section class="cq-set">' + (h ? '<h2 class="cq-set-h">' + esc(h) + "</h2>" : "") + (sub ? '<p class="cq-set-sub">' + esc(sub) + "</p>" : "") +
+      '<p class="cq-set-price"><b class="cq-set-now"></b><s class="cq-set-was"></s><em class="cq-set-save" hidden></em></p>' +
+      viewClock(o.offer) + (vs ? '<p class="cq-set-vs">' + esc(vs) + "</p>" : "") +
+      '<div class="cq-set-tiles">' + ids.map(function (g) { return slot("cq-stile", g); }).join("") + "</div>" +
+      '<button type="button" class="cq-btn cq-set-cta" data-act="bundle">' + esc(T("set_cta", { count: ids.length })) + "</button></section>";
+  }
+
+  // Offer clock (standalone startClock): offer.endsAt "YYYY-MM-DD HH:MM:SS" in the visitor's local time, like the store's
+  // top bar. Before it: count down to it. After it: count down to the next local midnight, day cell hidden. Invalid = no clock.
+  function deadline(s) {
+    if (typeof s !== "string" || !/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(s)) return null;
+    var p = s.split(/\D+/), t = new Date(+p[0], p[1] - 1, +p[2], +p[3], +p[4], +p[5]).getTime();
+    return isNaN(t) ? null : t;
+  }
+  function viewClock(x) {
+    if (deadline(x.endsAt) === null) return "";
+    var k = T("ends_in");
+    return '<div class="cq-clock" role="timer">' + (k ? '<span class="cq-clock-k">' + esc(k) + "</span>" : "") + '<span class="cq-clock-cells">' +
+      ["d", "h", "m", "s"].map(function (u) {
+        return '<span class="cq-clock-cell" data-u="' + u + '"><b>00</b><small>' + esc(T("unit_" + u)) + "</small></span>";
+      }).join("") + "</span></div>";
+  }
+  var clockTimer = null;
+  function stopClock() {
+    if (clockTimer) clearInterval(clockTimer);
+    clockTimer = null;
+  }
+  function startClock() {
+    stopClock();
+    var el = root.querySelector(".cq-clock"), set = deadline(bundleOffer().offer.endsAt);
+    if (!el || set === null) return;
+    var cells = el.querySelectorAll("[data-u]");
+    var tick = function () {
+      if (el.isConnected === false) return stopClock(); // results re-rendered or closed
+      var now = Date.now(), fixed = set > now, end = set;
+      if (!fixed) { var m = new Date(now); m.setHours(24, 0, 0, 0); end = m.getTime(); }
+      var left = Math.max(0, Math.floor((end - now) / 1000)), d = Math.floor(left / 86400);
+      var v = { d: d, h: Math.floor(left / 3600) - (fixed ? d * 24 : 0), m: Math.floor(left / 60) % 60, s: left % 60 };
+      Array.prototype.forEach.call(cells, function (c) {
+        var u = c.getAttribute("data-u"), b = c.querySelector("b");
+        c.hidden = u === "d" && !fixed;
+        if (b && v[u] !== undefined) b.textContent = (v[u] < 10 ? "0" : "") + v[u];
+      });
+    };
+    tick();
+    clockTimer = setInterval(tick, 1000);
+  }
+  // The set's price row: the bundle product's first available variant; a compare-at price adds "was" and the save %.
+  function fillSet() {
+    startClock();
+    var o = bundleOffer(), el = function (s) { return root.querySelector(s); };
+    productJson(o.handle).then(function (p) {
+      var v = (p.variants || []).filter(function (x) { return x.available; })[0] || (p.variants || [])[0];
+      var now = el(".cq-set-now");
+      if (!v || !now) return; // results closed meanwhile
+      var price = Number(v.price), was = Number(v.compare_at_price) || 0;
+      now.textContent = money(price, true);
+      if (was > price) {
+        var pre = T("was_prefix"), save = el(".cq-set-save"), pct = T("save_pct", { percent: Math.round((1 - price / was) * 100) });
+        if (el(".cq-set-was")) el(".cq-set-was").textContent = (pre ? pre + " " : "") + money(was, true);
+        if (save && pct) { save.textContent = pct; save.hidden = false; }
+      }
+    }).catch(function () {});
+  }
+
+  function scentName(gid, p) {
+    var s = SCENTS[gid];
+    return (s && typeof s.name === "string" && s.name) || p.title || "";
+  }
+  // Photo: the designer-compare photo (our bottle in front of the original) when the file has one, else the product photo
+  // with the (already blurred) original bottle in the corner, else the product photo.
+  function setPhoto(gid, p, w, eager) {
+    var s = SCENTS[gid] || {}, lazy = eager ? "" : ' loading="lazy"', alt = ' alt="' + esc(scentName(gid, p)) + '"';
+    if (typeof s.compare === "string" && s.compare) return '<img class="cq-sp" src="' + esc(sized(s.compare, w)) + '"' + alt + lazy + ">";
+    var img = productImg(p, w), dz = s.inspired && typeof s.inspired.image === "string" && s.inspired.image;
+    return (img ? '<img class="cq-sp" src="' + esc(img) + '"' + alt + lazy + ">" : "") + (dz ? '<img class="cq-dz" src="' + esc(sized(dz, 160)) + '" alt=""' + lazy + ">" : "");
+  }
+  // Default size: the first available variant whose title has offer.bestSize[i] (in that order), else the first available.
+  function defaultVariant(p) {
+    var ok = (p.variants || []).filter(function (v) { return v && v.available; });
+    var pref = bundleOffer().offer.bestSize;
+    pref = Array.isArray(pref) ? pref : [];
+    for (var i = 0; i < pref.length; i++) {
+      var n = String(pref[i]).replace(/[^A-Za-z0-9 ]/g, "");
+      if (!n) continue;
+      var re = new RegExp("(^|[^0-9])" + n + "([^0-9]|$)", "i");
+      var hit = ok.filter(function (v) { return re.test(String(v.title || "")); })[0];
+      if (hit) return hit;
+    }
+    return ok[0] || null;
+  }
+  var addLabel = function (v) { var a = T("add_to_cart"); return (a ? a + " · " : "") + money(v.price, true); };
+  var pdp = function (gid) { return ROOT + "products/" + encodeURIComponent(catalog.products[gid] || ""); };
+  function viewSetBest(p, gid) {
+    var s = SCENTS[gid] || {}, ins = s.inspired || {}, pct = matchOf(gid), v = defaultVariant(p);
+    var no = s.no ? T("scent_no", { no: s.no }) : "", ib = T("inspired_by"), qual = T("best_quality"), view = T("view_product");
+    var feel = lastFeel(), vibe = typeof s.vibe === "string" ? s.vibe : "";
+    var why = [feel ? T("why_set_feel", { feel: feel }) : "", vibe ? T("why_set_vibe", { vibe: vibe }) : ""].filter(Boolean).join(" ");
+    var chips = (Array.isArray(s.chips) ? s.chips : []).filter(function (c) { return typeof c === "string" && c; }).slice(0, 4);
+    var variants = p.variants || [];
+    return '<div class="cq-sb-ph">' + setPhoto(gid, p, 720, true) +
+      (pct > showAbove() ? '<span class="cq-badge">' + esc(T("match_pct", { percent: pct })) + "</span>" : "") + "</div>" +
+      '<div class="cq-sb-info"><h2 class="cq-sb-nm">' + esc(scentName(gid, p)) + "</h2>" + (no ? '<p class="cq-sb-no">' + esc(no) + "</p>" : "") +
+      (ins.name ? '<p class="cq-sb-insp">' + (ib ? esc(ib) + " " : "") + "<b>" + esc(ins.name) + "</b>" + (ins.house ? " · " + esc(ins.house) : "") + "</p>" : "") +
+      (chips.length ? '<p class="cq-sb-chips">' + chips.map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + "</p>" : "") +
+      (why ? '<p class="cq-why">' + esc(why) + "</p>" : "") +
+      (variants.length > 1 ? '<div class="cq-sizes" role="group">' + variants.map(function (x) {
+        var on = x === v;
+        return '<button type="button" class="cq-size' + (on ? " is-on" : "") + '" aria-pressed="' + on + '" data-act="size" data-variant="' + esc(x.id) + '"' +
+          (x.available ? "" : " disabled") + ">" + esc(x.title) + "<small>" + esc(money(x.price, true)) + "</small></button>";
+      }).join("") + "</div>" : "") +
+      (v ? '<button type="button" class="cq-btn cq-sb-add" data-act="add" data-go="cart" data-variant="' + esc(v.id) + '">' + esc(addLabel(v)) + "</button>" : "") +
+      (qual ? '<p class="cq-sb-qual">' + esc(qual) + "</p>" : "") +
+      (view ? '<a class="cq-sb-view" href="' + esc(pdp(gid)) + '">' + esc(view) + "</a>" : "") + "</div>";
+  }
+  function viewSetTile(p, gid) {
+    var ins = (SCENTS[gid] || {}).inspired || {};
+    return '<div class="cq-st-ph">' + setPhoto(gid, p, 360) + "</div><b>" + esc(scentName(gid, p)) + "</b>" + (ins.name ? "<small>" + esc(ins.name) + "</small>" : "");
+  }
+  function viewSetMore(p, gid) {
+    var ins = (SCENTS[gid] || {}).inspired || {}, pct = matchOf(gid), v = defaultVariant(p), ib = T("inspired_by"), img = productImg(p, 400);
+    var badge = pct > showAbove() ? T("match_pct_short", { percent: pct }) : "";
+    return '<div class="cq-sm-ph">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : "") + (badge ? '<span class="cq-badge">' + esc(badge) + "</span>" : "") + "</div>" +
+      '<div class="cq-sm-bd"><b class="cq-sm-t">' + esc(scentName(gid, p)) + "</b>" +
+      (ins.name ? '<span class="cq-sm-i">' + (ib ? esc(ib) + " " : "") + esc(ins.name) + "</span>" : "") +
+      (v ? '<span class="cq-sm-pr">' + esc(v.title) + " · " + esc(money(v.price, true)) + "</span>" : "") +
+      '<span class="cq-sm-ac">' + (v ? '<button type="button" class="cq-sm-add" data-act="add" data-go="cart" data-variant="' + esc(v.id) + '">' + esc(T("add_short")) + "</button>" : "") +
+      '<a class="cq-sm-view" href="' + esc(pdp(gid)) + '">' + esc(T("view_short")) + "</a></span></div>";
+  }
+  // Size pill on the best match: the add button takes that variant and its price.
+  function pickSize(btn) {
+    var card = btn.closest && btn.closest(".cq-sbest"), p = card && card.__product;
+    var v = p && (p.variants || []).filter(function (x) { return String(x.id) === btn.getAttribute("data-variant"); })[0];
+    if (!v || !v.available) return;
+    Array.prototype.forEach.call(card.querySelectorAll(".cq-size"), function (b) {
+      b.classList.toggle("is-on", b === btn);
+      b.setAttribute("aria-pressed", String(b === btn));
+    });
+    var add = card.querySelector(".cq-sb-add");
+    if (add) { add.setAttribute("data-variant", String(v.id)); add.textContent = addLabel(v); add.__count = 0; }
+  }
+
   var products = {};
   var shown = []; // product gids on the results page, in display order (bundle hand-off order)
   var gone = {}; // gid → true when the product isn't sold in this market (its card was removed)
   function fillCards() {
-    var cards = root.querySelectorAll(".cq-card[data-handle], .cq-best[data-handle], .cq-pick[data-handle]");
+    var cards = root.querySelectorAll(".cq-card[data-handle], .cq-best[data-handle], .cq-pick[data-handle], .cq-sbest[data-handle], .cq-stile[data-handle], .cq-smore[data-handle]");
+    var mine = cur; // another quiz may be open by the time a product answers
     Array.prototype.forEach.call(cards, function (card) {
       var handle = card.getAttribute("data-handle"), gid = card.getAttribute("data-gid"), view = card.getAttribute("data-view");
+      var set = view === "sbest" || view === "stile" || view === "smore";
       productJson(handle)
         .then(function (p) {
           // A sold-out scent can't go in the set (the bundle builder leaves it out and checkout stalls): next best instead.
-          if ((view === "pick" || view === "best") && !inStock(p)) throw p;
+          if ((view === "pick" || view === "best" || set) && !inStock(p)) throw p;
           info[gid] = { title: p.title, image: productImg(p, 300), handle: handle };
+          if (set) {
+            card.innerHTML = view === "sbest" ? viewSetBest(p, gid) : view === "stile" ? viewSetTile(p, gid) : viewSetMore(p, gid);
+            card.className = String(card.className || "").replace(/\s*is-loading/, "");
+            card.__product = p;
+            return;
+          }
           if (view === "pick" || view === "best") {
             card.innerHTML = view === "pick" ? viewPick(p, gid, Number(card.getAttribute("data-slot"))) : viewBest(p, gid);
             card.className = String(card.className || "").replace(/\s*is-loading/, "");
@@ -786,7 +1103,9 @@
         .catch(function () {
           if (gone[gid]) return;
           gone[gid] = true;
+          if (cur !== mine) return;
           if (view === "pick" || view === "best") return state.completed && offerOn() && render(); // the next best one takes the slot
+          if (set) return state.completed && setOn() && render();
           if (card.parentNode) card.parentNode.removeChild(card); // not sold in this market
         });
     });
@@ -794,6 +1113,7 @@
 
   function render() {
     clearTimeout(choose.t);
+    stopClock();
     if (!root) return;
     if (analyzing && !(state.completed && analyzingPrefs())) analyzing = false;
     root.querySelector(".cq-screen").innerHTML = !state.completed ? viewQuestion() : analyzing ? viewAnalyzing() : viewResults();
@@ -801,6 +1121,7 @@
     else if (state.completed) {
       fillCards();
       if (offerOn()) fillDeal();
+      if (setOn()) fillSet();
     }
     // Focus the screen, not a button: a focused choice looks pre-selected. Screen readers start from the top.
     var screen = root.querySelector(".cq-screen");
@@ -818,28 +1139,30 @@
     var b = choiceBlock(q);
     if (!b || b.ref !== blockRef) return;
     var p = b.preferences;
-    var cur = state.answers[blockRef] || [];
+    var sel = state.answers[blockRef] || [];
     if (p.multipleSelection) {
-      var i = cur.indexOf(choiceRef);
-      if (i >= 0) cur.splice(i, 1);
-      else if (cur.length < (p.maxSelected || 99)) cur.push(choiceRef);
+      var i = sel.indexOf(choiceRef);
+      if (i >= 0) sel.splice(i, 1);
+      else if (p.maxSelected === 1) sel = [choiceRef]; // one-pick chips: tapping another one swaps the pick
+      else if (sel.length < (p.maxSelected || 99)) sel.push(choiceRef);
     } else {
-      cur = [choiceRef];
+      sel = [choiceRef];
     }
-    state.answers[blockRef] = cur;
+    state.answers[blockRef] = sel;
     save();
     error("");
     var chips = SKIN && p.multipleSelection;
     Array.prototype.forEach.call(root.querySelectorAll('[data-act="choose"]'), function (btn) {
       if (btn.getAttribute("data-block") !== blockRef) return;
-      var on = cur.indexOf(btn.getAttribute("data-choice")) !== -1;
+      var on = sel.indexOf(btn.getAttribute("data-choice")) !== -1;
       btn.setAttribute("aria-pressed", on);
-      if (chips) btn.disabled = !on && cur.length >= (p.maxSelected || 99);
+      if (chips) btn.disabled = !on && sel.length >= chipCap(p);
       else btn.classList.toggle("is-on", on);
     });
     if (chips) {
-      root.querySelector(".cq-count").textContent = cur.length ? T("picked_count", { count: cur.length, max: p.maxSelected || "" }) : "";
-      root.querySelector(".cq-next").hidden = !cur.length;
+      var count = root.querySelector(".cq-count"), nx = root.querySelector(".cq-next");
+      if (count) count.textContent = sel.length ? T("picked_count", { count: sel.length, max: p.maxSelected || "" }) : "";
+      if (nx) nx.hidden = !sel.length;
     }
     if (!needsNext(q)) {
       clearTimeout(choose.t);
@@ -863,12 +1186,20 @@
       if (input) state.email = String(input.value || "").trim();
       var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.email);
       if ((state.email && !ok) || (!state.email && !eb.preferences.optional)) return error(eb.preferences.errorMessage);
+      if (eb.preferences.consentLabel) {
+        var box = root && root.querySelector(".cq-consent-box");
+        state.consent = !!(box && box.checked);
+      }
     }
+    advance(q);
+  }
+  function advance(q) {
     var dest = E.next(quiz, q.ref, pathAnswers());
     if (dest === E.RESULTS) {
       state.completed = true;
       state.pack = null;
-      if (offerOn()) state.recommended = pack().slice();
+      if (setOn()) state.recommended = setRecommended();
+      else if (offerOn()) state.recommended = pack().slice();
       else state.recommended = [].concat.apply([], recommend().slots);
       analyzing = !!analyzingPrefs();
     } else {
@@ -899,6 +1230,15 @@
     if (b) state.answers[b.ref] = [];
     next();
   }
+  // Email skipLabel link: no email, no consent, move on (also when the email is required).
+  function skipEmail() {
+    var q = question(state.path[state.path.length - 1]);
+    if (!q || !emailBlock(q)) return;
+    state.email = "";
+    state.consent = false;
+    error("");
+    advance(q);
+  }
 
   function retake() {
     analyzing = false;
@@ -927,6 +1267,8 @@
         if (!state.carted) { state.carted = true; save(); report(); }
         btn.textContent = T("count_in_cart", { count: btn.__count });
         document.dispatchEvent(new CustomEvent("compass:added", { detail: { variantId: variant } }));
+        // data-go="cart" (set results): on to the cart page, like the standalone quiz's add link.
+        if (btn.getAttribute("data-go") === "cart" && !PREVIEW) window.location.href = ROOT + "cart";
       })
       .catch(function () { btn.textContent = T("sold_out"); })
       .then(function () { btn.disabled = false; });
@@ -937,9 +1279,11 @@
   function bundle() {
     var b = bundleOffer();
     if (!b) return;
-    var ids = (b.offer ? pack() : shown).filter(function (g) { return !gone[g]; }).slice(0, b.max).map(function (g) { return g.split("/").pop(); });
+    var ids = (setOn() ? setParts().set : b.offer ? pack() : shown).filter(function (g) { return !gone[g]; }).slice(0, b.max).map(function (g) { return g.split("/").pop(); });
     if (!ids.length) return;
-    var url = ROOT + "products/" + encodeURIComponent(b.handle) + "?compass_bundle=" + ids.join(",") + (b.offer ? "&compass_checkout=1" : "");
+    // offer.checkout === false: the bundle page only preselects the set; the visitor checks out there.
+    var checkout = b.offer && b.offer.checkout !== false;
+    var url = ROOT + "products/" + encodeURIComponent(b.handle) + "?compass_bundle=" + ids.join(",") + (checkout ? "&compass_checkout=1" : "");
     var go = function () { window.location.href = url; };
     document.dispatchEvent(new CustomEvent("compass:bundle", { detail: { handle: b.handle, productIds: ids } }));
     if (PREVIEW) return;
@@ -949,8 +1293,10 @@
   }
 
   // ---- shell ----
+  var fonts = {};
   function build() {
     root = document.createElement("div");
+    cur.root = root;
     root.className = "cq-root";
     root.setAttribute("role", "dialog");
     root.setAttribute("aria-modal", "true");
@@ -959,8 +1305,9 @@
     if (SKIN) root.classList.add("cq-skin-" + SKIN);
     var d = quiz.design || {};
     for (var k in d) if (typeof d[k] === "string" || typeof d[k] === "number") root.style.setProperty("--cq-" + k, String(d[k]));
-    // design.fontUrl: the skin's web font (https stylesheet), loaded once.
-    if (/^https:\/\//.test(d.fontUrl || "") && document.head) {
+    // design.fontUrl: the skin's web font (https stylesheet), loaded once per page.
+    if (/^https:\/\//.test(d.fontUrl || "") && document.head && !fonts[d.fontUrl]) {
+      fonts[d.fontUrl] = true;
       var font = document.createElement("link");
       font.rel = "stylesheet";
       font.href = d.fontUrl;
@@ -983,6 +1330,9 @@
       else if (act === "add") add(t);
       else if (act === "bundle") bundle();
       else if (act === "skip") skip();
+      else if (act === "skip-email") skipEmail();
+      else if (act === "size") pickSize(t);
+      else if (act === "chip-more") { chipFind.all = true; findChips(); }
       else if (act === "reveal") reveal();
       else if (act === "swap") openPicker(Number(t.getAttribute("data-slot")));
       else if (act === "pick-close") picker && picker.dlg.close();
@@ -990,7 +1340,9 @@
       else if (act === "pick-choose" && picker) { var slot = picker.slot; picker.dlg.close(); swapTo(slot, t.getAttribute("data-gid")); }
     });
     root.addEventListener("input", function (e) {
-      if (!picker || !e.target.getAttribute || e.target.getAttribute("data-act") !== "pick-search") return;
+      var act = e.target.getAttribute && e.target.getAttribute("data-act");
+      if (act === "chip-search") { chipFind.q = String(e.target.value || "").trim().toLowerCase(); return findChips(); }
+      if (!picker || act !== "pick-search") return;
       picker.query = e.target.value || "";
       paintPicker();
     });
@@ -1010,34 +1362,137 @@
     document.body.appendChild(root);
   }
 
-  function open() {
+  // ---- quiz files ({ src }): fetched once per page when the quiz opens, 10 s timeout; a failed load can be retried ----
+  var files = {};
+  function loadFile(src) {
+    if (files[src]) return files[src];
+    var job = new Promise(function (resolve, reject) {
+      var timer = setTimeout(function () { reject(new Error("timeout")); }, 10000);
+      var done = function (f) { return function (x) { clearTimeout(timer); f(x); }; };
+      fetch(src)
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+        .then(function (txt) {
+          var j = JSON.parse(txt); // the json file, or its text/plain fallback
+          if (!j || !isDef(j.definition)) throw new Error("not a quiz file");
+          return { definition: j.definition, catalog: j.catalog };
+        })
+        .then(done(resolve), done(reject));
+    });
+    files[src] = job;
+    job.catch(function () { if (files[src] === job) delete files[src]; });
+    return job;
+  }
+
+  // While a file loads: a spinner (and close). On failure: a retry button (icon + links[].retry when given) and close.
+  var loader = null, want = null;
+  function showLoader(failed, retryText) {
+    if (!loader) {
+      loader = document.createElement("div");
+      loader.className = "cq-root cq-loader";
+      loader.setAttribute("role", "dialog");
+      loader.setAttribute("aria-modal", "true");
+      loader.addEventListener("click", function (e) {
+        var t = e.target.closest && e.target.closest("[data-act]");
+        var act = t && t.getAttribute("data-act");
+        if (act === "close") close();
+        else if (act === "retry" && want) openQuiz(want.handle, want.link);
+      });
+      loader.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+      document.body.appendChild(loader);
+    }
+    loader.innerHTML = '<button type="button" class="cq-close" data-act="close" aria-label="' + esc(quiz ? T("close") : DEFAULTS.close) + '">&#215;</button>' +
+      '<div class="cq-load" aria-busy="' + !failed + '" aria-live="polite">' + (failed
+        ? '<button type="button" class="cq-btn cq-retry" data-act="retry"' + (retryText ? "" : ' aria-label="&#8635;"') + '><span aria-hidden="true">&#8635;</span>' +
+          (retryText ? " " + esc(retryText) : "") + "</button>"
+        : '<span class="cq-spin"></span>') + "</div>";
+    loader.classList.add("is-open");
+    document.documentElement.classList.add("compass-open");
+  }
+  function hideLoader() {
+    if (loader) loader.classList.remove("is-open");
+  }
+
+  // Opens the market quiz (no handle) or the linked quiz with that handle; link = the first answer's choice.link.
+  function linkOf(handle) {
+    return links.filter(function (l) { return l.handle === handle; })[0] || null;
+  }
+  function openQuiz(handle, link) {
+    var entry = handle ? linkOf(handle) : hasMarket ? { id: ctx.quizId, src: market && market.src } : null;
+    if (!entry) return false;
+    if (insts[entry.id]) { show(insts[entry.id], link); return true; }
+    var token = want = { handle: handle, link: link };
+    hide();
+    showLoader(false);
+    loadFile(entry.src).then(function (f) {
+      if (want !== token) return; // closed, or another quiz opened meanwhile
+      show(instance(entry.id, f.definition, f.catalog), link);
+    }, function () {
+      if (want === token) showLoader(true, handle && typeof entry.retry === "string" ? entry.retry : "");
+    });
+    return true;
+  }
+  function show(inst, link) {
+    want = null;
+    hideLoader();
+    if (cur && cur !== inst) hide(); // one quiz at a time
+    use(inst);
     if (!root) build();
+    var st = link ? linked(link) : null;
+    if (st) { state = st; save(); prog = true; report(); } // a linked run is a new start
+    // Drop "=<link>" from the URL so a reload or Back resumes this run instead of starting another.
+    if (st && history.replaceState && /=[a-z0-9-]{1,32}$/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search + location.hash.replace(/=[a-z0-9-]{1,32}$/, ""));
     if (!state) state = load();
     if (!prog) { prog = true; if (!state.completed && state.path.length === 1) report(); } // a start counts once per page view
     document.documentElement.classList.add("compass-open");
     root.classList.add("is-open");
     render();
   }
-
-  function close() {
+  function hide() {
     clearTimeout(choose.t);
-    if (!root) return;
-    root.classList.remove("is-open");
+    stopClock();
+    if (root) root.classList.remove("is-open");
+  }
+  function close() {
+    want = null;
+    hide();
+    hideLoader();
     document.documentElement.classList.remove("compass-open");
-    if (location.hash === "#quiz" && history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+    if (HASH.test(location.hash) && history.replaceState) history.replaceState(null, "", location.pathname + location.search);
   }
 
+  // #quiz / #quiz=<link> = market quiz; #quiz-<handle> / #quiz-<handle>=<link> = a linked quiz (unknown handle: ignored).
+  var HASH = /#quiz(?:-([a-z0-9][a-z0-9-]{0,40}))?(?:=([a-z0-9-]{1,32}))?$/;
+  function target(s) {
+    var m = HASH.exec(String(s || ""));
+    if (!m) return null;
+    var handle = m[1] || "";
+    return (handle ? linkOf(handle) : hasMarket) ? { handle: handle, link: m[2] || "" } : null;
+  }
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[href]");
-    if (!a || !/#quiz$/.test(a.getAttribute("href"))) return;
+    var t = a && target(a.getAttribute("href"));
+    if (!t) return;
     e.preventDefault();
-    open();
+    openQuiz(t.handle, t.link);
   }, true);
-  window.addEventListener("hashchange", function () { if (location.hash === "#quiz") open(); });
-  if (location.hash === "#quiz") open();
+  // A linked quiz's file starts loading when a pointer or finger reaches its link.
+  var warm = function (e) {
+    var a = e.target && e.target.closest && e.target.closest("a[href]");
+    var t = a && target(a.getAttribute("href")), l = t && t.handle && linkOf(t.handle);
+    if (l && !insts[l.id]) loadFile(l.src).catch(function () {});
+  };
+  document.addEventListener("pointerover", warm, true);
+  document.addEventListener("touchstart", warm, { capture: true, passive: true });
+  window.addEventListener("hashchange", function () {
+    var t = target(location.hash);
+    if (t) openQuiz(t.handle, t.link);
+  });
+  var start = target(location.hash);
+  if (start) openQuiz(start.handle, start.link);
 
   window.Compass = {
-    open: open, close: close, choose: choose, next: next, back: back, retake: retake, add: add, bundle: bundle, skip: skip, swap: swapTo,
+    open: function (handle, link) { return openQuiz(typeof handle === "string" ? handle : "", typeof link === "string" ? link : ""); },
+    close: close, choose: choose, next: next, back: back, retake: retake, add: add, bundle: bundle, skip: skip, swap: swapTo,
     state: function () { return state; },
   };
 })();

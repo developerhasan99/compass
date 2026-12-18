@@ -1,6 +1,8 @@
 {%- comment -%}
   App embed: picks the quiz for the visitor's market from shop.metafields.compass.quizzes (written on publish)
   and loads the engine. Any <a href="#quiz"> opens it full-screen.
+  Quizzes with their own handle are listed in data.links (#compass-links) and open on #quiz-<handle> links; their
+  definition is a Shopify file fetched when the quiz opens. A market quiz may also be such a file ({ src, hash }).
   compass-engine.js = quiz logic, compass.js = overlay renderer (window.Compass.open() also works).
 {%- endcomment -%}
 {%- assign data = shop.metafields.compass.quizzes.value -%}
@@ -10,6 +12,11 @@
   {%- if quiz_id -%}
     <script type="application/json" id="compass-quiz">{{ data.quizzes[quiz_id] | json }}</script>
     <script type="application/json" id="compass-catalog">{{ data.catalog | json }}</script>
+  {%- endif -%}
+  {%- if data.links.size > 0 -%}
+    <script type="application/json" id="compass-links">{{ data.links | json }}</script>
+  {%- endif -%}
+  {%- if quiz_id or data.links.size > 0 -%}
     <script>
       window.CompassContext = {
         quizId: {{ quiz_id | json }},

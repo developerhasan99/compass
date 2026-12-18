@@ -4,7 +4,7 @@
 import { authenticate } from "../shopify.server";
 import prisma from "../db.server";
 import { pushLead } from "../services/leads.server";
-import { answerTags, emailConsent } from "../services/remap";
+import { answerTags, leadConsent } from "../services/remap";
 
 // Leads come from a public endpoint: cap how many one store can push per minute, so a script can't flood Customers.
 const LEADS_PER_MINUTE = 30;
@@ -31,7 +31,7 @@ export const action = async ({ request }) => {
   if (!quiz) return new Response(null, { status: 404 });
 
   const answers = {};
-  for (const [k, v] of Object.entries(body.answers ?? {}).slice(0, 100)) if (REF.test(k)) answers[k] = refs(v, 20);
+  for (const [k, v] of Object.entries(body.answers ?? {}).slice(0, 100)) if (REF.test(k)) answers[k] = refs(v, 32); // a multi-select block may allow up to 32 picks
   const scores = {};
   for (const [k, v] of Object.entries(body.scores ?? {}).slice(0, 50)) if (REF.test(k) && Number.isFinite(v)) scores[k] = v;
 
@@ -58,7 +58,8 @@ export const action = async ({ request }) => {
   if (body.carted === true) await prisma.response.updateMany({ where: { id: body.id, shop, cartedAt: null }, data: { cartedAt: new Date() } });
 
   // Lead → Shopify customer, once per run: the claim (leadSyncedAt null → now) wins for exactly one event.
-  // Tags are recomputed from the stored quiz (never the browser's list); consent follows the quiz's email step.
+  // Tags are recomputed from the stored quiz (never the browser's list); consent follows the quiz's email step: with a
+  // consent checkbox only a visitor who ticked it (consent: true, nothing else counts) is subscribed.
   if (quiz.pushLeads && row.email && body.completed && admin) {
     const recent = await prisma.response.count({ where: { shop, leadSyncedAt: { gt: new Date(Date.now() - 60_000) } } });
     if (recent >= LEADS_PER_MINUTE) {
@@ -69,7 +70,7 @@ export const action = async ({ request }) => {
     if (claim.count === 1) {
       try {
         const { definition } = await prisma.quiz.findUnique({ where: { id: quiz.id }, select: { definition: true } });
-        const subscribe = quiz.subscribeLeads ? emailConsent(definition) : null;
+        const subscribe = quiz.subscribeLeads ? leadConsent(definition, body.consent === true) : null;
         await pushLead(admin, { email: row.email, tags: answerTags(definition, row.answers), subscribe });
       } catch (e) {
         await prisma.response.updateMany({ where: { id: body.id, shop }, data: { leadSyncedAt: null } });

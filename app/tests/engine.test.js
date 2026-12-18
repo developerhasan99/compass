@@ -131,4 +131,115 @@ test("bad logic data never throws", () => {
   q.questions[0].logic.jumpLogic = [{ conditions: [null, { sourceType: "nope" }], destinationRef: "q3" }, {}];
   assert.equal(E.next(q, "q1", { b1: ["a"] }), "q2");
   assert.equal(E.showSection(q, { logic: { showLogic: [{}, null] } }, {}), true);
+  for (const conditions of ["x", 5, { 0: {} }, true]) assert.equal(E.ruleMet({ conditions }, {}, null), false, String(conditions));
+});
+
+// ---- rank mode (recommendationSystem "rank"): tiers, pin, similar, boost, demote, matchCap ----
+const one = (choices, extra = {}) => ({
+  preferences: {}, ...extra,
+  questions: [{ ref: "q1", blocks: [{ ref: "b1", type: "choice", preferences: { multipleSelection: true, choices } }], logic: {} }],
+  results: [{ preferences: {}, sections: [{ logic: {}, blocks: [{ type: "slots", preferences: { recommendationSystem: "rank", slots: [{ maxRecommendedItems: 4, excludedProductsIds: [p(9)] }] } }] }] }],
+});
+const all = (q) => ({ b1: q.questions[0].blocks[0].preferences.choices.map((c) => c.ref) });
+const plain = (x) => JSON.parse(JSON.stringify(x));
+
+test("rank: higher tier first whatever the score; same tier by score, then the order offered", () => {
+  const q = one([
+    { ref: "a", matches: [{ id: p(1), match: 50, tier: 0 }, { id: p(2), match: 90, tier: 0 }, { id: p(3), match: 90, tier: 0 }] },
+    { ref: "b", matches: [{ id: p(4), match: 60, tier: 2 }, { id: p(5), match: 80, tier: 1 }] },
+  ]);
+  assert.deepEqual(plain(E.rank(q, all(q)).ids), [4, 5, 2, 3, 1].map(p));
+});
+
+test("rank: per product the highest tier wins, then the highest %; a replacing entry takes its own place in line", () => {
+  const q = one([
+    { ref: "a", matches: [{ id: p(1), match: 0, tier: 0 }, { id: p(2), match: 0, tier: 0 }, { id: p(3), match: 0, tier: 0 }] },
+    { ref: "b", matches: [{ id: p(3), match: 80, tier: 2 }, { id: p(1), match: 80, tier: 2 }, { id: p(1), match: 70, tier: 2 }, { id: p(2), match: 99, tier: 1 }] },
+  ]);
+  const r = E.rank(q, all(q));
+  assert.deepEqual(plain(r.ids), [3, 1, 2].map(p), "3 and 1 tie at tier 2: 3 was offered first at that tier");
+  assert.deepEqual(plain(r.match), { [p(3)]: 80, [p(1)]: 80, [p(2)]: 99 }, "a tier-0 match of 0 shows no %");
+});
+
+test("rank: demoted products sink below the rest, a pinned one (the favourite) stays", () => {
+  const q = one([
+    { ref: "fav", matches: [{ id: p(1), match: 95, tier: 3, pin: true }] },
+    { ref: "list", matches: [2, 3, 4].map((n) => ({ id: p(n), match: 90 - n, tier: 2 })) },
+    { ref: "dis", demote: [p(1), p(2)] },
+  ]);
+  const r = E.rank(q, all(q));
+  assert.deepEqual(plain(r.ids), [1, 3, 4, 2].map(p));
+  assert.deepEqual(plain(r.pinned), { [p(1)]: true });
+});
+
+test("rank: boost adds only at its tier (or at any tier when none is given), only to products already offered", () => {
+  const q = one([
+    { ref: "a", matches: [{ id: p(1), match: 80, tier: 2 }, { id: p(2), match: 79, tier: 2 }, { id: p(3), match: 70, tier: 1 }, { id: p(4), match: 69, tier: 1 }] },
+    { ref: "n1", boost: { tier: 2, add: 2, ids: [p(2), p(4), p(7)] } },
+    { ref: "n2", boost: [{ add: 2, ids: [p(4)] }] },
+  ]);
+  const r = E.rank(q, all(q));
+  assert.deepEqual(plain(r.ids), [2, 1, 4, 3].map(p), "2 gets +2 (tier 2), 4 gets +2 only from the untiered boost");
+  assert.deepEqual(plain(r.match), { [p(2)]: 81, [p(1)]: 80, [p(4)]: 71, [p(3)]: 70 });
+  assert.equal(r.match[p(7)], undefined, "boost never adds a product");
+});
+
+test("rank: similar scores every other scent by shared groups, ties keep quiz.scents order", () => {
+  const scents = [
+    { id: p(5), groups: ["vanilla"] }, { id: p(1), groups: ["vanilla", "amber"] }, { id: p(2), groups: ["citrus"] },
+    { id: p(3), groups: ["vanilla", "amber", "musk"] }, { id: p(4), groups: ["amber"] }, { id: p(6), groups: [] },
+  ];
+  const q = one([{ ref: "fav", matches: [{ id: p(1), match: 95, tier: 3, pin: true }], similar: { id: p(1), tier: 1, base: 78, span: 12 } }], { scents });
+  const r = E.rank(q, all(q));
+  // overlap / min(size): 5 → 1/1, 3 → 2/2, 4 → 1/1, 2 → 0, 6 → 0 (empty groups)
+  assert.deepEqual(plain(r.ids), [1, 5, 3, 4, 2, 6].map(p));
+  assert.deepEqual(plain(r.match), { [p(1)]: 95, [p(5)]: 90, [p(3)]: 90, [p(4)]: 90, [p(2)]: 78, [p(6)]: 78 });
+});
+
+test("rank: preferences.matchCap caps the %, recommend() takes the ranked list through the slot filters", () => {
+  const q = one([{ ref: "a", matches: [9, 8, 7, 6, 5, 4].map((n) => ({ id: p(n), match: 90 + n, tier: 2 })) }], { preferences: { matchCap: 95 } });
+  assert.deepEqual(plain(E.matches(q, all(q))), { [p(9)]: 95, [p(8)]: 95, [p(7)]: 95, [p(6)]: 95, [p(5)]: 95, [p(4)]: 94 });
+  const cat = { collections: {}, products: Object.fromEntries([9, 8, 6, 5, 4].map((n) => [p(n), `h${n}`])) };
+  assert.deepEqual(plain(E.recommend(q, all(q), cat).slots), [[8, 6, 5, 4].map(p)], "9 excluded by the slot, 7 not sold here, max 4");
+  assert.deepEqual(plain(E.recommend(q, all(q), cat, true).slots), [[8, 6, 5, 4].map(p)]);
+});
+
+test("rank: bad data never throws and is ignored", () => {
+  const q = one([
+    { ref: "a", matches: { id: p(1) }, similar: { id: p(99) }, boost: null, demote: "x" },
+    { ref: "b", matches: [null, { id: 5, match: 80 }, { id: p(2), match: "x" }, { id: p(3), match: -1 }, { id: p(4), match: "60", tier: "2" }], boost: [null, { ids: "x" }], similar: null },
+    null,
+  ], { scents: "nope", preferences: { matchCap: "x" } });
+  q.questions[0].blocks[0].preferences.choices[2] = null;
+  const r = E.rank(q, { b1: ["a", "b"] });
+  assert.deepEqual(plain(r.ids), [p(4)]);
+  assert.deepEqual(plain(r.match), { [p(4)]: 60 });
+  assert.deepEqual(plain(E.rank({ questions: [] }, {}).ids), []);
+});
+
+// The match % before rank mode existed (max % per product, rounded, capped at 100). Every file without the new keys
+// must give exactly this.
+function oldMatches(quiz, answers) {
+  const out = {};
+  quiz.questions.forEach((q) => (q.blocks || []).forEach((b) => ((b.preferences && b.preferences.choices) || []).forEach((c) => {
+    if (((answers && answers[b.ref]) || []).indexOf(c.ref) === -1) return;
+    (c.matches || []).forEach((m) => {
+      const n = Number(m && m.match);
+      if (m && typeof m.id === "string" && n > 0 && !(out[m.id] >= n)) out[m.id] = Math.min(100, Math.round(n));
+    });
+  })));
+  return out;
+}
+
+test("matches(): unchanged for quiz files without the rank keys (magyx scent quiz, Sweden, Finland)", () => {
+  const magyx = JSON.parse(readFileSync(new URL("../../dev/magyx-scent-quiz.sv.json", import.meta.url), "utf8"));
+  for (const quiz of [magyx, sweden, finland]) {
+    const blocks = quiz.questions.flatMap((q) => q.blocks.filter((b) => b.preferences?.choices?.length));
+    for (let seed = 0; seed < 40; seed++) {
+      const answers = Object.fromEntries(blocks.map((b, i) => [b.ref, [b.preferences.choices[(seed * 7 + i * 3) % b.preferences.choices.length].ref]]));
+      assert.deepEqual(plain(E.matches(quiz, answers)), oldMatches(quiz, answers));
+    }
+  }
+  const withMatches = magyx.questions.some((q) => q.blocks.some((b) => b.preferences?.choices?.some((c) => c.matches?.length)));
+  assert.ok(withMatches, "the magyx file really carries matches");
 });
