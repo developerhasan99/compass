@@ -566,7 +566,7 @@ const giftQuiz = ({ eligible = [1, 2, 3, 4, 5, 6].map(G), checkout = false, ends
     preferences: { recommendationSystem: "rank", slots: [{ maxRecommendedItems: 7, includedProductsIds: [], excludedProductsIds: [] }] } }] }] }],
   scents: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({
     id: G(n), no: `02${n}`, name: `Doft ${n}`, inspired: { name: `Orig ${n}`, house: `House ${n}`, image: `https://cdn.shopify.com/s/files/dz-${n}.webp?v=1` },
-    compare: n === 4 ? "https://cdn.shopify.com/s/files/cmp-4.jpg?v=1" : "", chips: ["vanilj", "amber", "mysk", "ros", "extra"], vibe: "mjuk och varm",
+    chips: ["vanilj", "amber", "mysk", "ros", "extra"], vibe: "mjuk och varm",
     groups: n % 2 ? ["vanilla", "amber"] : ["citrus"],
   })),
   cards: { bundle: { handle: "set6", productId: "77", max: 3, eligibleIds: eligible, offer: {
@@ -779,7 +779,7 @@ test("Sweden reports consent: false (no consent box on its email step)", () => {
   assert.equal(events(posts).at(-1).consent, false);
 });
 
-test("set results, self path: eyebrow, title, profile pill, best (compare photo, sizes, why) before the set, guarantee, more", async () => {
+test("set results, self path: eyebrow, title, profile pill, best (product photo, inspired-by line, sizes, why) before the set, guarantee, more", async () => {
   const { C, screen, cards, posts } = await bootGift();
   walk(C, [["b-start", "c-start-me"], ["b-g", "c-g-f"]]);
   C.skip();
@@ -798,19 +798,19 @@ test("set results, self path: eyebrow, title, profile pill, best (compare photo,
   assert.deepEqual([...C.state().recommended], [4, 3, 6, 2, 1].map(G), "best + set + more, unique");
   await flush(); await flush();
   const best = cardOf(cards, "sbest")[0].innerHTML;
-  assert.match(best, /<img class="cq-sp" src="https:\/\/cdn\.shopify\.com\/s\/files\/cmp-4\.jpg\?v=1&amp;width=720" alt="Doft 4">/, "compare photo");
-  assert.doesNotMatch(best, /cq-dz/);
+  assert.match(best, /<div class="cq-sb-ph"><img class="cq-sp" src="\/\/cdn\/g4\.jpg\?width=720" alt="Doft 4"><span class="cq-badge">/, "the store's product photo only");
   assert.match(best, /<span class="cq-badge">91% match<\/span>/);
-  assert.match(best, /<h2 class="cq-sb-nm">Doft 4<\/h2><p class="cq-sb-no">Nr 024<\/p><p class="cq-sb-insp">Inspirerad av <b>Orig 4<\/b> · House 4<\/p>/);
+  assert.match(best, /<h2 class="cq-sb-nm">Doft 4<\/h2><p class="cq-sb-no">Nr 024<\/p><p class="cq-dmeta"><span class="cq-dthumb" aria-hidden="true"><img src="https:\/\/cdn\.shopify\.com\/s\/files\/dz-4\.webp\?v=1&amp;width=96" alt="" loading="lazy"><\/span><span class="cq-dmeta-t">Inspirerad av: <b>Orig 4<\/b><\/span><\/p>/, "store line: blurred original + Inspirerad av: name");
   assert.match(best, /<p class="cq-sb-chips"><span>vanilj<\/span><span>amber<\/span><span>mysk<\/span><span>ros<\/span><\/p>/, "max 4 chips");
   assert.match(best, /<p class="cq-why">Du vill känna dig lekfull och flörtig\. Doften känns mjuk och varm\.<\/p>/);
   assert.match(best, /class="cq-size is-on" aria-pressed="true" data-act="size" data-variant="42">50ml<small>214,99[\s ]kr<\/small>/, "50 ml first by bestSize");
   assert.match(best, /data-act="add" data-go="cart" data-variant="42">Lägg i varukorgen · 214,99[\s ]kr<\/button><p class="cq-sb-qual">Håller 12\+ timmar\.<\/p><a class="cq-sb-view" href="\/sv-se\/products\/g4">Read more<\/a>/);
   const tile = cardOf(cards, "stile")[1].innerHTML;
-  assert.match(tile, /<img class="cq-sp" src="\/\/cdn\/g3\.jpg\?width=360" alt="Doft 3" loading="lazy"><img class="cq-dz" src="https:\/\/cdn\.shopify\.com\/s\/files\/dz-3\.webp\?v=1&amp;width=160"/, "product photo + blurred original in the corner");
-  assert.match(tile, /<b>Doft 3<\/b><small>Orig 3<\/small>/);
+  assert.match(tile, /<div class="cq-st-ph"><img class="cq-sp" src="\/\/cdn\/g3\.jpg\?width=360" alt="Doft 3" loading="lazy"><\/div><b>Doft 3<\/b><p class="cq-dmeta"><span class="cq-dthumb" aria-hidden="true"><img src="https:\/\/cdn\.shopify\.com\/s\/files\/dz-3\.webp\?v=1&amp;width=96"[^>]*><\/span><span class="cq-dmeta-t">Inspirerad av: <b>Orig 3<\/b><\/span><\/p>/, "product photo, then the inspired-by line");
+  assert.doesNotMatch(tile, /cq-dz/);
   const more = cardOf(cards, "smore");
   assert.match(more[0].innerHTML, /<span class="cq-badge">90%<\/span>/);
+  assert.match(more[0].innerHTML, /<b class="cq-sm-t">Doft 3<\/b><p class="cq-dmeta">[^]*Inspirerad av: <b>Orig 3<\/b>/);
   assert.match(more[2].innerHTML, /<span class="cq-badge">80%<\/span>/);
   assert.doesNotMatch(more[3].innerHTML, /cq-badge/, "a top-up (no match %) shows no badge");
   assert.match(more[0].innerHTML, /<span class="cq-sm-pr">50ml · 214,99[\s ]kr<\/span><span class="cq-sm-ac"><button type="button" class="cq-sm-add" data-act="add" data-go="cart" data-variant="32">Add<\/button><a class="cq-sm-view" href="\/sv-se\/products\/g3">View<\/a>/);
@@ -839,7 +839,7 @@ test("gift with a favourite: gift wording, no pill, no why line, favourite first
   const best = cardOf(cards, "sbest")[0].innerHTML;
   assert.match(best, /<span class="cq-badge">95% match<\/span>/);
   assert.doesNotMatch(best, /cq-why/, "FAV blanks the feel part, GIFT blanks the vibe part");
-  assert.match(best, /<img class="cq-sp" src="\/\/cdn\/g1\.jpg\?width=720" alt="Doft 1"><img class="cq-dz"/);
+  assert.match(best, /<img class="cq-sp" src="\/\/cdn\/g1\.jpg\?width=720" alt="Doft 1"><span class="cq-badge">/);
   await C.bundle();
   assert.equal(ctx.location.href, "/sv-se/products/set6?compass_bundle=101,103,105");
   assert.equal(posts.filter((p) => p.url.endsWith("cart/update.js")).at(-1).body.attributes._compass, C.state().id);

@@ -23,8 +23,8 @@ passed as argument, never hardcoded). Inputs: `src/data.js` (`window.QUIZ_DATA`)
 `DIS`, `PIC`, `CFG` by evaluating those literals in a `vm`, never by copying them by hand), `scripts/set-builder-ids.json`,
 `scripts/tryscent-co-products.json` (set product id + scent titles/handles for `sources`).
 Prints questions count, bytes, and fails (exit 1) on: a ref breaking the REF regex, an em dash or `\s%` in any string,
-a Swedish/English string missing, and on the owner copy rules of §7.4. Target size: under 430 KB per file (draft cap is
-900,000 chars; 400 KB until the momentum screens of §7).
+a Swedish/English string missing, and on the owner copy rules of §7.4. Target size: under 500 KB per file (draft cap is
+900,000 chars; 400 KB until the momentum screens of §7, 430 KB until all 95 tryscent.co scents went in).
 
 ### 1.1 Top level
 
@@ -126,12 +126,12 @@ initialCount: 12, moreLabel: T.fav_more, emptyText: T.fav_none, skipLabel: fav_s
 ```json
 { "id": "gid://shopify/Product/8407767810118", "no": "021", "name": "Ingefära Salt",
   "inspired": { "name": "Olympéa", "house": "Rabanne", "image": "<data.js dz or \"\">" },
-  "compare": "<data.js cmp or \"\">", "chips": ["vanilj","salt","kashmirträ","ambra"],
+  "chips": ["vanilj","salt","kashmirträ","ambra"],
   "vibe": "mjuk och elegant", "groups": ["sandalwood","marine-aquatic"] }
 ```
 `no` zero-padded to 3; `name` sv = data.js `sv`, en = `en`; `chips` = first 4 of `notesSv` (sv) / `notes` (en), empty
 strings dropped; `vibe` = `vibeSv` (sv) / `vibe` (en); `groups` = data.js `groups` (raw group keys). NEW keys:
-`name`, `compare`, `chips`. Existing renderers ignore them.
+`name`, `chips`. Existing renderers ignore them.
 
 ### 1.5 Results
 
@@ -293,10 +293,10 @@ Candidates = `E.recommend(..., uncut)` order, minus `gone` (sold out / not sold)
 results when `ms` elapses (no done screen, no button). `state.recommended` = best + set + more (unique).
 DOM order: header (`match_eyebrow`, `match_title` as h1, `profile_pill`), then BEST + SET, or SET + BEST when
 `offer.firstWhen` is met, then guarantee line, more matches, retake link.
-- **Photo** (best + set tiles): `scents[].compare` if non-empty, else product image with `inspired.image` as a small corner
-  overlay (standalone `.dz`), else product image.
+- **Photo** (best, set tiles, more): the product's own image only. Under the name, tryscent.co's card line `.cq-dmeta`:
+  `inspired.image` (the store's already-blurred file, no CSS blur) in a small white box + `inspired_by` + ": " + **name**.
 - **BEST** = first candidate. Badge `match_pct` when match > `matchShowAbove`. Name = `scents[].name` or product title.
-  `scent_no`, line `inspired_by` + **name** + ` · house`, `chips` (max 4), why = `why_set_feel` + " " + `why_set_vibe`
+  `scent_no`, the `.cq-dmeta` line (as above), `chips` (max 4), why = `why_set_feel` + " " + `why_set_vibe`
   (feel = `why.feel` of the last answered choice on the path that has one; vibe = `scents[].vibe`; a part with an empty
   var is dropped). Size pills = product variants in product order (title + price, unavailable disabled), default = first
   available whose title contains `offer.bestSize[i]` in that order, else first available. Button

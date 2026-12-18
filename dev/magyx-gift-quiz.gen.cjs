@@ -459,7 +459,6 @@ function build(lang) {
       return {
         id: gid(no), no: pad3(s.no), name: name(no),
         inspired: { name: s.insp, house: s.house, image: s.dz || "" },
-        compare: s.cmp || "",
         chips: (lang === "sv" ? s.notesSv : s.notes).filter(Boolean).slice(0, 4),
         vibe: lang === "sv" ? s.vibeSv : s.vibe,
         groups: s.groups.slice(),
@@ -467,7 +466,7 @@ function build(lang) {
     }),
     cards: {
       bundle: {
-        handle: CFG.setHandle, productId: String(setProduct.id).split("/").pop(), max: 6,
+        handle: CFG.setHandle, productId: String(setProduct.id).split("/").pop(), max: CFG.setSize,
         eligibleIds: NOS.filter((n) => SET_IDS.has(String(D.scents[n].pid))).map(gid),
         offer: {
           layout: "set", endsAt: CFG.offerEnd, checkout: false, guarantee: false, termsUrl: "/policies/refund-policy",
@@ -497,6 +496,9 @@ function check(def, lang) {
     if (typeof x === "string") strings.push([at, x]);
     else if (x && typeof x === "object") for (const k of Object.keys(x)) walk(x[k], `${at}.${k}`);
   })(def, lang);
+  // copy that names the catalog size ("one of our 95 scents") must match the scents actually in the quiz
+  const count = strings.map(([at, s]) => [at, s.match(/\b(\d+) (dofter|scents)\b/)]).find(([, m]) => m && +m[1] !== def.scents.length);
+  if (count) fail(`${lang}: ${count[0]} says ${count[1][1]} scents, the quiz has ${def.scents.length}`);
   const dash = strings.filter(([, s]) => s.includes("—"));
   if (dash.length) fail(`${lang}: em dash in ${dash[0][0]}: ${dash[0][1]}`);
   const pct = strings.filter(([, s]) => /\s%/.test(s));
@@ -561,10 +563,12 @@ const defs = { sv: build("sv"), en: build("en") };
 for (const [lang, def] of Object.entries(defs)) {
   check(def, lang);
   const bytes = write(`magyx-gift-quiz.${lang}.json`, def);
-  if (bytes > 430000) fail(`${lang}: ${bytes} bytes, over the 430 KB target`);
+  if (bytes > 500000) fail(`${lang}: ${bytes} bytes, over the 500 KB target`); // 95 scents; hard cap 900,000 chars, CDN gzips it
   const added = def.questions.filter((q) => MOMENTUM_REFS.test(q.ref)).length;
   console.log(`${lang}: questions ${def.questions.length} (${added} momentum screens), reviews ${def.reviews.items.length}, customCSS ${Buffer.byteLength(def.design.customCSS)} B, scents ${def.scents.length}, set-eligible ${def.cards.bundle.eligibleIds.length}, bytes ${bytes}`);
 }
 const FL = flows(defs.sv);
 write("magyx-gift-quiz.flows.json", FL);
+// dev/preview.html only: each scent's real tryscent.co product photo, so localhost shows the store's images (not shipped)
+write("magyx-gift-quiz.images.json", Object.fromEntries(Object.values(D.scents).filter((s) => s.img).map((s) => [s.handle, s.img])));
 for (const [k, f] of Object.entries(FL)) console.log(`${k} (${f.quiz}): ${f.path.join(" > ")}`);

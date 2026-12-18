@@ -136,7 +136,7 @@ for (const [lang, def] of Object.entries(DEFS)) {
     assert.deepEqual(def.preferences, { saveQuizProgress: true, matchCap: 95, matchShowAbove: 72 });
     const b = def.cards.bundle, o = b.offer;
     assert.equal(b.handle, "6-x-50ml-parfymflasko");
-    assert.equal(b.max, 6);
+    assert.equal(b.max, 6, "6 x 50 ml bundle");
     assert.match(o.endsAt, /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/);
     assert.match(o.termsUrl, /^\/[A-Za-z0-9_\/-]{1,100}$/);
     assert.deepEqual([o.layout, o.checkout, o.guarantee, o.more, o.sprintSeconds], ["set", false, false, 6, 150]);

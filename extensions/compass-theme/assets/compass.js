@@ -675,7 +675,7 @@
     var b = s && s.inspired;
     if (!b || !b.name) return "";
     return '<span class="cq-ib' + (lg ? " cq-ib--lg" : "") + '">' +
-      (b.image ? '<img src="' + esc(b.image) + '" alt="' + esc(b.name) + '" loading="lazy">' : '<span class="cq-ib-ph" aria-hidden="true"></span>') +
+      (b.image ? '<img' + (/[_-]blur/i.test(String(b.image).split("?")[0].split("/").pop()) ? ' class="is-blurred"' : "") + ' src="' + esc(b.image) + '" alt="' + esc(b.name) + '" loading="lazy">' : '<span class="cq-ib-ph" aria-hidden="true"></span>') +
       '<span class="cq-ib-text"><span class="cq-ib-k">' + esc(T("inspired_by")) + "</span><b>" + esc(b.name) + "</b>" +
       (b.house ? '<span class="cq-ib-house">' + esc(b.house) + "</span>" : "") + "</span></span>";
   }
@@ -1099,13 +1099,17 @@
     var s = SCENTS[gid];
     return (s && typeof s.name === "string" && s.name) || p.title || "";
   }
-  // Photo: the designer-compare photo (our bottle in front of the original) when the file has one, else the product photo
-  // with the (already blurred) original bottle in the corner, else the product photo.
+  // Photo: the store's own product photo. The original it is inspired by sits in its own line below (dmeta), like the store's cards.
   function setPhoto(gid, p, w, eager) {
-    var s = SCENTS[gid] || {}, lazy = eager ? "" : ' loading="lazy"', alt = ' alt="' + esc(scentName(gid, p)) + '"';
-    if (typeof s.compare === "string" && s.compare) return '<img class="cq-sp" src="' + esc(sized(s.compare, w)) + '"' + alt + lazy + ">";
-    var img = productImg(p, w), dz = s.inspired && typeof s.inspired.image === "string" && s.inspired.image;
-    return (img ? '<img class="cq-sp" src="' + esc(img) + '"' + alt + lazy + ">" : "") + (dz ? '<img class="cq-dz" src="' + esc(sized(dz, 160)) + '" alt=""' + lazy + ">" : "");
+    var img = productImg(p, w), lazy = eager ? "" : ' loading="lazy"';
+    return img ? '<img class="cq-sp" src="' + esc(img) + '" alt="' + esc(scentName(gid, p)) + '"' + lazy + ">" : "";
+  }
+  // "Inspirerad av: Rouge 540" with the original's bottle (the store's already-blurred file) in a small box, as on tryscent.co's cards.
+  function viewDmeta(gid) {
+    var b = (SCENTS[gid] || {}).inspired || {}, img = typeof b.image === "string" && b.image;
+    if (!b.name) return "";
+    return '<p class="cq-dmeta">' + (img ? '<span class="cq-dthumb" aria-hidden="true"><img src="' + esc(sized(img, 96)) + '" alt="" loading="lazy"></span>' : "") +
+      '<span class="cq-dmeta-t">' + esc(T("inspired_by")) + ": <b>" + esc(b.name) + "</b></span></p>";
   }
   // Default size: the first available variant whose title has offer.bestSize[i] (in that order), else the first available.
   function defaultVariant(p) {
@@ -1124,8 +1128,8 @@
   var addLabel = function (v) { var a = T("add_to_cart"); return (a ? a + " · " : "") + money(v.price, true); };
   var pdp = function (gid) { return ROOT + "products/" + encodeURIComponent(catalog.products[gid] || ""); };
   function viewSetBest(p, gid) {
-    var s = SCENTS[gid] || {}, ins = s.inspired || {}, pct = matchOf(gid), v = defaultVariant(p);
-    var no = s.no ? T("scent_no", { no: s.no }) : "", ib = T("inspired_by"), qual = T("best_quality"), view = T("view_product");
+    var s = SCENTS[gid] || {}, pct = matchOf(gid), v = defaultVariant(p);
+    var no = s.no ? T("scent_no", { no: s.no }) : "", qual = T("best_quality"), view = T("view_product");
     var feel = lastFeel(), vibe = typeof s.vibe === "string" ? s.vibe : "";
     var why = [feel ? T("why_set_feel", { feel: feel }) : "", vibe ? T("why_set_vibe", { vibe: vibe }) : ""].filter(Boolean).join(" ");
     var chips = (Array.isArray(s.chips) ? s.chips : []).filter(function (c) { return typeof c === "string" && c; }).slice(0, 4);
@@ -1133,7 +1137,7 @@
     return '<div class="cq-sb-ph">' + setPhoto(gid, p, 720, true) +
       (pct > showAbove() ? '<span class="cq-badge">' + esc(T("match_pct", { percent: pct })) + "</span>" : "") + "</div>" +
       '<div class="cq-sb-info"><h2 class="cq-sb-nm">' + esc(scentName(gid, p)) + "</h2>" + (no ? '<p class="cq-sb-no">' + esc(no) + "</p>" : "") +
-      (ins.name ? '<p class="cq-sb-insp">' + (ib ? esc(ib) + " " : "") + "<b>" + esc(ins.name) + "</b>" + (ins.house ? " · " + esc(ins.house) : "") + "</p>" : "") +
+      viewDmeta(gid) +
       (chips.length ? '<p class="cq-sb-chips">' + chips.map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + "</p>" : "") +
       (why ? '<p class="cq-why">' + esc(why) + "</p>" : "") +
       (variants.length > 1 ? '<div class="cq-sizes" role="group">' + variants.map(function (x) {
@@ -1146,16 +1150,16 @@
       (view ? '<a class="cq-sb-view" href="' + esc(pdp(gid)) + '">' + esc(view) + "</a>" : "") + "</div>";
   }
   function viewSetTile(p, gid) {
-    var ins = (SCENTS[gid] || {}).inspired || {}, i = setParts().set.indexOf(gid), name = scentName(gid, p);
-    return '<div class="cq-st-ph">' + setPhoto(gid, p, 360) + "</div><b>" + esc(name) + "</b>" + (ins.name ? "<small>" + esc(ins.name) + "</small>" : "") +
+    var i = setParts().set.indexOf(gid), name = scentName(gid, p);
+    return '<div class="cq-st-ph">' + setPhoto(gid, p, 360) + "</div><b>" + esc(name) + "</b>" + viewDmeta(gid) +
       (i > -1 ? '<button type="button" class="cq-swap cq-st-swap" data-act="swap" data-slot="' + i + '" aria-label="' + esc(T("swap") + " " + name) + '">' + esc(T("swap")) + "</button>" : "");
   }
   function viewSetMore(p, gid) {
-    var ins = (SCENTS[gid] || {}).inspired || {}, pct = matchOf(gid), v = defaultVariant(p), ib = T("inspired_by"), img = productImg(p, 400);
+    var pct = matchOf(gid), v = defaultVariant(p), img = productImg(p, 400);
     var badge = pct > showAbove() ? T("match_pct_short", { percent: pct }) : "";
     return '<div class="cq-sm-ph">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : "") + (badge ? '<span class="cq-badge">' + esc(badge) + "</span>" : "") + "</div>" +
       '<div class="cq-sm-bd"><b class="cq-sm-t">' + esc(scentName(gid, p)) + "</b>" +
-      (ins.name ? '<span class="cq-sm-i">' + (ib ? esc(ib) + " " : "") + esc(ins.name) + "</span>" : "") +
+      viewDmeta(gid) +
       (v ? '<span class="cq-sm-pr">' + esc(v.title) + " · " + esc(money(v.price, true)) + "</span>" : "") +
       '<span class="cq-sm-ac">' + (v ? '<button type="button" class="cq-sm-add" data-act="add" data-go="cart" data-variant="' + esc(v.id) + '">' + esc(T("add_short")) + "</button>" : "") +
       '<a class="cq-sm-view" href="' + esc(pdp(gid)) + '">' + esc(T("view_short")) + "</a></span></div>";
