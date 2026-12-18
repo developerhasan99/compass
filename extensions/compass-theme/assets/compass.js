@@ -111,6 +111,8 @@
     profile_pill: "{{pills}}", scent_no: "No. {{no}}", view_product: "Read more", add_short: "Add", view_short: "View",
     match_pct_short: "{{percent}}%", save_pct: "Save {{percent}}%", ends_in: "Offer ends in",
     unit_d: "Days", unit_h: "Hrs", unit_m: "Min", unit_s: "Sec", set_cta: "Get the set", terms_link: "Terms", more_title: "More matches",
+    // def.reviews (reviews carousel)
+    reviews_title: "What customers say", reviews_summary: "{{rating}} out of 5 · {{count}} reviews",
   };
   var PLACEHOLDER = "Type your question text here"; // RevenueHunt's default text block, left in by mistake on live quizzes
   var root, state, prog;
@@ -277,6 +279,7 @@
     }
     // Compass extension: a photo under the question title.
     if (b.type === "image") return p.imageUrl ? '<img class="cq-q-img" src="' + esc(p.imageUrl) + '" alt="' + esc(p.imageAltText) + '">' : "";
+    if (b.type === "reviews") return viewReviews(false);
     if (p.choices && SKIN) return viewChoicesSkin(b, p);
     if (p.choices) {
       var picked = state.answers[b.ref] || [];
@@ -298,6 +301,39 @@
           esc(p.consentLabel) + "</span></label>" : "");
     }
     return ""; // button blocks: one Next button is rendered per question when needed
+  }
+
+  // ---- reviews carousel (def.reviews = { rating, count, items: [{ stars, text, name }] }, a Compass extension) ----
+  function reviewItems() {
+    var r = quiz.reviews;
+    return (r && Array.isArray(r.items) ? r.items : []).filter(function (x) {
+      return x && typeof x.text === "string" && x.text.trim() && typeof x.stars === "number" && x.stars % 1 === 0 && x.stars >= 1 && x.stars <= 5;
+    });
+  }
+  function fmt(n, opts) {
+    try { return new Intl.NumberFormat(ctx.locale, opts).format(n); } catch (e) { return opts ? n.toFixed(1) : String(n); }
+  }
+  // Cards scroll right to left; the second copy (aria-hidden) closes the loop, so screen readers hear each review once.
+  function viewReviews(withTitle) {
+    var items = reviewItems();
+    if (!items.length) return "";
+    var r = quiz.reviews, title = withTitle ? T("reviews_title") : "";
+    var rated = typeof r.rating === "number" && r.rating > 0 && r.rating <= 5 && typeof r.count === "number" && r.count > 0 && r.count % 1 === 0;
+    var sum = rated ? T("reviews_summary", { rating: fmt(r.rating, { minimumFractionDigits: 1, maximumFractionDigits: 1 }), count: fmt(r.count) }) : "";
+    var loop = items;
+    while (loop.length * 252 < 1000) loop = loop.concat(items); // one copy must outrun the strip, or a gap scrolls through
+    var cards = function (copy) {
+      return loop.map(function (x, i) {
+        return '<figure class="cq-rv"' + (copy || i >= items.length ? ' aria-hidden="true"' : "") + '><span class="cq-rv-stars" aria-label="' + x.stars + '/5" role="img">' +
+          new Array(x.stars + 1).join("★") + '</span><blockquote class="cq-rv-text">' + esc(x.text) + "</blockquote>" +
+          (typeof x.name === "string" && x.name.trim() ? '<figcaption class="cq-rv-name">' + esc(x.name) + "</figcaption>" : "") + "</figure>";
+      }).join("");
+    };
+    // Focusable so keyboard users can pause it (:focus-within), like hover does.
+    return '<section class="cq-reviews">' + (title ? '<h2 class="cq-h2 cq-reviews-h">' + esc(title) + "</h2>" : "") +
+      (sum ? '<p class="cq-reviews-sum"><span aria-hidden="true">★</span> ' + esc(sum) + "</p>" : "") +
+      '<div class="cq-marquee" tabindex="0" role="region" aria-label="' + esc(title || sum || DEFAULTS.reviews_title) + '">' +
+      '<div class="cq-marquee-track" style="--cq-dur:' + loop.length * 6 + 's">' + cards(false) + cards(true) + "</div></div></section>";
   }
 
   // Skin: multi-select = pill chips (the rest fade at the maximum); one-pick = cards with title, description and,
@@ -367,6 +403,12 @@
     var b = choiceBlock(q);
     return !b || !!b.preferences.multipleSelection || !!emailBlock(q);
   }
+  // q.preferences.autoMs (Compass extension): the screen moves on by itself after that long (500..10000 ms), no Next button.
+  function autoMs(q) {
+    var ms = q && q.preferences && q.preferences.autoMs;
+    if (!q || choiceBlock(q) || emailBlock(q)) return 0; // a screen with something to answer never moves on by itself
+    return typeof ms === "number" && ms > 0 && ms < Infinity ? Math.min(10000, Math.max(500, ms)) : 0;
+  }
 
   // Top row on every screen: back (changes the last answer, also from the results page) and, on questions, progress.
   var CHEVRON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
@@ -407,7 +449,7 @@
     var n = chips && (state.answers[cb.ref] || []).length;
     chipFind = { all: false, q: "" };
     var nextBtn = '<button type="button" class="cq-btn cq-next" data-act="next"' + (chips && !n ? " hidden" : "") + '>' + esc(btn || T("next")) + "</button>";
-    var actions = needsNext(q) ? nextBtn : "";
+    var actions = needsNext(q) && !autoMs(q) ? nextBtn : "";
     if (chips) {
       // Count of picks, Continue once something is picked, and a skip link when the question is optional.
       var p = cb.preferences;
@@ -728,11 +770,10 @@
       end = Date.now() + min * 60e3;
       try { localStorage.setItem(key, String(end)); } catch (e) {}
     }
-    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
     var tick = function () {
       if (!clock.isConnected) return;
       var left = Math.max(0, end - Date.now());
-      clock.textContent = pad(Math.floor(left / 60e3)) + ":" + pad(Math.floor((left % 60e3) / 1000)) + "." + pad(Math.floor((left % 1000) / 10));
+      clock.textContent = mmss(left);
       if (!left) { if (note) note.textContent = T(gift ? "timer_done_gift" : "timer_done"); return; }
       RAF(tick);
     };
@@ -923,6 +964,7 @@
       (first ? set + best : best + set) +
       (line || link ? '<p class="cq-guar">' + ICON.guarantee + "<span>" + esc(line) + (link ? (line ? " " : "") + '<a href="' + esc(terms) +
         '" target="_blank" rel="noopener">' + esc(link) + "</a>" : "") + "</span></p>" : "") +
+      viewReviews(true) +
       (parts.more.length ? (more ? '<h2 class="cq-h2 cq-more-h">' + esc(more) + "</h2>" : "") +
         '<div class="cq-more">' + parts.more.map(function (g) { return slot("cq-smore", g); }).join("") + "</div>" : "") +
       '<p class="cq-retake"><button type="button" class="cq-link" data-act="retake">' + esc(T("retake_quiz")) + "</button></p></div></div>";
@@ -931,7 +973,7 @@
     var h = T("set_title"), sub = T("set_sub"), vs = T("set_vs");
     return '<section class="cq-set">' + (h ? '<h2 class="cq-set-h">' + esc(h) + "</h2>" : "") + (sub ? '<p class="cq-set-sub">' + esc(sub) + "</p>" : "") +
       '<p class="cq-set-price"><b class="cq-set-now"></b><s class="cq-set-was"></s><em class="cq-set-save" hidden></em></p>' +
-      viewClock(o.offer) + (vs ? '<p class="cq-set-vs">' + esc(vs) + "</p>" : "") +
+      (sprintSecs() ? viewSprint() : viewClock(o.offer)) + (vs ? '<p class="cq-set-vs">' + esc(vs) + "</p>" : "") +
       '<div class="cq-set-tiles">' + ids.map(function (g) { return slot("cq-stile", g); }).join("") + "</div>" +
       '<button type="button" class="cq-btn cq-set-cta" data-act="bundle">' + esc(T("set_cta", { count: ids.length })) + "</button></section>";
   }
@@ -951,13 +993,50 @@
         return '<span class="cq-clock-cell" data-u="' + u + '"><b>00</b><small>' + esc(T("unit_" + u)) + "</small></span>";
       }).join("") + "</span></div>";
   }
-  var clockTimer = null;
+  // Sprint clock (offer.sprintSeconds, 10..3600): replaces the offer clock with MM:SS.hh from state.sprintEnd, which
+  // render() sets the first time the results are shown and back() / a new run clear, so each new result starts in full.
+  function sprintSecs() {
+    var s = bundleOffer().offer.sprintSeconds;
+    return typeof s === "number" && s % 1 === 0 && s >= 10 && s <= 3600 ? s : 0;
+  }
+  var sprintLeft = function () { return Math.max(0, (Number(state.sprintEnd) || 0) - Date.now()); };
+  function mmss(ms) {
+    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    return pad(Math.floor(ms / 60e3)) + ":" + pad(Math.floor((ms % 60e3) / 1000)) + "." + pad(Math.floor((ms % 1000) / 10));
+  }
+  function viewSprint() {
+    var k = T("ends_in"), left = sprintLeft();
+    // The negative delay lines the once-a-second pulse up with the seconds digit after a re-render.
+    return '<div class="cq-clock cq-sprint' + (left ? "" : " is-done") + '" role="timer">' + (k ? '<span class="cq-clock-k">' + esc(k) + "</span>" : "") +
+      '<strong class="cq-sprint-time" style="animation-delay:-' + (1000 - (left % 1000 || 1000)) + 'ms">' + mmss(left) + "</strong></div>";
+  }
+  function startSprint() {
+    var el = root.querySelector(".cq-sprint-time"), box = root.querySelector(".cq-sprint"), run = clockRun;
+    if (!el) return;
+    var tick = function () {
+      if (run !== clockRun) return; // render() or close stopped it
+      if (el.isConnected === false) return stopClock();
+      var left = sprintLeft();
+      el.textContent = mmss(left);
+      if (!left) {
+        if (box && box.classList) box.classList.add("is-done");
+        return stopClock();
+      }
+      if (RAF) RAF(tick);
+    };
+    tick();
+    if (!RAF && run === clockRun) clockTimer = setInterval(tick, 100);
+  }
+
+  var clockTimer = null, clockRun = 0;
   function stopClock() {
     if (clockTimer) clearInterval(clockTimer);
     clockTimer = null;
+    clockRun++; // ends a running sprint frame loop
   }
   function startClock() {
     stopClock();
+    if (sprintSecs()) return startSprint();
     var el = root.querySelector(".cq-clock"), set = deadline(bundleOffer().offer.endsAt);
     if (!el || set === null) return;
     var cells = el.querySelectorAll("[data-u]");
@@ -1116,12 +1195,19 @@
     stopClock();
     if (!root) return;
     if (analyzing && !(state.completed && analyzingPrefs())) analyzing = false;
+    if (state.completed && !analyzing && setOn() && sprintSecs() && !state.sprintEnd) {
+      state.sprintEnd = Date.now() + sprintSecs() * 1000;
+      save();
+    }
     root.querySelector(".cq-screen").innerHTML = !state.completed ? viewQuestion() : analyzing ? viewAnalyzing() : viewResults();
     if (analyzing) runAnalyzing();
     else if (state.completed) {
       fillCards();
       if (offerOn()) fillDeal();
       if (setOn()) fillSet();
+    } else {
+      var ms = autoMs(question(state.path[state.path.length - 1]));
+      if (ms) choose.t = setTimeout(next, ms);
     }
     // Focus the screen, not a button: a focused choice looks pre-selected. Screen readers start from the top.
     var screen = root.querySelector(".cq-screen");
@@ -1198,6 +1284,7 @@
     if (dest === E.RESULTS) {
       state.completed = true;
       state.pack = null;
+      state.sprintEnd = null;
       if (setOn()) state.recommended = setRecommended();
       else if (offerOn()) state.recommended = pack().slice();
       else state.recommended = [].concat.apply([], recommend().slots);
@@ -1211,14 +1298,17 @@
   }
 
   // From the results page back reopens the last question (its answer stays picked, so it can be changed).
+  // Auto screens (autoMs) are stepped over: landing on one would only move forward again.
   function back() {
     if (state.completed) {
       state.completed = false;
       state.recommended = [];
       state.pack = null;
+      state.sprintEnd = null;
       analyzing = false;
     } else if (state.path.length < 2) return;
     else state.path.pop();
+    while (state.path.length > 1 && autoMs(question(state.path[state.path.length - 1]))) state.path.pop();
     save();
     report(); // keeps the stored path equal to what the visitor sees
     render();
@@ -1445,12 +1535,19 @@
     if (!prog) { prog = true; if (!state.completed && state.path.length === 1) report(); } // a start counts once per page view
     document.documentElement.classList.add("compass-open");
     root.classList.add("is-open");
+    quizCss(true);
     render();
   }
   function hide() {
     clearTimeout(choose.t);
     stopClock();
     if (root) root.classList.remove("is-open");
+    quizCss(false);
+  }
+  // design.customCSS is a <style> inside the quiz's root, but CSS is page-wide: a closed quiz must not style the next one.
+  function quizCss(on) {
+    var st = root && root.querySelector("style");
+    if (st) st.media = on ? "all" : "not all";
   }
   function close() {
     want = null;

@@ -23,7 +23,8 @@ passed as argument, never hardcoded). Inputs: `src/data.js` (`window.QUIZ_DATA`)
 `DIS`, `PIC`, `CFG` by evaluating those literals in a `vm`, never by copying them by hand), `scripts/set-builder-ids.json`,
 `scripts/tryscent-co-products.json` (set product id + scent titles/handles for `sources`).
 Prints questions count, bytes, and fails (exit 1) on: a ref breaking the REF regex, an em dash or `\s%` in any string,
-a Swedish/English string missing. Target size: under 400 KB per file (draft cap is 900,000 chars).
+a Swedish/English string missing, and on the owner copy rules of §7.4. Target size: under 430 KB per file (draft cap is
+900,000 chars; 400 KB until the momentum screens of §7).
 
 ### 1.1 Top level
 
@@ -485,3 +486,42 @@ draft), Publish. Rollback: clear the handle and publish; the link is gone at onc
 
 Note: the restarting countdown (fixed date, then daily midnight) was flagged as an EU fake-urgency risk in the PRD §9; it is
 built because the owner asked for it explicitly. `endsAt` must match the store's top-bar deadline.
+
+---
+
+## 7. Momentum screens, reviews carousel, sprint timer (2026-12-18)
+
+Compass-only screens that are not in the standalone (copy lives in the generator's `MX` table, SV/EN). Ranking, scoring and
+results are unchanged: the new questions only carry `customerTags`.
+
+### 7.1 New screens and order
+- **Self**: start > gender > favourite > **Q1 `q-alc`** > **S1 `q-s1-often|once|never`** (by answer) > style track of the
+  gender > feel > **S2 `q-s2`** > notes > dislikes > **Q2 `q-rit`** > **S3 `q-s3-variety`** (variety) or **`q-s3-sig`**
+  (signature, not sure) > **L `q-l-me`** > email > results.
+- **Gift**: start > relation > gender > **G2 `q-g2`** (owns the gender jump) > their perfume > [style/feel when no favourite]
+  > **Q3 `q-bb`** > **G1 `q-g1-yes`** or **`q-g1-no`** (no, not sure) > occasion > **G3 `q-g3`** > how sure > **L `q-l-gift`**
+  > email > results.
+- Q1-Q3 = one-pick text choices, tags `alcohol-*`, `ritual-*`, `blindbuy-yes|no|unsure` (`c-bb-idk` = unsure).
+- Stop screens = text only: heading block (`<div class="mx-stop"><span class="mx-ic">svg</span><p>title</p></div>`; the icon sits
+  in the heading because the renderer drops blocks with no text), text block (raw HTML in `mx-stop`; checklists are
+  `<ul class="mx-tick">`), a `reviews` block (ref `rv-<k>`) on S3 and G1, and the button block with its label. Loaders have no icon.
+- Post-email analyzing screen: `analyzing_title` "Hämtar dina resultat" / "Getting your results", `analyzing_body` blank.
+- `design.customCSS` (under 1.5 KB): question fade-up, `.mx-ic` badge, staggered `.mx-tick` items; off under prefers-reduced-motion.
+- QA flows (`flows.json`, field `momentum`): A bb yes, B bb no, C alc often + rit signature, D alc never + rit variety.
+
+### 7.2 Renderer extensions (all optional; old renderers ignore them, a quiz without them renders as before)
+1. **Auto-advance**: `question.preferences.autoMs` (500..10000, else off). No Next button; the screen moves on after `autoMs`;
+   Back skips auto screens. Used by `q-l-me`, `q-l-gift` (3000 ms; the button block stays as fallback).
+2. **Reviews carousel**: `def.reviews = { rating, count, items: [{ stars 1..5, text, name }] }` from
+   `dev/magyx-gift-quiz.reviews.json` (`{ sv, en, meta }`, generator copies `reviews[lang]` and fails on a missing language or
+   a broken item). Block `{ type: "reviews" }` on stop screens; on set results right after the guarantee line. Content keys
+   `reviews_title`, `reviews_summary` (`{{rating}}`, `{{count}}`). No Trustpilot name, logo or link anywhere.
+3. **Sprint timer**: `cards.bundle.offer.sprintSeconds` (10..3600, here 90) replaces the set's clock with a 01:30.00 countdown
+   from the moment results first show; kept across a refresh, restarted on a new result. `endsAt` stays for old renderers.
+
+### 7.3 Set first
+`firstWhen` (any): how sure = no, 2+ "don't know", **ritual = variety**, **blind buy = no / not sure**.
+
+### 7.4 Copy rules the generator enforces
+No em dash, no space before %, no "dupe", "pengarna tillbaka", "money back", "Trustpilot" in anything the storefront shows
+(reviews included, `sources` excluded); "20% parfymolja / perfume oil" only in a string that also says 12+ (hours).

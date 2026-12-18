@@ -1,0 +1,164 @@
+{
+  "sv": {
+    "rating": 4.3,
+    "count": 2603,
+    "items": [
+      {
+        "stars": 5,
+        "text": "Dofterna är underbara och priserna ännu bättre.",
+        "name": "Helen"
+      },
+      {
+        "stars": 5,
+        "text": "Luktar väldigt gott",
+        "name": "Jonas V."
+      },
+      {
+        "stars": 5,
+        "text": "Super smidigt o enkelt , doftar supergott",
+        "name": "Philip E."
+      },
+      {
+        "stars": 5,
+        "text": "Enkelt, smidigt och underbara dofter",
+        "name": "Etrat G."
+      },
+      {
+        "stars": 5,
+        "text": "underbara dofter sitter i länge och är drygt",
+        "name": "Cina"
+      },
+      {
+        "stars": 5,
+        "text": "Bra priser för härliga dofter som sitter i hela dagen",
+        "name": "Jonas L."
+      },
+      {
+        "stars": 5,
+        "text": "Fantastiska dofter…. Beställde några nya nu…",
+        "name": "Lasse Å."
+      },
+      {
+        "stars": 5,
+        "text": "Sjukt bra parfymer håller länge och riktigt bra service av personalen",
+        "name": "Kevin L."
+      },
+      {
+        "stars": 5,
+        "text": "Snabb leverans, Bra hållbarhet på doften. Räcker hela dagen",
+        "name": "Magnus B."
+      },
+      {
+        "stars": 5,
+        "text": "Bra parfymer som håller länge och snabb leverans.",
+        "name": "Alexander"
+      }
+    ]
+  },
+  "en": {
+    "rating": 4.3,
+    "count": 2603,
+    "items": [
+      {
+        "stars": 5,
+        "text": "Great smell, last long.",
+        "name": "Rickard"
+      },
+      {
+        "stars": 5,
+        "text": "Amazing scent.",
+        "name": "Jenny F."
+      },
+      {
+        "stars": 5,
+        "text": "This product is the best and smell so good",
+        "name": "Nehemie K."
+      },
+      {
+        "stars": 5,
+        "text": "Smells very good for a rather long time.",
+        "name": "Tomas"
+      },
+      {
+        "stars": 5,
+        "text": "I love how soft and elegant this perfume smells.",
+        "name": "Sadia A."
+      },
+      {
+        "stars": 5,
+        "text": "Amazing perfume's very very good quality",
+        "name": "Hassan A."
+      },
+      {
+        "stars": 5,
+        "text": "A good scent that last the hole day.",
+        "name": "Claes W."
+      },
+      {
+        "stars": 5,
+        "text": "Really nice perfumes, you can easily tell it´s quality!",
+        "name": "Matthias B."
+      },
+      {
+        "stars": 5,
+        "text": "The parfymes are fantastic and fast delivery. I have order from them several times.",
+        "name": "Ann-Mari S."
+      }
+    ]
+  },
+  "meta": {
+    "source": "trustpilot.com/review/tryscent.co",
+    "fetched": "2026-12-18",
+    "svReviews": 1256,
+    "ids": {
+      "sv": [
+        "6b245faf3a19b977dddf1bda",
+        "6b09fc7520a4c217cc0d5cb5",
+        "6b10fb5a1032208536a72d2b",
+        "6b0c93cfeaee52380ded4a91",
+        "6b0a12758458dd41cc2076a3",
+        "6b24837434ebea969b830d51",
+        "6b242f0831a47760c4be5670",
+        "6b17d6822553daf567e3e4c8",
+        "6b13370bcb54feeef1086d01",
+        "6b0ca5d5fe2b7f3db84e3906"
+      ],
+      "en": [
+        "6b0a90f451db20e5e33151c8",
+        "6b0196271781ffb296b1b465",
+        "6af06c49f496b1ec89d93743",
+        "6b0dc111ec8e9158eb206a62",
+        "6af1d4adbfbfdb7ddbce1329",
+        "6b08cd15076a0dd2a3bdf9d5",
+        "6af84378b0148c5bdae103a4",
+        "6ae72547a5700b80dc27689f",
+        "6b07f6e67342ba5eab383278"
+      ]
+    },
+    "dates": {
+      "sv": [
+        "2026-12-18T00:18:23.000Z",
+        "2026-11-27T23:56:05.000Z",
+        "2026-12-03T07:17:14.000Z",
+        "2026-11-29T23:06:23.000Z",
+        "2026-11-28T01:29:57.000Z",
+        "2026-12-18T02:51:00.000Z",
+        "2026-12-17T20:50:48.000Z",
+        "2026-12-08T12:05:54.000Z",
+        "2026-12-04T23:56:27.000Z",
+        "2026-11-30T00:23:17.000Z"
+      ],
+      "en": [
+        "2026-11-28T10:29:40.000Z",
+        "2026-11-21T15:01:27.000Z",
+        "2026-11-08T14:34:17.000Z",
+        "2026-11-30T20:31:45.000Z",
+        "2026-11-09T16:11:57.000Z",
+        "2026-11-27T02:21:41.000Z",
+        "2026-11-14T13:18:16.000Z",
+        "2026-11-01T13:40:55.000Z",
+        "2026-11-26T11:07:50.000Z"
+      ]
+    }
+  }
+}

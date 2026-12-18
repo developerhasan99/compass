@@ -531,3 +531,48 @@ html.compass-open { overflow: hidden; }
   .cq-spin { animation-duration: 3s; }
   .cq-skin-magyx .cq-setres { animation: none; }
 }
+
+/* ===== reviews carousel (def.reviews): one row scrolling right to left, paused on hover / focus ===== */
+.cq-reviews { width: 100%; min-width: 0; margin: 18px 0 0; }
+.cq-reviews-h { margin: 0 0 6px; text-align: center; }
+.cq-reviews-sum { margin: 0 0 12px; text-align: center; font-size: 14px; font-weight: 600; }
+.cq-reviews-sum span { color: var(--cq-choiceSelectedIconColor, #d66a42); }
+.cq-marquee {
+  overflow: hidden; padding: 4px 0; outline: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.cq-marquee:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+/* -50% = one copy of the cards; -6px = half the 12px gap between the copies */
+.cq-marquee-track { display: flex; gap: 12px; width: max-content; animation: cq-marquee var(--cq-dur, 30s) linear infinite; }
+.cq-marquee:hover .cq-marquee-track, .cq-marquee:focus-within .cq-marquee-track { animation-play-state: paused; }
+@keyframes cq-marquee { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 6px)); } }
+.cq-rv {
+  flex: 0 0 240px; display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 14px 16px; text-align: left;
+  border-radius: 12px; background: #fff; color: #2c2c2c; border: 1px solid rgba(0, 0, 0, .08);
+}
+.cq-rv-stars { color: var(--cq-choiceSelectedIconColor, #d66a42); font-size: 15px; letter-spacing: 2px; line-height: 1; }
+.cq-rv-text { flex: 1; margin: 0; padding: 0; border: 0; font-size: 14px; line-height: 1.45; font-style: normal; quotes: none; }
+.cq-rv-name { font-size: 12.5px; font-weight: 600; opacity: .65; }
+.cq-skin-magyx .cq-reviews { margin-top: 32px; }
+.cq-skin-magyx .cq-question .cq-reviews { margin-top: 20px; }
+.cq-skin-magyx .cq-reviews-h { font-size: 20px; }
+.cq-skin-magyx .cq-reviews-sum { color: var(--mx-ink-2); }
+.cq-skin-magyx .cq-reviews-sum span, .cq-skin-magyx .cq-rv-stars { color: var(--mx-accent); }
+.cq-skin-magyx .cq-rv { background: var(--mx-bg); color: var(--mx-ink); border: 1.5px solid var(--mx-hair, #e3e4e5); box-shadow: var(--mx-shadow); }
+.cq-skin-magyx .cq-rv-name { color: var(--mx-muted); opacity: 1; }
+.cq-skin-magyx .cq-marquee { padding: 4px 0 24px; } /* room for the cards' shadow */
+
+/* ===== sprint clock (offer.sprintSeconds): big MM:SS.hh counting down from the moment the results show ===== */
+.cq-sprint-time { display: inline-block; font-size: 30px; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; animation: cq-tick 1s ease-out infinite; }
+.cq-sprint.is-done .cq-sprint-time { animation: none; }
+@keyframes cq-tick { 0% { transform: scale(1.06); } 35%, 100% { transform: scale(1); } }
+.cq-skin-magyx .cq-sprint { background: var(--mx-bg); color: var(--mx-ink); }
+.cq-skin-magyx .cq-sprint-time { color: var(--mx-accent); transform-origin: right center; }
+@media (prefers-reduced-motion: reduce) {
+  .cq-marquee { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-mask-image: none; mask-image: none; }
+  .cq-marquee-track { animation: none; }
+  .cq-rv { scroll-snap-align: start; }
+  .cq-rv[aria-hidden="true"] { display: none; }
+  .cq-sprint-time { animation: none; }
+}

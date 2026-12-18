@@ -981,3 +981,186 @@ test("analyzing.auto: the results appear when the time is up, without a 'done' s
   frames.shift()();
   assert.match(screen.innerHTML, /class="cq-results cq-setres"/);
 });
+
+// ---- momentum extensions: auto-advance screens, reviews carousel, sprint clock ----
+const REVIEWS = { rating: 4.3, count: 1234, items: [
+  { stars: 5, text: "Smells like the original.", name: "Anna" },
+  { stars: 4, text: "<b>Wow</b> & more", name: "<i>Bo</i>" },
+  { stars: 5, text: "Lasts all day.", name: "" },
+  { stars: "5", text: "bad stars", name: "x" }, { stars: 3, text: "  ", name: "y" }] };
+// Self path: ... q-fe → q-proof (reviews + Next) → q-load (auto, 2.5 s) → q-em → results.
+const momentumQuiz = ({ reviews = REVIEWS, sprintSeconds } = {}) => {
+  const def = giftQuiz();
+  if (reviews) def.reviews = reviews;
+  if (sprintSeconds !== undefined) def.cards.bundle.offer.sprintSeconds = sprintSeconds;
+  def.questions.find((q) => q.ref === "q-fe").logic.defaultDestinationRef = "q-proof";
+  const em = def.questions.findIndex((q) => q.ref === "q-em");
+  def.questions.splice(em, 0,
+    { ref: "q-proof", blocks: [{ ref: "h-proof", type: "heading", preferences: { content: "<p>Loved by thousands</p>" } },
+      { ref: "rv-1", type: "reviews", preferences: { type: "reviews" } }, { ref: "n-proof", type: "button", preferences: { content: "Fortsätt" } }],
+      logic: { defaultDestinationRef: "q-load" } },
+    { ref: "q-load", preferences: { autoMs: 2500 }, blocks: [{ ref: "h-load", type: "heading", preferences: { content: "<p>Matching…</p>" } },
+      { ref: "n-load", type: "button", preferences: { content: "Next" } }], logic: { defaultDestinationRef: "q-em" } });
+  return def;
+};
+const toProof = (C) => {
+  walk(C, [["b-start", "c-start-me"], ["b-g", "c-g-f"]]);
+  C.skip();
+  walk(C, [["b-sc", "c-sc-warm"], ["b-fe", "c-fe-flirty"]]);
+};
+const step = (h) => Number((h.match(/class="cq-step">(\d+) \//) || [])[1]);
+
+test("auto screen: no Next button, moves on after autoMs, counts as a step; Back from the next screen skips it", async () => {
+  const def = momentumQuiz();
+  const { C, screen, timers } = await bootGift({ def, file: () => ({ ok: true, text: async () => JSON.stringify(fileOf(def)) }) });
+  toProof(C);
+  assert.equal(C.state().path.at(-1), "q-proof");
+  const proofStep = step(screen.innerHTML);
+  assert.match(screen.innerHTML, /data-act="next">Fortsätt</, "a reviews screen is a normal stop screen");
+  const before = timers.length;
+  C.next();
+  assert.equal(C.state().path.at(-1), "q-load");
+  assert.doesNotMatch(screen.innerHTML, /data-act="next"/, "auto screen draws no Next button");
+  assert.equal(step(screen.innerHTML), proofStep + 1, "the auto screen counts as a step");
+  assert.equal(timers.length, before + 1, "one timer armed");
+  timers.at(-1)();
+  assert.equal(C.state().path.at(-1), "q-em", "moved on by itself");
+  C.back();
+  assert.equal(C.state().path.at(-1), "q-proof", "Back steps over the auto screen");
+  assert.match(screen.innerHTML, /data-act="next">Fortsätt</);
+});
+
+test("autoMs: clamped to 500..10000 ms, anything that is not a positive number is not auto", async () => {
+  for (const [ms, wait] of [[2500, 2500], [50, 500], [99999, 10000], [0, 0], ["2500", 0], [null, 0], [-1, 0]]) {
+    const def = momentumQuiz();
+    def.questions.find((q) => q.ref === "q-load").preferences.autoMs = ms;
+    const delays = [];
+    // the quiz's own 250 ms auto-advance runs at once; anything longer is recorded and held
+    const setTimeout = (fn, d) => (d < 500 ? fn() : delays.push(d));
+    const { C, screen } = await bootGift({ def, globals: { setTimeout }, file: () => ({ ok: true, text: async () => JSON.stringify(fileOf(def)) }) });
+    toProof(C);
+    delays.length = 0; // drop the quiz file's 10 s load timeout
+    C.next();
+    assert.equal(C.state().path.at(-1), "q-load");
+    assert.equal(/data-act="next"/.test(screen.innerHTML), !wait, String(ms));
+    assert.equal(delays.includes(wait), !!wait, String(ms));
+  }
+});
+
+test("reviews block: the cards twice (copy aria-hidden), stars, escaped text, summary, no Trustpilot; nothing without def.reviews", async () => {
+  const def = momentumQuiz();
+  const { C, screen } = await bootGift({ def, file: () => ({ ok: true, text: async () => JSON.stringify(fileOf(def)) }) });
+  toProof(C);
+  const h = screen.innerHTML;
+  assert.doesNotMatch(h, /cq-reviews-h/, "no title on a question screen");
+  assert.match(h, /<p class="cq-reviews-sum"><span aria-hidden="true">★<\/span> 4,3 out of 5 · 1[\s ]234 reviews<\/p>/);
+  // 3 valid items are repeated to 6 so one copy outruns the strip; 6 cards × 6 s
+  assert.match(h, /<div class="cq-marquee-track" style="--cq-dur:36s">/, "3 valid items, looped to 6, × 6 s");
+  assert.equal((h.match(/<figure class="cq-rv">/g) || []).length, 3, "invalid items left out; each review read once");
+  assert.equal((h.match(/<figure class="cq-rv" aria-hidden="true">/g) || []).length, 9);
+  assert.match(h, /<span class="cq-rv-stars" aria-label="4\/5" role="img">★★★★<\/span><blockquote class="cq-rv-text">&lt;b&gt;Wow&lt;\/b&gt; &amp; more<\/blockquote><figcaption class="cq-rv-name">&lt;i&gt;Bo&lt;\/i&gt;<\/figcaption>/);
+  assert.match(h, /Lasts all day\.<\/blockquote><\/figure>/, "no name = no caption");
+  assert.doesNotMatch(h, /trustpilot/i);
+
+  for (const reviews of [null, { rating: 4.3, count: 10, items: [] }, { items: [{ stars: 6, text: "x" }] }]) {
+    const d = momentumQuiz({ reviews });
+    const b = await bootGift({ def: d, file: () => ({ ok: true, text: async () => JSON.stringify(fileOf(d)) }) });
+    toProof(b.C);
+    assert.doesNotMatch(b.screen.innerHTML, /cq-reviews/, JSON.stringify(reviews));
+  }
+  const d = momentumQuiz({ reviews: { rating: "4.3", items: REVIEWS.items } });
+  const b = await bootGift({ def: d, file: () => ({ ok: true, text: async () => JSON.stringify(fileOf(d)) }) });
+  toProof(b.C);
+  assert.match(b.screen.innerHTML, /class="cq-reviews"/);
+  assert.doesNotMatch(b.screen.innerHTML, /cq-reviews-sum/, "no valid rating and count = no summary");
+});
+
+test("set results: reviews with their title sit between the guarantee line and more matches", async () => {
+  const def = giftQuiz();
+  def.reviews = REVIEWS;
+  const { C, screen } = await bootGift({ def });
+  finishSelf(C);
+  const h = screen.innerHTML;
+  const at = (s) => h.indexOf(s);
+  assert.ok(at('class="cq-guar"') > -1 && at('class="cq-guar"') < at('class="cq-reviews"'));
+  assert.ok(at('class="cq-reviews"') < at('class="cq-h2 cq-more-h"'));
+  assert.match(h, /<section class="cq-reviews"><h2 class="cq-h2 cq-reviews-h">What customers say<\/h2><p class="cq-reviews-sum">/);
+  const plain = await bootGift();
+  finishSelf(plain.C);
+  assert.doesNotMatch(plain.screen.innerHTML, /cq-reviews/, "no def.reviews: results as before");
+});
+
+test("sprint clock: 01:30.00 on the first results view, ticks per frame, keeps its deadline on re-render, fresh after back + finish", async () => {
+  let now = new Date(2026, 11, 18, 12, 0, 0).getTime();
+  class FakeDate extends Date {
+    constructor(...a) { super(...(a.length ? a : [now])); }
+    static now() { return now; }
+  }
+  const frames = [], added = [];
+  const time = { textContent: "", isConnected: true }, box = { classList: { add: (c) => added.push(c), remove() {} } };
+  const def = giftQuiz();
+  def.cards.bundle.offer.sprintSeconds = 90;
+  const { C, screen, store } = await bootGift({ def, globals: { Date: FakeDate, requestAnimationFrame: (f) => frames.push(f) },
+    parts: { ".cq-sprint-time": time, ".cq-sprint": box } });
+  finishSelf(C);
+  const h = screen.innerHTML;
+  assert.match(h, /<div class="cq-clock cq-sprint" role="timer"><span class="cq-clock-k">Erbjudandet går ut om<\/span><strong class="cq-sprint-time" style="animation-delay:-0ms">01:30\.00<\/strong><\/div>/);
+  assert.doesNotMatch(h, /cq-clock-cells/, "the midnight clock is replaced");
+  assert.equal(C.state().sprintEnd, now + 90_000);
+  assert.ok(store["compass:gift-sv"].includes(`"sprintEnd":${now + 90_000}`), "saved, so a refresh keeps counting");
+  assert.equal(time.textContent, "01:30.00");
+  now += 30_250;
+  frames.shift()();
+  assert.equal(time.textContent, "00:59.75");
+
+  C.close();
+  C.open("doftguide");
+  assert.equal(C.state().sprintEnd, now - 30_250 + 90_000, "same deadline after a re-render");
+  assert.match(screen.innerHTML, /style="animation-delay:-250ms">00:59\.75</);
+  frames.splice(0).forEach((f) => f()); // the old loop ends, the new one keeps going
+  assert.equal(frames.length, 1, "one frame loop runs");
+
+  C.back();
+  assert.equal(C.state().sprintEnd, null, "leaving the results drops the deadline");
+  now += 120_000;
+  C.next();
+  assert.equal(C.state().sprintEnd, now + 90_000, "a new result starts a full 1:30");
+  assert.match(screen.innerHTML, />01:30\.00</);
+
+  frames.splice(0);
+  now += 91_000;
+  C.close(); C.open("doftguide");
+  assert.match(screen.innerHTML, /class="cq-clock cq-sprint is-done"[^]*>00:00\.00</);
+  assert.equal(time.textContent, "00:00.00");
+  assert.deepEqual(added, ["is-done"]);
+  assert.equal(frames.length, 0, "stopped at zero");
+  C.retake();
+  assert.equal(C.state().sprintEnd, undefined, "a retake starts without a deadline");
+});
+
+test("sprint clock without requestAnimationFrame ticks on the clock interval; off when sprintSeconds is invalid", async () => {
+  let now = 1_000_000;
+  class FakeDate extends Date { static now() { return now; } }
+  const time = { textContent: "", isConnected: true };
+  const def = giftQuiz();
+  def.cards.bundle.offer.sprintSeconds = 90;
+  const { C, intervals } = await bootGift({ def, globals: { Date: FakeDate }, parts: { ".cq-sprint-time": time } });
+  finishSelf(C);
+  const i = intervals.findLastIndex(Boolean);
+  now += 1_500;
+  intervals[i]();
+  assert.equal(time.textContent, "01:28.50");
+  time.isConnected = false;
+  intervals[i]();
+  assert.equal(intervals[i], null, "a detached clock stops itself");
+
+  for (const s of [5, 3601, 90.5, "90"]) {
+    const d = giftQuiz();
+    d.cards.bundle.offer.sprintSeconds = s;
+    const b = await bootGift({ def: d });
+    finishSelf(b.C);
+    assert.match(b.screen.innerHTML, /class="cq-clock" role="timer"><span class="cq-clock-k">Erbjudandet går ut om<\/span><span class="cq-clock-cells">/, String(s));
+    assert.doesNotMatch(b.screen.innerHTML, /cq-sprint/);
+    assert.equal(b.C.state().sprintEnd, null, "no deadline when off");
+  }
+});
