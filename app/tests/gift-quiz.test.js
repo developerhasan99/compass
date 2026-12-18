@@ -179,7 +179,7 @@ for (const [lang, def] of Object.entries(DEFS)) {
     const vt = text(questionOf(def, "q-s3-variety"));
     assert.equal((vt.match(/<li>/g) || []).length, 3);
     assert.doesNotMatch(vt, /href=|garanti|guarantee|50 ml/);
-    for (const r of ["q-s1-often", "q-s3-sig", "q-g2"]) assert.match(text(questionOf(def, r)), /<b>20–30% (parfymolja|perfume oil)<\/b>/, r);
+    for (const r of ["q-s1-often", "q-s3-sig", "q-g2"]) assert.match(text(questionOf(def, r)), /<b>20% (parfymolja|perfume oil)<\/b>/, r);
     // reviews: shape the renderer reads
     const rv = def.reviews;
     assert.ok(typeof rv.rating === "number" && rv.rating > 0 && rv.rating <= 5 && Number.isInteger(rv.count) && rv.items.length > 0);

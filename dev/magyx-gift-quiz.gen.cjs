@@ -45,15 +45,15 @@ const MX = {
   sv: {
     alc_h: "Har du köpt en parfym som mest luktade sprit?", alc: { often: "Ja, flera gånger", once: "Någon gång", never: "Nej, aldrig" },
     s1_h: { often: "Du är inte ensam om det", once: "Det händer oftare än man tror", never: "Bra, så ska det vara" },
-    s1_b: "Doften i en parfym kommer från parfymoljan. Våra dofter har **20–30% parfymolja**, mer än de flesta designerdofter (10–15%). Därför sitter doften i 12+ timmar, och det räcker med färre sprayningar.",
+    s1_b: "Doften i en parfym kommer från parfymoljan. Våra dofter har **20% parfymolja**, mer än de flesta designerdofter (10–15%). Därför sitter doften i 12+ timmar, och det räcker med färre sprayningar.",
     s1_btn: "Bra att veta", cont: "Fortsätt",
     s2_h: "Din doftprofil är klar", s2_ticks: ["Doftfamilj", "Karaktär", "Känsla"], s2_b: "Nu finslipar vi med noterna.",
     rit_h: "Hur ser din doftrutin ut?", rit: { signature: "En signaturdoft varje dag", variety: "Olika dofter för olika tillfällen", unsure: "Vet inte än" },
-    sig_h: "Doften som sitter kvar", sig_b: "Håller 12+ timmar tack vare **20–30% parfymolja**. Dessutom har du 60 dagars doftgaranti.",
+    sig_h: "Doften som sitter kvar", sig_b: "Håller 12+ timmar tack vare **20% parfymolja**. Dessutom har du 60 dagars doftgaranti.",
     var_h: "Vi sätter ihop din perfekta doftgarderob", var_ticks: ["Din doftprofil", "Dina noter", "Sex dofter för olika tillfällen"],
     s3_btn: "Låter bra", terms: "Villkor",
     lme_h: "Vi jämför dina svar med {N} dofter", lme_ticks: ["Din doftprofil", "Dina noter", "Din bästa match"],
-    g2_h: "Lyxig doft, smart pris", g2_b: "**20–30% parfymolja**, mer än de flesta designerdofter. Därför håller doften 12+ timmar.",
+    g2_h: "Lyxig doft, smart pris", g2_b: "**20% parfymolja**, mer än de flesta designerdofter. Därför håller doften 12+ timmar.",
     bb_h: "Skulle du ge bort en doft du inte har luktat på?", bb: { yes: "Ja, gärna", no: "Nej, det känns riskabelt", idk: "Vet inte" },
     g1_h: { yes: "Bra, och du har ryggen fri ändå", no: "Det behöver inte vara en risk" },
     g1_b: "Med 60 dagars doftgaranti byter du upp till två flaskor mot andra dofter om hen inte gillar doften. Du skickar inte tillbaka något.",
@@ -66,15 +66,15 @@ const MX = {
   en: {
     alc_h: "Ever bought a perfume that mostly smelled of alcohol?", alc: { often: "Yes, several times", once: "Once or twice", never: "No, never" },
     s1_h: { often: "You're not alone in that", once: "It happens more often than you'd think", never: "Good, that's how it should be" },
-    s1_b: "A perfume's scent comes from its perfume oil. Ours have **20–30% perfume oil**, more than most designer perfumes (10–15%). That's why the scent lasts 12+ hours, and you need fewer sprays.",
+    s1_b: "A perfume's scent comes from its perfume oil. Ours have **20% perfume oil**, more than most designer perfumes (10–15%). That's why the scent lasts 12+ hours, and you need fewer sprays.",
     s1_btn: "Good to know", cont: "Continue",
     s2_h: "Your scent profile is set", s2_ticks: ["Scent family", "Character", "Feel"], s2_b: "Now let's fine-tune with notes.",
     rit_h: "What's your scent routine?", rit: { signature: "One signature scent, every day", variety: "Different scents for different moments", unsure: "Not sure yet" },
-    sig_h: "The scent that stays", sig_b: "Lasts 12+ hours thanks to **20–30% perfume oil**. Plus a 60-day scent guarantee.",
+    sig_h: "The scent that stays", sig_b: "Lasts 12+ hours thanks to **20% perfume oil**. Plus a 60-day scent guarantee.",
     var_h: "We're matching your perfect scent wardrobe", var_ticks: ["Your scent profile", "Your notes", "Six scents for different moments"],
     s3_btn: "Sounds good", terms: "Terms",
     lme_h: "Matching your answers against {N} scents", lme_ticks: ["Your scent profile", "Your notes", "Your best match"],
-    g2_h: "Luxury scent, smart price", g2_b: "**20–30% perfume oil**, more than most designer perfumes. That's why it lasts 12+ hours.",
+    g2_h: "Luxury scent, smart price", g2_b: "**20% perfume oil**, more than most designer perfumes. That's why it lasts 12+ hours.",
     bb_h: "Would you give a scent you haven't smelled?", bb: { yes: "Yes, happily", no: "No, feels risky", idk: "Not sure" },
     g1_h: { yes: "Good, and you're covered anyway", no: "It doesn't have to be a risk" },
     g1_b: "With our 60-day scent guarantee you can swap up to two bottles for other scents if they don't love it. Nothing to send back.",
@@ -399,7 +399,7 @@ function build(lang) {
     scent_no: c(v(t("no"))),
     inspired_by: c(t("insp")),
     add_to_cart: c(t("add")),
-    best_quality: c(t("qual").replace("20%", "20–30%")), // results line: our range, not the standalone's 20%
+    best_quality: c(t("qual")),
     view_product: c(t("view")),
     add_short: c(t("addShort")),
     view_short: c(t("viewShort")),
@@ -509,7 +509,7 @@ function check(def, lang) {
     const hit = shown.find(([, s]) => re.test(s));
     if (hit) fail(`${lang}: "${re.source}" in ${hit[0]}: ${hit[1]}`);
   }
-  // the perfume-oil share ("20–30% parfymolja / perfume oil") only next to the 12+ hours claim
+  // the perfume-oil share ("20% parfymolja / perfume oil") only next to the 12+ hours claim
   const oil = shown.find(([, s]) => /\d+% (parfymolja|perfume oil)/i.test(s) && !/12\+/.test(s));
   if (oil) fail(`${lang}: perfume oil % without the 12+ hours claim in ${oil[0]}`);
   if (def.scents.some((s) => !s.name || !s.vibe)) fail(`${lang}: a scent has no name or vibe`);
