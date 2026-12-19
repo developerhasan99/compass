@@ -142,6 +142,6 @@ test("live shop + both gift files: Sweden inline as today, gift quizzes only as 
   for (const f of files) {
     const body = JSON.parse(f.body);
     assert.equal(body.definition.questions.length, (f.id === "giftsv" ? sv : en).questions.length);
-    assert.equal(Object.keys(body.catalog.products).length, 66, "every scent, match and set id resolves");
+    assert.equal(Object.keys(body.catalog.products).length, (f.id === "giftsv" ? sv : en).scents.length, "every scent, match and set id resolves");
   }
 });

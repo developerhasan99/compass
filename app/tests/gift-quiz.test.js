@@ -32,6 +32,21 @@ const walk = (def, answers) => {
   }
   return out;
 };
+// The Compass-only momentum screens (contract §7) are not in the standalone: where they sit on its step order, with answers
+// m = { alc: often|once|never, rit: signature|variety|unsure, bb: yes|no|idk }. Written apart from the generator's momentum() on purpose.
+function withMomentum(r, S, m = {}) {
+  const x = { alc: "often", rit: "signature", bb: "yes", ...m };
+  const before = { "q-oc": ["q-bb", `q-g1-${x.bb === "yes" ? "yes" : "no"}`] };
+  const after = { "q-g-gift": ["q-g2"], "q-di": ["q-rit", ...(x.rit === "variety" ? ["q-s3-variety"] : ["q-s3-sig", "q-l-me"])], "q-oc": ["q-g3"], "q-su": ["q-l-gift"] };
+  const tail = (q) => after[q] || (q.startsWith("q-fav-me-") ? ["q-alc", `q-s1-${x.alc}`] : q.startsWith("q-fe-me-") ? ["q-s2"] : []);
+  const path = r.path.flatMap((q) => [...(before[q] || []), q, ...tail(q)]);
+  const answers = { ...r.answers };
+  if (S.path === "me") Object.assign(answers, { "b-alc": [`c-alc-${x.alc}`], "b-rit": [`c-rit-${x.rit}`] });
+  else answers["b-bb"] = [`c-bb-${x.bb}`];
+  return { path, answers };
+}
+const MOMENTUM = ["q-alc", "q-s1-often", "q-s1-once", "q-s1-never", "q-s2", "q-rit", "q-s3-sig", "q-s3-variety", "q-l-me",
+  "q-g2", "q-bb", "q-g1-yes", "q-g1-no", "q-g3", "q-l-gift"];
 const strings = (x, at = "", out = []) => {
   if (typeof x === "string") out.push([at, x]);
   else if (x && typeof x === "object") for (const k of Object.keys(x)) strings(x[k], `${at}.${k}`, out);
@@ -62,13 +77,13 @@ for (const [lang, def] of Object.entries(DEFS)) {
     assert.deepEqual(refs.filter((r) => !REF.test(r)), []);
     const qRefs = def.questions.map((q) => q.ref);
     assert.equal(new Set([...qRefs, ...blockRefs]).size, qRefs.length + blockRefs.length);
-    assert.equal(def.questions.length, 62);
+    assert.equal(def.questions.length, 62 + MOMENTUM.length);
     const profiles = [...new Set(qRefs.filter((r) => r.startsWith("q-fe-me-")).map((r) => r.slice(8)))];
     assert.equal(profiles.length, 12);
     const want = ["q-start", "q-rel", "q-g-me", "q-g-gift"];
     for (const p of ["me", "gift"]) for (const g of ["f", "m"]) want.push(`q-fav-${p}-${g}`, `q-sc-${p}-${g}`, `q-mo-${p}-${g}`, `q-en-${p}-${g}`);
     for (const set of ["me", "gift", "giftsoft"]) for (const pr of profiles) want.push(`q-fe-${set}-${pr}`);
-    want.push("q-no", "q-di", "q-oc", "q-su", "q-em-me", "q-em-gift");
+    want.push("q-no", "q-di", "q-oc", "q-su", "q-em-me", "q-em-gift", ...MOMENTUM);
     assert.deepEqual([...qRefs].sort(), want.sort());
     assert.ok(questionOf(def, "q-em-me").blocks.some((b) => b.ref === "e-me" && b.type === "input"));
 
@@ -95,14 +110,19 @@ for (const [lang, def] of Object.entries(DEFS)) {
     assert.deepEqual(all.filter(([, s]) => s.includes("—")), [], "no em dashes");
     assert.deepEqual(all.filter(([, s]) => /\s%/.test(s)), [], "no space before %");
     assert.doesNotMatch(JSON.stringify(def.content), /tryscent\.co/);
+    const shown = all.filter(([at]) => !at.startsWith(".sources."));
+    for (const re of [/\bdupes?\b/i, /pengarna tillbaka/i, /money[- ]back/i, /trustpilot/i]) assert.deepEqual(shown.filter(([, s]) => re.test(s)), [], String(re));
+    assert.deepEqual(shown.filter(([, s]) => /20% (parfymolja|perfume oil)/i.test(s) && !/12\+/.test(s)), [], "20% oil only with 12+ hours");
     const keys = ["match_eyebrow", "match_title", "profile_pill", "why_set_feel", "why_set_vibe", "set_title", "set_sub", "guarantee_line",
       "scent_no", "inspired_by", "add_to_cart", "best_quality", "view_product", "add_short", "view_short", "match_pct", "match_pct_short",
       "was_prefix", "save_pct", "ends_in", "unit_d", "unit_h", "unit_m", "unit_s", "set_vs", "set_cta", "terms_link", "more_title",
       "retake_quiz", "analyzing_title", "analyzing_body", "next", "back", "ada_previous_question",
-      "picked_count", "offer_label", "offer_value", "timer_note", "pack_title", "pack_sub"];
-    const svOnly = ["x_of_y", "close", "sold_out", "count_in_cart", "proceed_to_cart"];
+      "picked_count", "offer_label", "offer_value", "timer_note", "pack_title", "pack_sub", "reviews_title", "reviews_summary"];
+    const svOnly = ["x_of_y", "close", "sold_out", "count_in_cart", "proceed_to_cart", "swap", "picker_title", "picker_sub", "picker_search", "picker_matches", "picker_empty", "in_set"];
     assert.deepEqual(Object.keys(def.content).sort(), [...keys, ...(lang === "sv" ? svOnly : [])].sort());
-    for (const k of ["picked_count", "offer_label", "offer_value", "timer_note", "pack_title", "pack_sub"]) assert.equal(def.content[k].blank, true);
+    for (const k of ["picked_count", "offer_label", "offer_value", "timer_note", "pack_title", "pack_sub", "analyzing_body"]) assert.equal(def.content[k].blank, true);
+    assert.match(def.content.reviews_summary.value, /\{\{rating\}\}.*\{\{count\}\}/);
+    assert.equal(def.content.analyzing_title.value, lang === "sv" ? "Hämtar dina resultat" : "Getting your results");
     for (const [k, c] of Object.entries(def.content)) {
       assert.ok(c.blank || c.value, `${k} has a value`);
       for (const v of c.variants || []) assert.ok(v.blank || v.value, `${k} variant has a value`);
@@ -116,21 +136,68 @@ for (const [lang, def] of Object.entries(DEFS)) {
     assert.deepEqual(def.preferences, { saveQuizProgress: true, matchCap: 95, matchShowAbove: 72 });
     const b = def.cards.bundle, o = b.offer;
     assert.equal(b.handle, "6-x-50ml-parfymflasko");
-    assert.equal(b.max, 6);
+    assert.equal(b.max, 6, "6 x 50 ml bundle");
     assert.match(o.endsAt, /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/);
     assert.match(o.termsUrl, /^\/[A-Za-z0-9_\/-]{1,100}$/);
-    assert.deepEqual([o.layout, o.checkout, o.guarantee, o.more], ["set", false, false, 6]);
+    assert.deepEqual([o.layout, o.checkout, o.guarantee, o.more, o.sprintSeconds], ["set", false, false, 6, 150]);
     assert.ok(b.eligibleIds.length >= 6 && b.eligibleIds.every((id) => def.scents.some((s) => s.id === id)));
     const email = def.questions.filter((q) => q.ref.startsWith("q-em-")).map((q) => q.blocks.find((x) => x.type === "input").preferences);
     assert.ok(email.every((p) => p.optional && p.consentLabel && p.skipLabel && p.shopifyConsentState !== "SUBSCRIBED"));
     const start = choiceBlock(questionOf(def, "q-start")).preferences.choices;
     assert.deepEqual(start.map((c) => c.link), ["me", "gift"]);
   });
+
+  test(`${lang}: momentum screens (contract §7): stops, loaders, reviews, questions, tags, CSS`, () => {
+    const text = (q) => q.blocks.filter((b) => b.type === "heading" || b.type === "text").map((b) => b.preferences.content).join("");
+    // Q1-Q3: one-pick text choices with a customer tag per answer
+    const tags = (ref) => choiceBlock(questionOf(def, ref)).preferences.choices.map((c) => [c.ref, c.customerTags.join()]);
+    assert.deepEqual(tags("q-alc"), [["c-alc-often", "alcohol-often"], ["c-alc-once", "alcohol-once"], ["c-alc-never", "alcohol-never"]]);
+    assert.deepEqual(tags("q-rit"), [["c-rit-signature", "ritual-signature"], ["c-rit-variety", "ritual-variety"], ["c-rit-unsure", "ritual-unsure"]]);
+    assert.deepEqual(tags("q-bb"), [["c-bb-yes", "blindbuy-yes"], ["c-bb-no", "blindbuy-no"], ["c-bb-idk", "blindbuy-unsure"]]);
+    for (const r of ["q-alc", "q-rit", "q-bb"]) {
+      const p = choiceBlock(questionOf(def, r)).preferences;
+      assert.deepEqual([p.type, p.multipleSelection], ["multiple_choice", false], r);
+    }
+    // stop screens + loaders: text only (no answer block), a labelled button, centred mx-stop copy
+    const stops = MOMENTUM.filter((r) => !["q-alc", "q-rit", "q-bb"].includes(r));
+    for (const r of stops) {
+      const q = questionOf(def, r);
+      assert.equal(choiceBlock(q), undefined, r);
+      assert.ok(q.blocks.find((b) => b.type === "button").preferences.content.trim(), `${r} button label`);
+      assert.match(text(q), /class="mx-stop"/, r);
+      assert.equal(/class="mx-ic"><svg viewBox="0 0 24 24"/.test(text(q)), !r.startsWith("q-l-") && r !== "q-s3-variety", `${r} icon`);
+      assert.equal(q.blocks.some((b) => b.type === "reviews"), ["q-s3-sig", "q-s3-variety", "q-g1-yes", "q-g1-no"].includes(r), `${r} reviews`);
+    }
+    for (const q of def.questions) assert.equal(q.preferences?.autoMs, q.ref.startsWith("q-l-") ? 3000 : q.ref === "q-s3-variety" ? 5000 : undefined, q.ref);
+    for (const r of ["q-l-me", "q-l-gift"]) {
+      const q = questionOf(def, r);
+      assert.match(q.name, new RegExp(` ${def.scents.length} `));
+      assert.equal((text(q).match(/<li>/g) || []).length, 3);
+    }
+    for (const r of ["q-s3-sig", "q-g1-yes", "q-g1-no"]) assert.ok(text(questionOf(def, r)).includes(`href="${def.cards.bundle.offer.termsUrl}"`), r);
+    // variety = a loading screen: 3 ticks + carousel, no offer copy, no terms link
+    const vt = text(questionOf(def, "q-s3-variety"));
+    assert.equal((vt.match(/<li>/g) || []).length, 3);
+    assert.doesNotMatch(vt, /href=|garanti|guarantee|50 ml/);
+    for (const r of ["q-s1-often", "q-s3-sig", "q-g2"]) assert.match(text(questionOf(def, r)), /<b>20% (parfymolja|perfume oil)<\/b>/, r);
+    // reviews: shape the renderer reads
+    const rv = def.reviews;
+    assert.ok(typeof rv.rating === "number" && rv.rating > 0 && rv.rating <= 5 && Number.isInteger(rv.count) && rv.items.length > 0);
+    assert.ok(rv.items.every((x) => Number.isInteger(x.stars) && x.stars >= 1 && x.stars <= 5 && x.text.trim() && x.name.trim()));
+    // design.customCSS: small, motion off for reduced-motion visitors
+    const css = def.design.customCSS;
+    assert.ok(Buffer.byteLength(css) < 1536, `${Buffer.byteLength(css)} bytes`);
+    for (const k of [".cq-question{animation:cq-in", ".mx-ic{", ".mx-tick", "prefers-reduced-motion"]) assert.ok(css.includes(k), k);
+  });
+
+  test(`${lang}: no firstWhen, so the perfume match always leads the results`, () => {
+    assert.equal(def.cards.bundle.offer.firstWhen, undefined);
+  });
 }
 
 test("sv and en: same refs, routing and ranking data, different copy", () => {
   const COPY = ["name", "content", "label", "description", "imageAltText", "why", "pill", "chips", "vibe", "handle", "skipLabel",
-    "searchPlaceholder", "moreLabel", "emptyText", "inputPlaceholder", "errorMessage", "consentLabel"];
+    "searchPlaceholder", "moreLabel", "emptyText", "inputPlaceholder", "errorMessage", "consentLabel", "reviews"];
   const strip = (def) => JSON.stringify(def, (k, v) => (COPY.includes(k) ? undefined : v));
   assert.equal(strip(en), strip(sv));
   assert.notEqual(sv.content.next.value, en.content.next.value);
@@ -166,8 +233,22 @@ test("every route ends on the email step of its path, with the right feel copy a
     assert.equal(trail[trail.length - 1], `q-em-${p}`);
     assert.ok(trail.every((r) => !/-(me|gift)-/.test(r) || r.includes(`-${p}-`)), trail.join(" "));
     assert.equal(trail.includes("q-rel"), p === "gift");
+    // momentum screens (contract §7): right place, right variant, the right gender after S1 / G2
+    const after = (ref) => trail[trail.indexOf(ref) + 1];
+    if (p === "me") {
+      const alc = a["b-alc"][0].slice(6), rit = a["b-rit"][0].slice(6);
+      assert.deepEqual(trail.slice(0, 5), ["q-start", "q-g-me", `q-fav-me-${g}`, "q-alc", `q-s1-${alc}`]);
+      assert.equal(after(`q-s1-${alc}`), `q-sc-me-${g}`);
+      assert.match(trail[trail.indexOf("q-s2") - 1], /^q-fe-me-/);
+      const end = ["q-s2", "q-no", "q-di", "q-rit", ...(rit === "variety" ? ["q-s3-variety"] : ["q-s3-sig", "q-l-me"]), "q-em-me"];
+      assert.deepEqual(trail.slice(-end.length), end);
+    } else {
+      const bb = a["b-bb"][0].slice(5);
+      assert.deepEqual(trail.slice(0, 5), ["q-start", "q-rel", "q-g-gift", "q-g2", `q-fav-gift-${g}`]);
+      assert.deepEqual(trail.slice(-7), ["q-bb", `q-g1-${bb === "yes" ? "yes" : "no"}`, "q-oc", "q-g3", "q-su", "q-l-gift", "q-em-gift"]);
+    }
     if (p === "gift" && fav) {
-      assert.deepEqual(trail.slice(-3), ["q-oc", "q-su", "q-em-gift"]);
+      assert.equal(trail.length, 12);
       assert.ok(!trail.some((r) => /^q-(sc|mo|en|fe)-/.test(r)));
     } else {
       // profile from the answers (a "don't know" counts as the first option), feel copy set from the relation
@@ -182,14 +263,15 @@ test("every route ends on the email step of its path, with the right feel copy a
       }
       const set = p === "me" ? "me" : a["b-rel"][0] === "c-rel-partner" ? "gift" : "giftsoft";
       assert.ok(trail.includes(`q-fe-${set}-${g}-${profile}`), `${trail.join(" ")} expected q-fe-${set}-${g}-${profile}`);
-      assert.deepEqual(trail.slice(-3), p === "me" ? ["q-no", "q-di", "q-em-me"] : ["q-oc", "q-su", "q-em-gift"]);
+      if (p === "gift") assert.equal(after(`q-fe-${set}-${g}-${profile}`), "q-bb");
     }
     const shown = def.results[0].sections.filter((s) => E.showSection(def, s, a)).map((s) => s.ref);
     assert.deepEqual(shown, [`rs-${g}`]);
   }
   visit("q-start", {}, []);
-  // me: (f 40 + m 20 style x feel) x favourite or not; gift: 6 relations x (f 162 + m 54 style x feel with "don't know", + 2 favourite) x 5 occasions x 2
-  assert.equal(routes, 120 + 6 * (162 + 54 + 2) * 10);
+  // me: (f 40 + m 20 style x feel) x favourite or not x 3 alcohol x 3 ritual answers;
+  // gift: 6 relations x (f 162 + m 54 style x feel with "don't know", + 2 favourite) x 3 blind-buy x 5 occasions x 2
+  assert.equal(routes, 120 * 9 + 6 * (162 + 54 + 2) * 3 * 10);
   assert.equal(seen.size, def.questions.length);
 });
 
@@ -221,9 +303,12 @@ test("parity with the standalone recommend(): routing, top 1, ranking, match %, 
   const chips = (g) => choiceBlock(questionOf(sv, `q-fav-me-${g}`)).preferences.choices.map((c) => c.ref.split("-").pop());
   const fails = [];
   let cases = 0, runs = 0;
+  // momentum answers rotate over every case: they carry tags only, so the ranking must stay the standalone's
+  const ALC = ["often", "once", "never"], RIT = ["signature", "variety", "unsure"], BB = ["yes", "no", "idk"];
   const compare = (S, langs) => {
     cases++;
-    const want = SA.toCompass(S), keys = want.ranked.map((x) => x.n);
+    const sa = SA.toCompass(S), keys = sa.ranked.map((x) => x.n);
+    const want = { ranked: sa.ranked, ...withMomentum(sa, S, { alc: ALC[cases % 3], rit: RIT[(cases >> 1) % 3], bb: BB[cases % 3] }) };
     const pct = want.ranked.slice(0, 7).map((x) => (x.p > 72 ? x.p : null));
     const wantSet = want.ranked.filter((x) => D.scents[x.n].inSet).slice(0, 6).map((x) => x.n);
     for (const lang of langs) {
@@ -285,8 +370,9 @@ test("QA flows A-D: expected top 7 = standalone now = Compass engine", { skip },
   const SA = require("../../dev/magyx-gift-quiz.standalone.cjs").load(DIR);
   for (const [name, f] of Object.entries(FLOWS)) {
     const def = f.quiz === "doftguide" ? sv : en;
-    const fresh = SA.toCompass(f.state);
-    assert.deepEqual(fresh.answers, f.answers, `${name}: flows file is stale, rerun the generator`);
+    const fresh = SA.toCompass(f.state), mo = withMomentum(fresh, f.state, f.momentum);
+    assert.deepEqual(mo.answers, f.answers, `${name}: flows file is stale, rerun the generator`);
+    assert.deepEqual(mo.path, f.path, `${name}: momentum screens in the wrong place`);
     assert.deepEqual([...fresh.ranked.slice(0, 7)].map((x) => x.n), f.top7.map((x) => String(Number(x.no))), name);
     const ids = [...E.recommend(def, f.answers, catalogOf(def), true).slots.flat().slice(0, 7)];
     const m = E.matches(def, f.answers), above = def.preferences.matchShowAbove;

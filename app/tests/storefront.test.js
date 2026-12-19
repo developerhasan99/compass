@@ -566,7 +566,7 @@ const giftQuiz = ({ eligible = [1, 2, 3, 4, 5, 6].map(G), checkout = false, ends
     preferences: { recommendationSystem: "rank", slots: [{ maxRecommendedItems: 7, includedProductsIds: [], excludedProductsIds: [] }] } }] }] }],
   scents: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({
     id: G(n), no: `02${n}`, name: `Doft ${n}`, inspired: { name: `Orig ${n}`, house: `House ${n}`, image: `https://cdn.shopify.com/s/files/dz-${n}.webp?v=1` },
-    compare: n === 4 ? "https://cdn.shopify.com/s/files/cmp-4.jpg?v=1" : "", chips: ["vanilj", "amber", "mysk", "ros", "extra"], vibe: "mjuk och varm",
+    chips: ["vanilj", "amber", "mysk", "ros", "extra"], vibe: "mjuk och varm",
     groups: n % 2 ? ["vanilla", "amber"] : ["citrus"],
   })),
   cards: { bundle: { handle: "set6", productId: "77", max: 3, eligibleIds: eligible, offer: {
@@ -779,7 +779,7 @@ test("Sweden reports consent: false (no consent box on its email step)", () => {
   assert.equal(events(posts).at(-1).consent, false);
 });
 
-test("set results, self path: eyebrow, title, profile pill, best (compare photo, sizes, why) before the set, guarantee, more", async () => {
+test("set results, self path: eyebrow, title, profile pill, best (product photo, inspired-by line, sizes, why) before the set, guarantee, more", async () => {
   const { C, screen, cards, posts } = await bootGift();
   walk(C, [["b-start", "c-start-me"], ["b-g", "c-g-f"]]);
   C.skip();
@@ -798,19 +798,19 @@ test("set results, self path: eyebrow, title, profile pill, best (compare photo,
   assert.deepEqual([...C.state().recommended], [4, 3, 6, 2, 1].map(G), "best + set + more, unique");
   await flush(); await flush();
   const best = cardOf(cards, "sbest")[0].innerHTML;
-  assert.match(best, /<img class="cq-sp" src="https:\/\/cdn\.shopify\.com\/s\/files\/cmp-4\.jpg\?v=1&amp;width=720" alt="Doft 4">/, "compare photo");
-  assert.doesNotMatch(best, /cq-dz/);
+  assert.match(best, /<div class="cq-sb-ph"><img class="cq-sp" src="\/\/cdn\/g4\.jpg\?width=720" alt="Doft 4"><span class="cq-badge">/, "the store's product photo only");
   assert.match(best, /<span class="cq-badge">91% match<\/span>/);
-  assert.match(best, /<h2 class="cq-sb-nm">Doft 4<\/h2><p class="cq-sb-no">Nr 024<\/p><p class="cq-sb-insp">Inspirerad av <b>Orig 4<\/b> · House 4<\/p>/);
+  assert.match(best, /<h2 class="cq-sb-nm">Doft 4<\/h2><p class="cq-sb-no">Nr 024<\/p><p class="cq-dmeta"><span class="cq-dthumb" aria-hidden="true"><img src="https:\/\/cdn\.shopify\.com\/s\/files\/dz-4\.webp\?v=1&amp;width=96" alt="" loading="lazy"><\/span><span class="cq-dmeta-t">Inspirerad av: <b>Orig 4<\/b><\/span><\/p>/, "store line: blurred original + Inspirerad av: name");
   assert.match(best, /<p class="cq-sb-chips"><span>vanilj<\/span><span>amber<\/span><span>mysk<\/span><span>ros<\/span><\/p>/, "max 4 chips");
   assert.match(best, /<p class="cq-why">Du vill känna dig lekfull och flörtig\. Doften känns mjuk och varm\.<\/p>/);
   assert.match(best, /class="cq-size is-on" aria-pressed="true" data-act="size" data-variant="42">50ml<small>214,99[\s ]kr<\/small>/, "50 ml first by bestSize");
   assert.match(best, /data-act="add" data-go="cart" data-variant="42">Lägg i varukorgen · 214,99[\s ]kr<\/button><p class="cq-sb-qual">Håller 12\+ timmar\.<\/p><a class="cq-sb-view" href="\/sv-se\/products\/g4">Read more<\/a>/);
   const tile = cardOf(cards, "stile")[1].innerHTML;
-  assert.match(tile, /<img class="cq-sp" src="\/\/cdn\/g3\.jpg\?width=360" alt="Doft 3" loading="lazy"><img class="cq-dz" src="https:\/\/cdn\.shopify\.com\/s\/files\/dz-3\.webp\?v=1&amp;width=160"/, "product photo + blurred original in the corner");
-  assert.match(tile, /<b>Doft 3<\/b><small>Orig 3<\/small>/);
+  assert.match(tile, /<div class="cq-st-ph"><img class="cq-sp" src="\/\/cdn\/g3\.jpg\?width=360" alt="Doft 3" loading="lazy"><\/div><b>Doft 3<\/b><p class="cq-dmeta"><span class="cq-dthumb" aria-hidden="true"><img src="https:\/\/cdn\.shopify\.com\/s\/files\/dz-3\.webp\?v=1&amp;width=96"[^>]*><\/span><span class="cq-dmeta-t">Inspirerad av: <b>Orig 3<\/b><\/span><\/p>/, "product photo, then the inspired-by line");
+  assert.doesNotMatch(tile, /cq-dz/);
   const more = cardOf(cards, "smore");
   assert.match(more[0].innerHTML, /<span class="cq-badge">90%<\/span>/);
+  assert.match(more[0].innerHTML, /<b class="cq-sm-t">Doft 3<\/b><p class="cq-dmeta">[^]*Inspirerad av: <b>Orig 3<\/b>/);
   assert.match(more[2].innerHTML, /<span class="cq-badge">80%<\/span>/);
   assert.doesNotMatch(more[3].innerHTML, /cq-badge/, "a top-up (no match %) shows no badge");
   assert.match(more[0].innerHTML, /<span class="cq-sm-pr">50ml · 214,99[\s ]kr<\/span><span class="cq-sm-ac"><button type="button" class="cq-sm-add" data-act="add" data-go="cart" data-variant="32">Add<\/button><a class="cq-sm-view" href="\/sv-se\/products\/g3">View<\/a>/);
@@ -839,7 +839,7 @@ test("gift with a favourite: gift wording, no pill, no why line, favourite first
   const best = cardOf(cards, "sbest")[0].innerHTML;
   assert.match(best, /<span class="cq-badge">95% match<\/span>/);
   assert.doesNotMatch(best, /cq-why/, "FAV blanks the feel part, GIFT blanks the vibe part");
-  assert.match(best, /<img class="cq-sp" src="\/\/cdn\/g1\.jpg\?width=720" alt="Doft 1"><img class="cq-dz"/);
+  assert.match(best, /<img class="cq-sp" src="\/\/cdn\/g1\.jpg\?width=720" alt="Doft 1"><span class="cq-badge">/);
   await C.bundle();
   assert.equal(ctx.location.href, "/sv-se/products/set6?compass_bundle=101,103,105");
   assert.equal(posts.filter((p) => p.url.endsWith("cart/update.js")).at(-1).body.attributes._compass, C.state().id);
@@ -980,4 +980,208 @@ test("analyzing.auto: the results appear when the time is up, without a 'done' s
   now += 900;
   frames.shift()();
   assert.match(screen.innerHTML, /class="cq-results cq-setres"/);
+});
+
+// ---- momentum extensions: auto-advance screens, reviews carousel, sprint clock ----
+const REVIEWS = { rating: 4.3, count: 1234, items: [
+  { stars: 5, text: "Smells like the original.", name: "Anna" },
+  { stars: 4, text: "<b>Wow</b> & more", name: "<i>Bo</i>" },
+  { stars: 5, text: "Lasts all day.", name: "" },
+  { stars: "5", text: "bad stars", name: "x" }, { stars: 3, text: "  ", name: "y" }] };
+// Self path: ... q-fe → q-proof (reviews + Next) → q-load (auto, 2.5 s) → q-em → results.
+const momentumQuiz = ({ reviews = REVIEWS, sprintSeconds } = {}) => {
+  const def = giftQuiz();
+  if (reviews) def.reviews = reviews;
+  if (sprintSeconds !== undefined) def.cards.bundle.offer.sprintSeconds = sprintSeconds;
+  def.questions.find((q) => q.ref === "q-fe").logic.defaultDestinationRef = "q-proof";
+  const em = def.questions.findIndex((q) => q.ref === "q-em");
+  def.questions.splice(em, 0,
+    { ref: "q-proof", blocks: [{ ref: "h-proof", type: "heading", preferences: { content: "<p>Loved by thousands</p>" } },
+      { ref: "rv-1", type: "reviews", preferences: { type: "reviews" } }, { ref: "n-proof", type: "button", preferences: { content: "Fortsätt" } }],
+      logic: { defaultDestinationRef: "q-load" } },
+    { ref: "q-load", preferences: { autoMs: 2500 }, blocks: [{ ref: "h-load", type: "heading", preferences: { content: "<p>Matching…</p>" } },
+      { ref: "n-load", type: "button", preferences: { content: "Next" } }], logic: { defaultDestinationRef: "q-em" } });
+  return def;
+};
+const toProof = (C) => {
+  walk(C, [["b-start", "c-start-me"], ["b-g", "c-g-f"]]);
+  C.skip();
+  walk(C, [["b-sc", "c-sc-warm"], ["b-fe", "c-fe-flirty"]]);
+};
+const step = (h) => Number((h.match(/class="cq-step">(\d+) \//) || [])[1]);
+
+test("auto screen: no Next button, moves on after autoMs, counts as a step; Back from the next screen skips it", async () => {
+  const def = momentumQuiz();
+  const { C, screen, timers } = await bootGift({ def, file: () => ({ ok: true, text: async () => JSON.stringify(fileOf(def)) }) });
+  toProof(C);
+  assert.equal(C.state().path.at(-1), "q-proof");
+  const proofStep = step(screen.innerHTML);
+  assert.match(screen.innerHTML, /data-act="next">Fortsätt</, "a reviews screen is a normal stop screen");
+  const before = timers.length;
+  C.next();
+  assert.equal(C.state().path.at(-1), "q-load");
+  assert.doesNotMatch(screen.innerHTML, /data-act="next"/, "auto screen draws no Next button");
+  assert.equal(step(screen.innerHTML), proofStep + 1, "the auto screen counts as a step");
+  assert.equal(timers.length, before + 1, "one timer armed");
+  timers.at(-1)();
+  assert.equal(C.state().path.at(-1), "q-em", "moved on by itself");
+  C.back();
+  assert.equal(C.state().path.at(-1), "q-proof", "Back steps over the auto screen");
+  assert.match(screen.innerHTML, /data-act="next">Fortsätt</);
+});
+
+test("autoMs: clamped to 500..10000 ms, anything that is not a positive number is not auto", async () => {
+  for (const [ms, wait] of [[2500, 2500], [50, 500], [99999, 10000], [0, 0], ["2500", 0], [null, 0], [-1, 0]]) {
+    const def = momentumQuiz();
+    def.questions.find((q) => q.ref === "q-load").preferences.autoMs = ms;
+    const delays = [];
+    // the quiz's own 250 ms auto-advance runs at once; anything longer is recorded and held
+    const setTimeout = (fn, d) => (d < 500 ? fn() : delays.push(d));
+    const { C, screen } = await bootGift({ def, globals: { setTimeout }, file: () => ({ ok: true, text: async () => JSON.stringify(fileOf(def)) }) });
+    toProof(C);
+    delays.length = 0; // drop the quiz file's 10 s load timeout
+    C.next();
+    assert.equal(C.state().path.at(-1), "q-load");
+    assert.equal(/data-act="next"/.test(screen.innerHTML), !wait, String(ms));
+    assert.equal(delays.includes(wait), !!wait, String(ms));
+  }
+});
+
+test("reviews block: the cards twice (copy aria-hidden), stars, escaped text, summary, no Trustpilot; nothing without def.reviews", async () => {
+  const def = momentumQuiz();
+  const { C, screen } = await bootGift({ def, file: () => ({ ok: true, text: async () => JSON.stringify(fileOf(def)) }) });
+  toProof(C);
+  const h = screen.innerHTML;
+  assert.doesNotMatch(h, /cq-reviews-h/, "no title on a question screen");
+  assert.match(h, /<p class="cq-reviews-sum"><span aria-hidden="true">★<\/span> 4,3 out of 5 · 1[\s ]234 reviews<\/p>/);
+  // 3 valid items are repeated to 6 so one copy outruns the strip; 6 cards × 6 s
+  assert.match(h, /<div class="cq-marquee-track" style="--cq-dur:36s">/, "3 valid items, looped to 6, × 6 s");
+  assert.equal((h.match(/<figure class="cq-rv">/g) || []).length, 3, "invalid items left out; each review read once");
+  assert.equal((h.match(/<figure class="cq-rv" aria-hidden="true">/g) || []).length, 9);
+  assert.match(h, /<span class="cq-rv-stars" aria-label="4\/5" role="img">★★★★<\/span><blockquote class="cq-rv-text">&lt;b&gt;Wow&lt;\/b&gt; &amp; more<\/blockquote><figcaption class="cq-rv-name">&lt;i&gt;Bo&lt;\/i&gt;<\/figcaption>/);
+  assert.match(h, /Lasts all day\.<\/blockquote><\/figure>/, "no name = no caption");
+  assert.doesNotMatch(h, /trustpilot/i);
+
+  for (const reviews of [null, { rating: 4.3, count: 10, items: [] }, { items: [{ stars: 6, text: "x" }] }]) {
+    const d = momentumQuiz({ reviews });
+    const b = await bootGift({ def: d, file: () => ({ ok: true, text: async () => JSON.stringify(fileOf(d)) }) });
+    toProof(b.C);
+    assert.doesNotMatch(b.screen.innerHTML, /cq-reviews/, JSON.stringify(reviews));
+  }
+  const d = momentumQuiz({ reviews: { rating: "4.3", items: REVIEWS.items } });
+  const b = await bootGift({ def: d, file: () => ({ ok: true, text: async () => JSON.stringify(fileOf(d)) }) });
+  toProof(b.C);
+  assert.match(b.screen.innerHTML, /class="cq-reviews"/);
+  assert.doesNotMatch(b.screen.innerHTML, /cq-reviews-sum/, "no valid rating and count = no summary");
+});
+
+test("set results: best match, reviews with their title, then the set and its guarantee line, then more matches", async () => {
+  const def = giftQuiz();
+  def.reviews = REVIEWS;
+  const { C, screen } = await bootGift({ def });
+  finishSelf(C);
+  const h = screen.innerHTML;
+  const at = (s) => h.indexOf(s);
+  assert.ok(at('class="cq-sbest-wrap"') > -1 && at('class="cq-sbest-wrap"') < at('class="cq-reviews"'));
+  assert.ok(at('class="cq-reviews"') < at('class="cq-set"') && at('class="cq-set"') < at('class="cq-guar"'));
+  assert.ok(at('class="cq-guar"') < at('class="cq-h2 cq-more-h"'));
+  assert.match(h, /<section class="cq-reviews"><h2 class="cq-h2 cq-reviews-h">What customers say<\/h2><p class="cq-reviews-sum">/);
+  const plain = await bootGift();
+  finishSelf(plain.C);
+  assert.doesNotMatch(plain.screen.innerHTML, /cq-reviews/, "no def.reviews: results as before");
+});
+
+test("sprint clock: the offer clock's minute/second cells from the first results view, kept on re-render, fresh after back + finish, stops at zero", async () => {
+  let now = new Date(2026, 11, 18, 12, 0, 0).getTime();
+  class FakeDate extends Date {
+    constructor(...a) { super(...(a.length ? a : [now])); }
+    static now() { return now; }
+  }
+  const added = [];
+  const m = { textContent: "", isConnected: true }, sec = { textContent: "" }, box = { classList: { add: (c) => added.push(c), remove() {} } };
+  const def = giftQuiz();
+  def.cards.bundle.offer.sprintSeconds = 150;
+  const { C, screen, store, intervals } = await bootGift({ def, globals: { Date: FakeDate },
+    parts: { ".cq-sprint-m": m, ".cq-sprint-s": sec, ".cq-sprint": box } });
+  const live = () => intervals.filter(Boolean).length;
+  finishSelf(C);
+  const h = screen.innerHTML;
+  assert.match(h, /<div class="cq-clock cq-sprint" role="timer"><span class="cq-clock-k">Erbjudandet går ut om<\/span><span class="cq-clock-cells"><span class="cq-clock-cell" data-u="m"><b class="cq-sprint-m">02<\/b><small>[^<]*<\/small><\/span><span class="cq-clock-cell" data-u="s"><b class="cq-sprint-s">30<\/b>/);
+  assert.doesNotMatch(h, /data-u="[dh]"/, "minutes and seconds only");
+  assert.equal(C.state().sprintEnd, now + 150_000);
+  assert.ok(store["compass:gift-sv"].includes(`"sprintEnd":${now + 150_000}`), "saved, so a refresh keeps counting");
+  assert.deepEqual([m.textContent, sec.textContent], ["02", "30"]);
+  now += 30_250;
+  intervals.findLast(Boolean)();
+  assert.deepEqual([m.textContent, sec.textContent], ["01", "59"]);
+
+  C.close();
+  C.open("doftguide");
+  assert.equal(C.state().sprintEnd, now - 30_250 + 150_000, "same deadline after a re-render");
+  assert.match(screen.innerHTML, /cq-sprint-m">01<[^]*cq-sprint-s">59</);
+  assert.equal(live(), 1, "one clock runs");
+
+  C.back();
+  assert.equal(C.state().sprintEnd, null, "leaving the results drops the deadline");
+  now += 120_000;
+  C.next();
+  assert.equal(C.state().sprintEnd, now + 150_000, "a new result starts a full 2:30");
+  assert.match(screen.innerHTML, /cq-sprint-m">02<[^]*cq-sprint-s">30</);
+
+  now += 151_000;
+  C.close(); C.open("doftguide");
+  assert.match(screen.innerHTML, /class="cq-clock cq-sprint is-done"[^]*cq-sprint-m">00<[^]*cq-sprint-s">00</);
+  assert.deepEqual([m.textContent, sec.textContent], ["00", "00"]);
+  assert.deepEqual(added, ["is-done"]);
+  assert.equal(live(), 0, "stopped at zero");
+  C.retake();
+  assert.equal(C.state().sprintEnd, undefined, "a retake starts without a deadline");
+});
+
+test("sprint clock: a detached clock stops itself; off when sprintSeconds is invalid", async () => {
+  let now = 1_000_000;
+  class FakeDate extends Date { static now() { return now; } }
+  const m = { textContent: "", isConnected: true }, sec = { textContent: "" };
+  const def = giftQuiz();
+  def.cards.bundle.offer.sprintSeconds = 90;
+  const { C, intervals } = await bootGift({ def, globals: { Date: FakeDate }, parts: { ".cq-sprint-m": m, ".cq-sprint-s": sec } });
+  finishSelf(C);
+  const i = intervals.findLastIndex(Boolean);
+  now += 1_500;
+  intervals[i]();
+  assert.deepEqual([m.textContent, sec.textContent], ["01", "28"]);
+  m.isConnected = false;
+  intervals[i]();
+  assert.equal(intervals[i], null, "a detached clock stops itself");
+
+  for (const s of [5, 3601, 90.5, "90"]) {
+    const d = giftQuiz();
+    d.cards.bundle.offer.sprintSeconds = s;
+    const b = await bootGift({ def: d });
+    finishSelf(b.C);
+    assert.match(b.screen.innerHTML, /class="cq-clock" role="timer"><span class="cq-clock-k">Erbjudandet går ut om<\/span><span class="cq-clock-cells">/, String(s));
+    assert.doesNotMatch(b.screen.innerHTML, /cq-sprint/);
+    assert.equal(b.C.state().sprintEnd, null, "no deadline when off");
+  }
+});
+
+test("set results: a swap button on every tile; a swap keeps its slot, takes only bundle scents, goes to the bundle page; Back drops it", async () => {
+  const { C, ctx, screen, cards } = await bootGift();
+  finishSelf(C);
+  await flush(); await flush();
+  const tiles = () => [...screen.innerHTML.matchAll(/class="cq-stile[^"]*" data-handle="(g\d)"/g)].map((x) => x[1]);
+  assert.deepEqual(tiles(), ["g4", "g3", "g6"]);
+  assert.deepEqual(cardOf(cards, "stile").map((t) => (t.innerHTML.match(/class="cq-swap cq-st-swap" data-act="swap" data-slot="(\d)"/) || [])[1]), ["0", "1", "2"]);
+  C.swap(1, G(4));
+  C.swap(1, G(7));
+  C.swap(5, G(2));
+  assert.deepEqual(tiles(), ["g4", "g3", "g6"], "no duplicate, nothing outside eligibleIds, no slot past the set");
+  C.swap(1, G(2));
+  assert.deepEqual(tiles(), ["g4", "g2", "g6"], "the swap keeps its slot");
+  assert.deepEqual([...C.state().setPack], [4, 2, 6].map(G));
+  await C.bundle();
+  assert.equal(ctx.location.href, "/sv-se/products/set6?compass_bundle=104,102,106");
+  C.back();
+  C.next();
+  assert.deepEqual(tiles(), ["g4", "g3", "g6"], "a new result starts from the ranking");
 });

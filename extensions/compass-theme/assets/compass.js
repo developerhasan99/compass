@@ -111,6 +111,8 @@
     profile_pill: "{{pills}}", scent_no: "No. {{no}}", view_product: "Read more", add_short: "Add", view_short: "View",
     match_pct_short: "{{percent}}%", save_pct: "Save {{percent}}%", ends_in: "Offer ends in",
     unit_d: "Days", unit_h: "Hrs", unit_m: "Min", unit_s: "Sec", set_cta: "Get the set", terms_link: "Terms", more_title: "More matches",
+    // def.reviews (reviews carousel)
+    reviews_title: "What customers say", reviews_summary: "{{rating}} out of 5 · {{count}} reviews",
   };
   var PLACEHOLDER = "Type your question text here"; // RevenueHunt's default text block, left in by mistake on live quizzes
   var root, state, prog;
@@ -277,6 +279,7 @@
     }
     // Compass extension: a photo under the question title.
     if (b.type === "image") return p.imageUrl ? '<img class="cq-q-img" src="' + esc(p.imageUrl) + '" alt="' + esc(p.imageAltText) + '">' : "";
+    if (b.type === "reviews") return viewReviews(false);
     if (p.choices && SKIN) return viewChoicesSkin(b, p);
     if (p.choices) {
       var picked = state.answers[b.ref] || [];
@@ -298,6 +301,39 @@
           esc(p.consentLabel) + "</span></label>" : "");
     }
     return ""; // button blocks: one Next button is rendered per question when needed
+  }
+
+  // ---- reviews carousel (def.reviews = { rating, count, items: [{ stars, text, name }] }, a Compass extension) ----
+  function reviewItems() {
+    var r = quiz.reviews;
+    return (r && Array.isArray(r.items) ? r.items : []).filter(function (x) {
+      return x && typeof x.text === "string" && x.text.trim() && typeof x.stars === "number" && x.stars % 1 === 0 && x.stars >= 1 && x.stars <= 5;
+    });
+  }
+  function fmt(n, opts) {
+    try { return new Intl.NumberFormat(ctx.locale, opts).format(n); } catch (e) { return opts ? n.toFixed(1) : String(n); }
+  }
+  // Cards scroll right to left; the second copy (aria-hidden) closes the loop, so screen readers hear each review once.
+  function viewReviews(withTitle) {
+    var items = reviewItems();
+    if (!items.length) return "";
+    var r = quiz.reviews, title = withTitle ? T("reviews_title") : "";
+    var rated = typeof r.rating === "number" && r.rating > 0 && r.rating <= 5 && typeof r.count === "number" && r.count > 0 && r.count % 1 === 0;
+    var sum = rated ? T("reviews_summary", { rating: fmt(r.rating, { minimumFractionDigits: 1, maximumFractionDigits: 1 }), count: fmt(r.count) }) : "";
+    var loop = items;
+    while (loop.length * 252 < 1000) loop = loop.concat(items); // one copy must outrun the strip, or a gap scrolls through
+    var cards = function (copy) {
+      return loop.map(function (x, i) {
+        return '<figure class="cq-rv"' + (copy || i >= items.length ? ' aria-hidden="true"' : "") + '><span class="cq-rv-stars" aria-label="' + x.stars + '/5" role="img">' +
+          new Array(x.stars + 1).join("★") + '</span><blockquote class="cq-rv-text">' + esc(x.text) + "</blockquote>" +
+          (typeof x.name === "string" && x.name.trim() ? '<figcaption class="cq-rv-name">' + esc(x.name) + "</figcaption>" : "") + "</figure>";
+      }).join("");
+    };
+    // Focusable so keyboard users can pause it (:focus-within), like hover does.
+    return '<section class="cq-reviews">' + (title ? '<h2 class="cq-h2 cq-reviews-h">' + esc(title) + "</h2>" : "") +
+      (sum ? '<p class="cq-reviews-sum"><span aria-hidden="true">★</span> ' + esc(sum) + "</p>" : "") +
+      '<div class="cq-marquee" tabindex="0" role="region" aria-label="' + esc(title || sum || DEFAULTS.reviews_title) + '">' +
+      '<div class="cq-marquee-track" style="--cq-dur:' + loop.length * 6 + 's">' + cards(false) + cards(true) + "</div></div></section>";
   }
 
   // Skin: multi-select = pill chips (the rest fade at the maximum); one-pick = cards with title, description and,
@@ -367,6 +403,12 @@
     var b = choiceBlock(q);
     return !b || !!b.preferences.multipleSelection || !!emailBlock(q);
   }
+  // q.preferences.autoMs (Compass extension): the screen moves on by itself after that long (500..10000 ms), no Next button.
+  function autoMs(q) {
+    var ms = q && q.preferences && q.preferences.autoMs;
+    if (!q || choiceBlock(q) || emailBlock(q)) return 0; // a screen with something to answer never moves on by itself
+    return typeof ms === "number" && ms > 0 && ms < Infinity ? Math.min(10000, Math.max(500, ms)) : 0;
+  }
 
   // Top row on every screen: back (changes the last answer, also from the results page) and, on questions, progress.
   var CHEVRON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
@@ -407,7 +449,7 @@
     var n = chips && (state.answers[cb.ref] || []).length;
     chipFind = { all: false, q: "" };
     var nextBtn = '<button type="button" class="cq-btn cq-next" data-act="next"' + (chips && !n ? " hidden" : "") + '>' + esc(btn || T("next")) + "</button>";
-    var actions = needsNext(q) ? nextBtn : "";
+    var actions = needsNext(q) && !autoMs(q) ? nextBtn : "";
     if (chips) {
       // Count of picks, Continue once something is picked, and a skip link when the question is optional.
       var p = cb.preferences;
@@ -633,7 +675,7 @@
     var b = s && s.inspired;
     if (!b || !b.name) return "";
     return '<span class="cq-ib' + (lg ? " cq-ib--lg" : "") + '">' +
-      (b.image ? '<img src="' + esc(b.image) + '" alt="' + esc(b.name) + '" loading="lazy">' : '<span class="cq-ib-ph" aria-hidden="true"></span>') +
+      (b.image ? '<img' + (/[_-]blur/i.test(String(b.image).split("?")[0].split("/").pop()) ? ' class="is-blurred"' : "") + ' src="' + esc(b.image) + '" alt="' + esc(b.name) + '" loading="lazy">' : '<span class="cq-ib-ph" aria-hidden="true"></span>') +
       '<span class="cq-ib-text"><span class="cq-ib-k">' + esc(T("inspired_by")) + "</span><b>" + esc(b.name) + "</b>" +
       (b.house ? '<span class="cq-ib-house">' + esc(b.house) + "</span>" : "") + "</span></span>";
   }
@@ -728,11 +770,10 @@
       end = Date.now() + min * 60e3;
       try { localStorage.setItem(key, String(end)); } catch (e) {}
     }
-    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
     var tick = function () {
       if (!clock.isConnected) return;
       var left = Math.max(0, end - Date.now());
-      clock.textContent = pad(Math.floor(left / 60e3)) + ":" + pad(Math.floor((left % 60e3) / 1000)) + "." + pad(Math.floor((left % 1000) / 10));
+      clock.textContent = mmss(left);
       if (!left) { if (note) note.textContent = T(gift ? "timer_done_gift" : "timer_done"); return; }
       RAF(tick);
     };
@@ -743,6 +784,18 @@
   var info = {}; // gid → { title, image, handle } for picker items
   var picker = null;
   function swapTo(slot, gid) {
+    if (setOn()) {
+      var s = setParts().set.slice();
+      if (!(slot >= 0 && slot < s.length) || s.indexOf(gid) !== -1 || !setOk(gid)) return;
+      s[slot] = gid;
+      state.setPack = s;
+      state.recommended = setRecommended();
+      save();
+      report();
+      render();
+      var got = info[gid];
+      return toast(T("in_set", { title: got ? got.title : "" }));
+    }
     var p = pack();
     if (!(slot > 0 && slot < p.length) || p.indexOf(gid) !== -1 || !catalog.products[gid]) return;
     p[slot] = gid;
@@ -767,7 +820,8 @@
     var tabs = [{ id: "", label: T("picker_matches") }].concat(((o.picker && o.picker.tabs) || []).filter(function (t) {
       return t && /^[a-z0-9-]+$/.test(t.collection || "");
     }).map(function (t) { return { id: t.collection, label: t.label || t.collection }; }));
-    var first = info[pack()[slot]];
+    var cg = (setOn() ? setParts().set : pack())[slot];
+    var first = info[cg] || (SCENTS[cg] && SCENTS[cg].name ? { title: SCENTS[cg].name } : null);
     var dlg = document.createElement("dialog");
     dlg.className = "cq-picker";
     dlg.setAttribute("aria-label", T("picker_title", { title: first ? first.title : "" }));
@@ -789,11 +843,12 @@
     if (picker.lists[id]) return picker.lists[id];
     var job;
     if (!id) {
-      var ranked = candidates();
+      var ranked = candidates().filter(function (g) { return !setOn() || setOk(g); }); // the set takes only bundle scents
       job = Promise.all(ranked.slice(0, 24).map(function (g) {
         return productJson(catalog.products[g]).then(function (p) {
+          // set results name scents like their tiles (the quiz's scent names), not by product title
           if (!inStock(p)) { gone[g] = true; return null; }
-          info[g] = { title: p.title, image: productImg(p, 300), handle: catalog.products[g] };
+          info[g] = { title: setOn() ? scentName(g, p) : p.title, image: productImg(p, 300), handle: catalog.products[g] };
           return g;
         }, function () { gone[g] = true; return null; });
       })).then(function (a) { return a.filter(Boolean); });
@@ -804,7 +859,7 @@
           return (j.products || []).filter(inStock).map(function (p) {
             var g = "gid://shopify/Product/" + p.id;
             var src = p.images && p.images[0] && p.images[0].src;
-            if (!info[g]) info[g] = { title: p.title, image: src ? src + (src.indexOf("?") > 0 ? "&" : "?") + "width=300" : "", handle: p.handle };
+            if (!info[g]) info[g] = { title: setOn() ? scentName(g, p) : p.title, image: src ? src + (src.indexOf("?") > 0 ? "&" : "?") + "width=300" : "", handle: p.handle };
             return g;
           });
         }).catch(function () { return []; });
@@ -817,8 +872,8 @@
     Array.prototype.forEach.call(dlg.querySelectorAll(".cq-pk-tab"), function (b) {
       b.setAttribute("aria-selected", String(!q && b.getAttribute("data-tab") === picker.tab));
     });
-    var inSet = pack(), excluded = E.recommend(quiz, pathAnswers(), catalog).excluded;
-    var ok = function (g) { return catalog.products[g] && !gone[g] && inSet.indexOf(g) === -1 && excluded.indexOf(g) === -1 && info[g]; };
+    var inSet = setOn() ? setParts().set : pack(), excluded = E.recommend(quiz, pathAnswers(), catalog).excluded;
+    var ok = function (g) { return catalog.products[g] && !gone[g] && inSet.indexOf(g) === -1 && excluded.indexOf(g) === -1 && info[g] && (!setOn() || setOk(g)); };
     var done = function (items) {
       var grid = dlg.querySelector(".cq-pk-grid");
       grid.innerHTML = items.length ? items.map(function (g) {
@@ -874,7 +929,7 @@
 
   // ---- set results (cards.bundle.offer.layout "set"): best match with size pills and add to cart, the set as one offer
   // (save %, a clock to offer.endsAt then to each local midnight, CTA to the bundle page), the guarantee line with its
-  // terms link, more matches. Order: best then set, or set first when offer.firstWhen is met. ----
+  // terms link, more matches. Order: best + reviews, then set + guarantee; set first when offer.firstWhen is met. ----
   function setOn() {
     var b = bundleOffer();
     return !!(b && b.offer && b.offer.layout === "set");
@@ -883,10 +938,14 @@
   var sized = function (u, w) { return /^(https?:)?\/\//.test(u) ? u + (u.indexOf("?") > -1 ? "&" : "?") + "width=" + w : u; };
   // best = first candidate; set = the first `max` candidates in cards.bundle.eligibleIds (ranking order), or none;
   // more = the next offer.more candidates after the best (set membership ignored).
+  var setOk = function (g) { var el = bundleOffer().eligible; return !!(catalog.products && catalog.products[g]) && !gone[g] && (!el || el.indexOf(g) !== -1); };
   function setParts() {
     var b = bundleOffer(), c = candidates().filter(function (g) { return catalog.products && catalog.products[g]; });
     var el = b.eligible;
     var set = c.filter(function (g) { return !el || el.indexOf(g) !== -1; }).slice(0, b.max);
+    // the visitor's swaps (swapTo), while all of them are still sellable
+    var mine = state.setPack;
+    if (Array.isArray(mine) && mine.length === b.max && set.length >= b.max && mine.every(function (g, i) { return setOk(g) && mine.indexOf(g) === i; })) set = mine.slice();
     return { best: c[0] || null, set: set.length >= b.max ? set : [], more: c.slice(1, 1 + Math.max(0, Number(b.offer.more) || 0)) };
   }
   function setRecommended() {
@@ -917,12 +976,14 @@
     var first = !!(x.firstWhen && E.ruleMet(x.firstWhen, answers, E.score(quiz, answers)));
     var terms = typeof x.termsUrl === "string" && /^\/[A-Za-z0-9_\/-]{1,100}$/.test(x.termsUrl) ? x.termsUrl : "";
     var line = T("guarantee_line"), link = terms ? T("terms_link") : "", more = T("more_title");
+    // the guarantee line belongs to the set; reviews follow the best match, so the set comes after the proof
+    set += line || link ? '<p class="cq-guar">' + ICON.guarantee + "<span>" + esc(line) + (link ? (line ? " " : "") + '<a href="' + esc(terms) +
+      '" target="_blank" rel="noopener">' + esc(link) + "</a>" : "") + "</span></p>" : "";
+    best += viewReviews(true);
     return viewTop(false) + '<div class="cq-body"><div class="cq-results cq-setres">' +
       '<header class="cq-set-head">' + (eyebrow ? '<p class="cq-eyebrow">' + esc(eyebrow) + "</p>" : "") +
       (title ? '<h1 class="cq-title">' + esc(title) + "</h1>" : "") + (pill ? '<span class="cq-set-pill">' + esc(pill) + "</span>" : "") + "</header>" +
       (first ? set + best : best + set) +
-      (line || link ? '<p class="cq-guar">' + ICON.guarantee + "<span>" + esc(line) + (link ? (line ? " " : "") + '<a href="' + esc(terms) +
-        '" target="_blank" rel="noopener">' + esc(link) + "</a>" : "") + "</span></p>" : "") +
       (parts.more.length ? (more ? '<h2 class="cq-h2 cq-more-h">' + esc(more) + "</h2>" : "") +
         '<div class="cq-more">' + parts.more.map(function (g) { return slot("cq-smore", g); }).join("") + "</div>" : "") +
       '<p class="cq-retake"><button type="button" class="cq-link" data-act="retake">' + esc(T("retake_quiz")) + "</button></p></div></div>";
@@ -931,7 +992,7 @@
     var h = T("set_title"), sub = T("set_sub"), vs = T("set_vs");
     return '<section class="cq-set">' + (h ? '<h2 class="cq-set-h">' + esc(h) + "</h2>" : "") + (sub ? '<p class="cq-set-sub">' + esc(sub) + "</p>" : "") +
       '<p class="cq-set-price"><b class="cq-set-now"></b><s class="cq-set-was"></s><em class="cq-set-save" hidden></em></p>' +
-      viewClock(o.offer) + (vs ? '<p class="cq-set-vs">' + esc(vs) + "</p>" : "") +
+      (sprintSecs() ? viewSprint() : viewClock(o.offer)) + (vs ? '<p class="cq-set-vs">' + esc(vs) + "</p>" : "") +
       '<div class="cq-set-tiles">' + ids.map(function (g) { return slot("cq-stile", g); }).join("") + "</div>" +
       '<button type="button" class="cq-btn cq-set-cta" data-act="bundle">' + esc(T("set_cta", { count: ids.length })) + "</button></section>";
   }
@@ -951,6 +1012,46 @@
         return '<span class="cq-clock-cell" data-u="' + u + '"><b>00</b><small>' + esc(T("unit_" + u)) + "</small></span>";
       }).join("") + "</span></div>";
   }
+  // Sprint clock (offer.sprintSeconds, 10..3600): replaces the offer clock with MM:SS.hh from state.sprintEnd, which
+  // render() sets the first time the results are shown and back() / a new run clear, so each new result starts in full.
+  function sprintSecs() {
+    var s = bundleOffer().offer.sprintSeconds;
+    return typeof s === "number" && s % 1 === 0 && s >= 10 && s <= 3600 ? s : 0;
+  }
+  var sprintLeft = function () { return Math.max(0, (Number(state.sprintEnd) || 0) - Date.now()); };
+  function mmss(ms) {
+    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    return pad(Math.floor(ms / 60e3)) + ":" + pad(Math.floor((ms % 60e3) / 1000)) + "." + pad(Math.floor((ms % 1000) / 10));
+  }
+  // Same look as the offer clock (minute and second cells), counting the sprint down.
+  var sprintPart = function (ms, u) {
+    var n = u === "m" ? Math.floor(ms / 60e3) : Math.floor((ms % 60e3) / 1000);
+    return (n < 10 ? "0" : "") + n;
+  };
+  function viewSprint() {
+    var k = T("ends_in"), left = sprintLeft();
+    return '<div class="cq-clock cq-sprint' + (left ? "" : " is-done") + '" role="timer">' + (k ? '<span class="cq-clock-k">' + esc(k) + "</span>" : "") +
+      '<span class="cq-clock-cells">' + ["m", "s"].map(function (u) {
+        return '<span class="cq-clock-cell" data-u="' + u + '"><b class="cq-sprint-' + u + '">' + sprintPart(left, u) + "</b><small>" + esc(T("unit_" + u)) + "</small></span>";
+      }).join("") + "</span></div>";
+  }
+  function startSprint() {
+    var m = root.querySelector(".cq-sprint-m"), s = root.querySelector(".cq-sprint-s"), box = root.querySelector(".cq-sprint");
+    if (!m || !s) return;
+    var tick = function () {
+      if (m.isConnected === false) return stopClock(); // results re-rendered or closed
+      var left = sprintLeft();
+      m.textContent = sprintPart(left, "m");
+      s.textContent = sprintPart(left, "s");
+      if (!left) {
+        if (box && box.classList) box.classList.add("is-done");
+        stopClock();
+      }
+    };
+    tick();
+    if (sprintLeft()) clockTimer = setInterval(tick, 250);
+  }
+
   var clockTimer = null;
   function stopClock() {
     if (clockTimer) clearInterval(clockTimer);
@@ -958,6 +1059,7 @@
   }
   function startClock() {
     stopClock();
+    if (sprintSecs()) return startSprint();
     var el = root.querySelector(".cq-clock"), set = deadline(bundleOffer().offer.endsAt);
     if (!el || set === null) return;
     var cells = el.querySelectorAll("[data-u]");
@@ -998,13 +1100,17 @@
     var s = SCENTS[gid];
     return (s && typeof s.name === "string" && s.name) || p.title || "";
   }
-  // Photo: the designer-compare photo (our bottle in front of the original) when the file has one, else the product photo
-  // with the (already blurred) original bottle in the corner, else the product photo.
+  // Photo: the store's own product photo. The original it is inspired by sits in its own line below (dmeta), like the store's cards.
   function setPhoto(gid, p, w, eager) {
-    var s = SCENTS[gid] || {}, lazy = eager ? "" : ' loading="lazy"', alt = ' alt="' + esc(scentName(gid, p)) + '"';
-    if (typeof s.compare === "string" && s.compare) return '<img class="cq-sp" src="' + esc(sized(s.compare, w)) + '"' + alt + lazy + ">";
-    var img = productImg(p, w), dz = s.inspired && typeof s.inspired.image === "string" && s.inspired.image;
-    return (img ? '<img class="cq-sp" src="' + esc(img) + '"' + alt + lazy + ">" : "") + (dz ? '<img class="cq-dz" src="' + esc(sized(dz, 160)) + '" alt=""' + lazy + ">" : "");
+    var img = productImg(p, w), lazy = eager ? "" : ' loading="lazy"';
+    return img ? '<img class="cq-sp" src="' + esc(img) + '" alt="' + esc(scentName(gid, p)) + '"' + lazy + ">" : "";
+  }
+  // "Inspirerad av: Rouge 540" with the original's bottle (the store's already-blurred file) in a small box, as on tryscent.co's cards.
+  function viewDmeta(gid) {
+    var b = (SCENTS[gid] || {}).inspired || {}, img = typeof b.image === "string" && b.image;
+    if (!b.name) return "";
+    return '<p class="cq-dmeta">' + (img ? '<span class="cq-dthumb" aria-hidden="true"><img src="' + esc(sized(img, 96)) + '" alt="" loading="lazy"></span>' : "") +
+      '<span class="cq-dmeta-t">' + esc(T("inspired_by")) + ": <b>" + esc(b.name) + "</b></span></p>";
   }
   // Default size: the first available variant whose title has offer.bestSize[i] (in that order), else the first available.
   function defaultVariant(p) {
@@ -1023,8 +1129,8 @@
   var addLabel = function (v) { var a = T("add_to_cart"); return (a ? a + " · " : "") + money(v.price, true); };
   var pdp = function (gid) { return ROOT + "products/" + encodeURIComponent(catalog.products[gid] || ""); };
   function viewSetBest(p, gid) {
-    var s = SCENTS[gid] || {}, ins = s.inspired || {}, pct = matchOf(gid), v = defaultVariant(p);
-    var no = s.no ? T("scent_no", { no: s.no }) : "", ib = T("inspired_by"), qual = T("best_quality"), view = T("view_product");
+    var s = SCENTS[gid] || {}, pct = matchOf(gid), v = defaultVariant(p);
+    var no = s.no ? T("scent_no", { no: s.no }) : "", qual = T("best_quality"), view = T("view_product");
     var feel = lastFeel(), vibe = typeof s.vibe === "string" ? s.vibe : "";
     var why = [feel ? T("why_set_feel", { feel: feel }) : "", vibe ? T("why_set_vibe", { vibe: vibe }) : ""].filter(Boolean).join(" ");
     var chips = (Array.isArray(s.chips) ? s.chips : []).filter(function (c) { return typeof c === "string" && c; }).slice(0, 4);
@@ -1032,7 +1138,7 @@
     return '<div class="cq-sb-ph">' + setPhoto(gid, p, 720, true) +
       (pct > showAbove() ? '<span class="cq-badge">' + esc(T("match_pct", { percent: pct })) + "</span>" : "") + "</div>" +
       '<div class="cq-sb-info"><h2 class="cq-sb-nm">' + esc(scentName(gid, p)) + "</h2>" + (no ? '<p class="cq-sb-no">' + esc(no) + "</p>" : "") +
-      (ins.name ? '<p class="cq-sb-insp">' + (ib ? esc(ib) + " " : "") + "<b>" + esc(ins.name) + "</b>" + (ins.house ? " · " + esc(ins.house) : "") + "</p>" : "") +
+      viewDmeta(gid) +
       (chips.length ? '<p class="cq-sb-chips">' + chips.map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + "</p>" : "") +
       (why ? '<p class="cq-why">' + esc(why) + "</p>" : "") +
       (variants.length > 1 ? '<div class="cq-sizes" role="group">' + variants.map(function (x) {
@@ -1045,15 +1151,16 @@
       (view ? '<a class="cq-sb-view" href="' + esc(pdp(gid)) + '">' + esc(view) + "</a>" : "") + "</div>";
   }
   function viewSetTile(p, gid) {
-    var ins = (SCENTS[gid] || {}).inspired || {};
-    return '<div class="cq-st-ph">' + setPhoto(gid, p, 360) + "</div><b>" + esc(scentName(gid, p)) + "</b>" + (ins.name ? "<small>" + esc(ins.name) + "</small>" : "");
+    var i = setParts().set.indexOf(gid), name = scentName(gid, p);
+    return '<div class="cq-st-ph">' + setPhoto(gid, p, 360) + "</div><b>" + esc(name) + "</b>" + viewDmeta(gid) +
+      (i > -1 ? '<button type="button" class="cq-swap cq-st-swap" data-act="swap" data-slot="' + i + '" aria-label="' + esc(T("swap") + " " + name) + '">' + esc(T("swap")) + "</button>" : "");
   }
   function viewSetMore(p, gid) {
-    var ins = (SCENTS[gid] || {}).inspired || {}, pct = matchOf(gid), v = defaultVariant(p), ib = T("inspired_by"), img = productImg(p, 400);
+    var pct = matchOf(gid), v = defaultVariant(p), img = productImg(p, 400);
     var badge = pct > showAbove() ? T("match_pct_short", { percent: pct }) : "";
     return '<div class="cq-sm-ph">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : "") + (badge ? '<span class="cq-badge">' + esc(badge) + "</span>" : "") + "</div>" +
       '<div class="cq-sm-bd"><b class="cq-sm-t">' + esc(scentName(gid, p)) + "</b>" +
-      (ins.name ? '<span class="cq-sm-i">' + (ib ? esc(ib) + " " : "") + esc(ins.name) + "</span>" : "") +
+      viewDmeta(gid) +
       (v ? '<span class="cq-sm-pr">' + esc(v.title) + " · " + esc(money(v.price, true)) + "</span>" : "") +
       '<span class="cq-sm-ac">' + (v ? '<button type="button" class="cq-sm-add" data-act="add" data-go="cart" data-variant="' + esc(v.id) + '">' + esc(T("add_short")) + "</button>" : "") +
       '<a class="cq-sm-view" href="' + esc(pdp(gid)) + '">' + esc(T("view_short")) + "</a></span></div>";
@@ -1084,7 +1191,7 @@
         .then(function (p) {
           // A sold-out scent can't go in the set (the bundle builder leaves it out and checkout stalls): next best instead.
           if ((view === "pick" || view === "best" || set) && !inStock(p)) throw p;
-          info[gid] = { title: p.title, image: productImg(p, 300), handle: handle };
+          info[gid] = { title: setOn() ? scentName(gid, p) : p.title, image: productImg(p, 300), handle: handle };
           if (set) {
             card.innerHTML = view === "sbest" ? viewSetBest(p, gid) : view === "stile" ? viewSetTile(p, gid) : viewSetMore(p, gid);
             card.className = String(card.className || "").replace(/\s*is-loading/, "");
@@ -1116,12 +1223,19 @@
     stopClock();
     if (!root) return;
     if (analyzing && !(state.completed && analyzingPrefs())) analyzing = false;
+    if (state.completed && !analyzing && setOn() && sprintSecs() && !state.sprintEnd) {
+      state.sprintEnd = Date.now() + sprintSecs() * 1000;
+      save();
+    }
     root.querySelector(".cq-screen").innerHTML = !state.completed ? viewQuestion() : analyzing ? viewAnalyzing() : viewResults();
     if (analyzing) runAnalyzing();
     else if (state.completed) {
       fillCards();
       if (offerOn()) fillDeal();
       if (setOn()) fillSet();
+    } else {
+      var ms = autoMs(question(state.path[state.path.length - 1]));
+      if (ms) choose.t = setTimeout(next, ms);
     }
     // Focus the screen, not a button: a focused choice looks pre-selected. Screen readers start from the top.
     var screen = root.querySelector(".cq-screen");
@@ -1197,7 +1311,8 @@
     var dest = E.next(quiz, q.ref, pathAnswers());
     if (dest === E.RESULTS) {
       state.completed = true;
-      state.pack = null;
+      state.pack = null; state.setPack = null;
+      state.sprintEnd = null;
       if (setOn()) state.recommended = setRecommended();
       else if (offerOn()) state.recommended = pack().slice();
       else state.recommended = [].concat.apply([], recommend().slots);
@@ -1211,14 +1326,17 @@
   }
 
   // From the results page back reopens the last question (its answer stays picked, so it can be changed).
+  // Auto screens (autoMs) are stepped over: landing on one would only move forward again.
   function back() {
     if (state.completed) {
       state.completed = false;
       state.recommended = [];
-      state.pack = null;
+      state.pack = null; state.setPack = null;
+      state.sprintEnd = null;
       analyzing = false;
     } else if (state.path.length < 2) return;
     else state.path.pop();
+    while (state.path.length > 1 && autoMs(question(state.path[state.path.length - 1]))) state.path.pop();
     save();
     report(); // keeps the stored path equal to what the visitor sees
     render();
@@ -1445,12 +1563,19 @@
     if (!prog) { prog = true; if (!state.completed && state.path.length === 1) report(); } // a start counts once per page view
     document.documentElement.classList.add("compass-open");
     root.classList.add("is-open");
+    quizCss(true);
     render();
   }
   function hide() {
     clearTimeout(choose.t);
     stopClock();
     if (root) root.classList.remove("is-open");
+    quizCss(false);
+  }
+  // design.customCSS is a <style> inside the quiz's root, but CSS is page-wide: a closed quiz must not style the next one.
+  function quizCss(on) {
+    var st = root && root.querySelector("style");
+    if (st) st.media = on ? "all" : "not all";
   }
   function close() {
     want = null;

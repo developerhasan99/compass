@@ -35,7 +35,7 @@
     var script = function (id, v) { document.write('<script type="application/json" id="' + id + '">' + JSON.stringify(v).replace(/</g, "\\u003c") + "<\/script>"); };
 
     // Gift quiz files as the server publishes them: { version: 2, id, handle, definition (no sources), catalog }.
-    var gift = {}, byHandle = {}, noOf = {};
+    var gift = {}, byHandle = {}, noOf = {}, photos = JSON.parse(get("magyx-gift-quiz.images.json") || "{}"); // real store photos
     ["sv", "en"].forEach(function (lang) {
       var txt = get("magyx-gift-quiz." + lang + ".json");
       if (!txt) return log("dev/magyx-gift-quiz." + lang + ".json is missing: run node dev/magyx-gift-quiz.gen.cjs <standaloneDir>");
@@ -102,10 +102,10 @@
       }
       var m = /products\/([^/?]+)\.js$/.exec(url), json = {};
       if (m && m[1] === "6-x-50ml-parfymflasko") {
-        json = { title: "6 x 50 ml parfymflaska", featured_image: svg("#100f0d", "SET"), variants: [{ id: 1, title: "Default Title", price: 54000, compare_at_price: 105000, available: true }] };
+        json = { title: "6 X 50ml Parfymflaskor", featured_image: svg("#100f0d", "SET"), variants: [{ id: 1, title: "Default Title", price: 54000, compare_at_price: 105000, available: true }] };
       } else if (m && byHandle[m[1]]) {
         var p = byHandle[m[1]], ok = p.no !== SOLDOUT;
-        json = { title: p.title, featured_image: svg(colors[p.no % colors.length], "Nr " + p.no), variants: [
+        json = { title: p.title, featured_image: photos[m[1]] || svg(colors[p.no % colors.length], "Nr " + p.no), variants: [
           { id: p.pid * 10 + 1, title: "30ml", price: 16999, compare_at_price: 0, available: ok },
           { id: p.pid * 10 + 2, title: "50ml", price: 21499, compare_at_price: 0, available: ok },
           { id: p.pid * 10 + 3, title: "100ml", price: 26999, compare_at_price: 0, available: ok } ] };

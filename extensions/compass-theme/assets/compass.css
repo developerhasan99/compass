@@ -259,6 +259,7 @@ html.compass-open { overflow: hidden; }
 .cq-skin-magyx .cq-ib img, .cq-skin-magyx .cq-ib-ph { width: 40px; height: 40px; object-fit: contain; border-radius: 6px; background: #fff; }
 /* designer bottles may not be shown sharp: blur, clip keeps the blur inside the rounded box */
 .cq-skin-magyx .cq-ib img { filter: blur(4px); clip-path: inset(0 round 6px); pointer-events: none; -webkit-user-drag: none; }
+.cq-skin-magyx .cq-ib img.is-blurred { filter: none; } /* the store's *_blur files are blurred already */
 .cq-skin-magyx .cq-ib-text { display: grid; gap: 0; min-width: 0; font-size: 12px; line-height: 1.3; }
 .cq-skin-magyx .cq-ib-k { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mx-muted); }
 .cq-skin-magyx .cq-ib b { font-size: 13px; color: var(--mx-ink); }
@@ -450,15 +451,25 @@ html.compass-open { overflow: hidden; }
 .cq-skin-magyx .cq-sb-ph, .cq-skin-magyx .cq-st-ph, .cq-skin-magyx .cq-sm-ph { position: relative; overflow: hidden; background: var(--mx-surface); }
 .cq-skin-magyx .cq-sb-ph { border-radius: 12px; }
 .cq-skin-magyx .cq-sb-ph .cq-sp, .cq-skin-magyx .cq-st-ph .cq-sp, .cq-skin-magyx .cq-sm-ph img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-/* the original's bottle (already blurred in the file) in the corner when there is no compare photo */
-.cq-skin-magyx .cq-dz {
-  position: absolute; right: 6%; bottom: 6%; width: 30%; aspect-ratio: 3 / 4; object-fit: contain;
-  padding: 4px; border-radius: 8px; background: #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, .18);
+/* "Inspirerad av: X" line under the name, tryscent.co's card pattern: the original's bottle (blurred file) in a 36px white box */
+.cq-skin-magyx .cq-dmeta { display: flex; align-items: center; gap: 8px; margin: 6px 0 0; color: var(--mx-muted); font-size: 11px; line-height: 16px; }
+.cq-skin-magyx .cq-dthumb { flex: none; width: 36px; height: 36px; overflow: hidden; border: 1px solid #e7e7e7; border-radius: 6px; background: #fff; }
+.cq-skin-magyx .cq-dthumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.cq-skin-magyx .cq-dmeta-t { min-width: 0; overflow-wrap: anywhere; }
+.cq-skin-magyx .cq-dmeta b { color: var(--mx-ink); font-weight: 600; }
+.cq-skin-magyx .cq-sbest .cq-dmeta { margin-top: 12px; gap: 10px; font-size: 14px; line-height: 1.3; }
+.cq-skin-magyx .cq-sbest .cq-dthumb { width: 48px; height: 48px; }
+.cq-skin-magyx .cq-stile .cq-dmeta { gap: 6px; margin: 4px 0 0; padding: 0 7px 8px; }
+.cq-skin-magyx .cq-stile .cq-dthumb { width: 30px; height: 30px; }
+/* phone: a third of the screen is too narrow for box + text side by side, so the tile's line stacks (box, label, name) */
+@media (max-width: 600px) {
+  .cq-skin-magyx .cq-stile .cq-dmeta { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .cq-skin-magyx .cq-stile .cq-dmeta-t { overflow-wrap: normal; }
+  .cq-skin-magyx .cq-stile .cq-dmeta b { display: block; overflow-wrap: anywhere; }
 }
 .cq-skin-magyx .cq-sb-ph .cq-badge { font-size: 13px; padding: 5px 11px; }
 .cq-skin-magyx .cq-sb-nm { margin: 0; font-size: 23px; line-height: 1.15; font-weight: 800; }
 .cq-skin-magyx .cq-sb-no { margin: 4px 0 0; color: var(--mx-muted); font-size: 14px; font-weight: 600; }
-.cq-skin-magyx .cq-sb-insp { margin: 12px 0 0; font-size: 15px; }
 .cq-skin-magyx .cq-sb-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
 .cq-skin-magyx .cq-sb-chips span { padding: 4px 10px; border-radius: 99px; background: var(--mx-surface); color: var(--mx-ink-2); font-size: 12.5px; font-weight: 600; }
 .cq-skin-magyx .cq-sbest .cq-why { margin: 14px 0 0; font-size: 15px; }
@@ -495,9 +506,8 @@ html.compass-open { overflow: hidden; }
 .cq-skin-magyx .cq-stile.is-loading { aspect-ratio: 3 / 4; opacity: .5; }
 .cq-skin-magyx .cq-st-ph { background: #fff; }
 /* names wrap (no ellipsis): a long scent or inspiration name stays readable on a 375px screen */
-.cq-skin-magyx .cq-stile b, .cq-skin-magyx .cq-stile small { display: block; line-height: 1.25; overflow-wrap: anywhere; }
-.cq-skin-magyx .cq-stile b { padding: 7px 7px 0; font-size: 12px; font-weight: 800; }
-.cq-skin-magyx .cq-stile small { padding: 2px 7px 8px; color: var(--mx-muted); font-size: 11px; }
+.cq-skin-magyx .cq-stile > b { display: block; line-height: 1.25; overflow-wrap: anywhere; }
+.cq-skin-magyx .cq-stile > b { padding: 7px 7px 0; font-size: 12px; font-weight: 800; }
 .cq-skin-magyx .cq-set .cq-set-cta { width: 100%; min-width: 0; margin-top: 14px; background: #fff; color: var(--mx-ink); }
 .cq-skin-magyx .cq-set .cq-set-cta:hover, .cq-skin-magyx .cq-set .cq-set-cta:focus-visible { background: #e9e9ea; color: var(--mx-ink); }
 
@@ -511,7 +521,6 @@ html.compass-open { overflow: hidden; }
 .cq-skin-magyx .cq-sm-ph .cq-badge { top: 8px; left: 8px; padding: 4px 9px; }
 .cq-skin-magyx .cq-sm-bd { flex: 1; display: flex; flex-direction: column; gap: 2px; padding: 12px; }
 .cq-skin-magyx .cq-sm-t { font-size: 15px; line-height: 1.2; font-weight: 800; }
-.cq-skin-magyx .cq-sm-i { color: var(--mx-muted); font-size: 13px; }
 .cq-skin-magyx .cq-sm-pr { margin-top: 6px; font-size: 14px; font-weight: 700; }
 .cq-skin-magyx .cq-sm-ac { display: flex; gap: 6px; margin-top: auto; padding-top: 10px; }
 .cq-skin-magyx .cq-sm-add, .cq-skin-magyx .cq-sm-view {
@@ -530,4 +539,45 @@ html.compass-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .cq-spin { animation-duration: 3s; }
   .cq-skin-magyx .cq-setres { animation: none; }
+}
+
+/* ===== reviews carousel (def.reviews): one row scrolling right to left, paused on hover / focus ===== */
+.cq-reviews { width: 100%; min-width: 0; margin: 18px 0 0; }
+.cq-reviews-h { margin: 0 0 6px; text-align: center; }
+.cq-reviews-sum { margin: 0 0 12px; text-align: center; font-size: 14px; font-weight: 600; }
+.cq-reviews-sum span { color: var(--cq-choiceSelectedIconColor, #d66a42); }
+.cq-marquee {
+  overflow: hidden; padding: 4px 0; outline: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.cq-marquee:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+/* -50% = one copy of the cards; -6px = half the 12px gap between the copies */
+.cq-marquee-track { display: flex; gap: 12px; width: max-content; animation: cq-marquee var(--cq-dur, 30s) linear infinite; }
+.cq-marquee:hover .cq-marquee-track, .cq-marquee:focus-within .cq-marquee-track { animation-play-state: paused; }
+@keyframes cq-marquee { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 6px)); } }
+.cq-rv {
+  flex: 0 0 240px; display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 14px 16px; text-align: left;
+  border-radius: 12px; background: #fff; color: #2c2c2c; border: 1px solid rgba(0, 0, 0, .08);
+}
+.cq-rv-stars { color: var(--cq-choiceSelectedIconColor, #d66a42); font-size: 15px; letter-spacing: 2px; line-height: 1; }
+.cq-rv-text { flex: 1; margin: 0; padding: 0; border: 0; font-size: 14px; line-height: 1.45; font-style: normal; quotes: none; }
+.cq-rv-name { font-size: 12.5px; font-weight: 600; opacity: .65; }
+.cq-skin-magyx .cq-reviews { margin-top: 32px; }
+.cq-skin-magyx .cq-question .cq-reviews { margin-top: 20px; }
+.cq-skin-magyx .cq-reviews-h { font-size: 20px; }
+.cq-skin-magyx .cq-reviews-sum { color: var(--mx-ink-2); }
+.cq-skin-magyx .cq-reviews-sum span, .cq-skin-magyx .cq-rv-stars { color: var(--mx-accent); }
+.cq-skin-magyx .cq-rv { background: var(--mx-bg); color: var(--mx-ink); border: 1.5px solid var(--mx-hair, #e3e4e5); box-shadow: var(--mx-shadow); }
+.cq-skin-magyx .cq-rv-name { color: var(--mx-muted); opacity: 1; }
+.cq-skin-magyx .cq-marquee { padding: 4px 0 24px; } /* room for the cards' shadow */
+
+/* sprint clock (offer.sprintSeconds) = the offer clock's look; swap button on each set tile */
+.cq-skin-magyx .cq-stile { position: relative; }
+.cq-skin-magyx .cq-st-swap { top: 6px; right: 6px; min-height: 32px; padding: 0 12px; font-size: 12px; box-shadow: 0 1px 4px rgba(0, 0, 0, .12); }
+@media (prefers-reduced-motion: reduce) {
+  .cq-marquee { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-mask-image: none; mask-image: none; }
+  .cq-marquee-track { animation: none; }
+  .cq-rv { scroll-snap-align: start; }
+  .cq-rv[aria-hidden="true"] { display: none; }
 }
